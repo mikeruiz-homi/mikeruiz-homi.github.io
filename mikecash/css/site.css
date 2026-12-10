@@ -418,3 +418,10 @@ footer .soon-tag { font-size: 12px; opacity: .8; }
   .js .notif { animation: none; }
   .btn { transition: none; }
 }
+
+/* Así nació (historia de origen) */
+.origen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; }
+.origen-col h3 { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 12px; }
+.origen-col p { margin: 0 0 14px; font-size: 17px; line-height: 1.6; }
+.origen-cierre { margin: 28px 0 0; font-size: 18px; font-weight: 600; max-width: 62ch; }
+@media (max-width: 760px) { .origen-grid { grid-template-columns: 1fr; gap: 20px; } }
