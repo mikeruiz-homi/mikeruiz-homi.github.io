@@ -1,6 +1,6 @@
 # AppsMike
 
-> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Ninguna está publicada todavía en el App Store.
+> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Cada app nace de una necesidad propia: quienes hacemos AppsMike somos sus primeros usuarios y las seguimos mejorando con el uso. Ninguna está publicada todavía en el App Store.
 
 ## Apps
 - [MikeCash](https://appsmike.com/mikecash/): app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy.

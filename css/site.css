@@ -318,3 +318,9 @@ html:not(.js) .js-only { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Por qué existen */
+.origen { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.origen li { border-left: 2px solid var(--raised); padding-left: 16px; }
+.origen a { color: var(--text); }
+@media (max-width: 760px) { .origen { grid-template-columns: 1fr; gap: 18px; } }
