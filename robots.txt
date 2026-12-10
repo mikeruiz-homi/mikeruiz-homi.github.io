@@ -21,4 +21,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://appsmike.com/sitemap.xml
+Sitemap: https://apps.mikeruiz.com.mx/sitemap.xml
