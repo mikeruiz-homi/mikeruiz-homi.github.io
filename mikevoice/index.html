@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MikeVoice · Habla y queda escrito. Copia y te lo lee.</title>
+  <meta name="description" content="MikeVoice es una app para iPhone que transcribe tus notas de voz, las resume con pendientes y lee en voz alta tus textos, PDF y ePub. Sin cuenta.">
+  <link rel="canonical" href="https://appsmike.com/mikevoice/">
+  <meta name="theme-color" content="#0B0709">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:title" content="MikeVoice · Habla y queda escrito. Copia y te lo lee.">
+  <meta property="og:description" content="Notas de voz transcritas en tu iPhone, con resumen y pendientes, y lectura en voz alta de lo que copias. Sin cuenta y sin subir tu audio.">
+  <meta property="og:url" content="https://appsmike.com/mikevoice/">
+  <meta property="og:image" content="https://appsmike.com/mikevoice/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MikeVoice en un iPhone: lista de notas de voz con título, resumen, categoría y etiquetas.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikeVoice · Habla y queda escrito. Copia y te lo lee.">
+  <meta name="twitter:description" content="Notas de voz transcritas en tu iPhone, con resumen y pendientes, y lectura en voz alta de lo que copias. Sin cuenta y sin subir tu audio.">
+  <meta name="twitter:image" content="https://appsmike.com/mikevoice/assets/og.png">
+  <meta name="twitter:image:alt" content="MikeVoice en un iPhone: lista de notas de voz con título, resumen, categoría y etiquetas.">
+
+  <!-- Smart App Banner: TODO(App Store) descomentar con el ID real cuando exista la ficha.
+  <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX">
+  -->
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://appsmike.com/mikevoice/#app",
+      "name": "MikeVoice",
+      "description": "MikeVoice es una app para iPhone que transcribe tus notas de voz en el teléfono, las resume con pendientes y lee en voz alta lo que pegas, tus PDF y tus ePub.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "iOS 17 o posterior",
+      "url": "https://appsmike.com/mikevoice/",
+      "image": "https://appsmike.com/mikevoice/assets/og.png",
+      "inLanguage": "es-MX",
+      "publisher": {
+        "@id": "https://appsmike.com/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://appsmike.com/mikevoice/#webpage",
+      "url": "https://appsmike.com/mikevoice/",
+      "name": "MikeVoice · Habla y queda escrito. Copia y te lo lee.",
+      "inLanguage": "es-MX",
+      "dateModified": "2026-12-10",
+      "isPartOf": {
+        "@id": "https://appsmike.com/#web"
+      },
+      "about": {
+        "@id": "https://appsmike.com/mikevoice/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://appsmike.com/mikevoice/#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://appsmike.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://appsmike.com/mikevoice/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AppsMike",
+          "item": "https://appsmike.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MikeVoice",
+          "item": "https://appsmike.com/mikevoice/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://appsmike.com/mikevoice/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es MikeVoice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MikeVoice es una app para iPhone que transcribe tus notas de voz en el teléfono, las resume con pendientes y lee en voz alta lo que pegas, tus PDF y tus ePub. No pide cuenta y no sube tu audio a ningún servidor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Ya está disponible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todavía no: estamos por publicar MikeVoice en el App Store. Cuando esté disponible, los botones de esta página llevarán a su ficha."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito crear una cuenta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MikeVoice no pide registro, correo ni contraseña."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona sin internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. MikeVoice graba, transcribe, resume y lee con las voces de Apple sin internet, una vez que iOS tiene descargado el reconocimiento de voz de tu idioma. Lo único que MikeVoice descarga es la voz Kokoro para leer en inglés, y solo la primera vez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde viven mis notas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En tu iPhone: MikeVoice no tiene servidores ni nube propia. Si tienes activado el respaldo de iCloud del iPhone, iOS puede incluirlas en ese respaldo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En MikeVoice puedes empezar gratis con hasta 20 notas de voz guardadas, con su transcripción y su resumen. Pro cuesta $69 MXN/mes con compromiso de 12 meses ($828 MXN en total), $799 MXN/año por adelantado o $99 MXN/mes sin compromiso, y Lifetime cuesta $1,699 MXN una sola vez. Los precios finales se confirman en el App Store antes de pagar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona el mes de prueba de Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MikeVoice Pro incluye 1 mes de prueba, una vez por cuenta de Apple. No se te cobra durante la prueba. Si no quieres continuar, cancela antes de que termine la prueba desde tu cuenta de Apple."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El compromiso de 12 meses se paga todo junto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. En MikeVoice Pro se cobra $69 MXN cada mes durante 12 meses, $828 MXN en total. Puedes cancelar la renovación cuando quieras: los pagos del compromiso vigente se completan y ya no empieza otro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si cancelo Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tus notas y lecturas no se borran: las sigues viendo, escuchando y copiando en MikeVoice. Solo ya no puedes guardar notas nuevas por encima de 20 ni usar las funciones Pro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay precio para estudiantes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. MikeVoice Pro Estudiante cuesta $579 MXN al año, pagado por adelantado, con todo lo de Pro. Es para estudiantes y basta con tu declaración."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La transcripción y el resumen son exactos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No siempre: la transcripción y el resumen de MikeVoice dependen del ruido, de cómo hablas y del modelo de tu iPhone. El diccionario personal ayuda con nombres y palabras difíciles. Revisa el texto antes de usarlo para algo importante."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay versión para Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Por ahora MikeVoice es solo para iPhone y funciona en iOS 17 o posterior."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Íconos (trazo en --icon; nunca el color de los botones) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></symbol>
+</svg>
+
+<div class="umbrella">
+  <div class="wrap">
+    <a href="/">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>AppsMike</span>
+    </a>
+    <span class="umbrella-note">Una app de AppsMike</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MikeVoice, ir al inicio">
+      <img src="assets/img/icon-192.png" alt="" width="32" height="32">
+      <span>MikeVoice</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#precio">Precio</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn" data-cta role="link" aria-disabled="true" aria-label="Muy pronto en el App Store"><span>Muy pronto<span class="nav-long"> en el App Store</span></span></a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1 · HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Notas de voz y lectura en voz alta</span>
+        <h1>Habla y queda escrito. <span class="grad">Copia y te lo lee.</span></h1>
+        <p class="sub">MikeVoice es una app para iPhone que transcribe tus notas de voz en el teléfono, las resume con pendientes y lee en voz alta lo que pegas, tus PDF y tus ePub. Sin cuenta y sin subir tu audio.</p>
+        <div class="actions" id="descargar">
+          <a class="btn btn-lg" data-cta role="link" aria-disabled="true">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+          </a>
+          <p class="cta-note" data-cta-note>Empieza gratis · Para iPhone · Estamos por publicarla</p>
+        </div>
+      </div>
+
+      <div class="hero-device">
+        <div class="notif" role="img" aria-label="Respuesta del atajo de MikeVoice «Copiar último resumen»: Resumen copiado al portapapeles.">
+          <img src="assets/img/icon-192.png" alt="" width="38" height="38">
+          <div>
+            <div class="meta"><span>MIKEVOICE · SIRI</span><span>ahora</span></div>
+            <strong>«Copia mi último resumen en MikeVoice»</strong>
+            Resumen copiado al portapapeles
+          </div>
+        </div>
+        <div class="phone">
+          <img src="assets/img/notas.jpg" width="660" height="1435" fetchpriority="high"
+               alt="Pantalla Notas de MikeVoice: la nota «Pantalla de inicio» de 1:42, categoría Trabajo y etiqueta diseño, con el inicio de su resumen; abajo, «Lista de compras y pendientes» y «Anuncio cumpleaños mamá».">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · TIRA DE CONFIANZA -->
+  <section class="trust" aria-label="Lo esencial">
+    <div class="wrap">
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-user-off"/></svg>Sin cuenta</li>
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Transcribe en tu iPhone</li>
+        <li><svg aria-hidden="true"><use href="#i-cloud-off"/></svg>Tu audio no se sube</li>
+        <li><svg aria-hidden="true"><use href="#i-globe"/></svg>Español e inglés</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · GRABA Y TRANSCRIBE (Gratis) -->
+  <section id="funciones">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Dictado en tu iPhone</span>
+        <h2 class="h2">Habla. <span class="grad">Queda escrito.</span></h2>
+        <p class="lead">Toca el micrófono y habla. El texto aparece mientras hablas, con puntuación, en español o en inglés. El reconocimiento corre en tu iPhone, sin internet.</p>
+
+        <div class="callouts">
+          <div class="callout">
+            <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+            <h3>Tu diccionario personal</h3>
+            <p class="muted">¿El dictado escribe mal un nombre o una palabra tuya? Agrega la corrección una vez y MikeVoice la toma en cuenta.</p>
+          </div>
+          <div class="callout">
+            <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+            <h3>No pierdes la grabación</h3>
+            <p class="muted">Si la app se cierra a media nota, al volver a abrirla recupera lo que ya grabaste.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui reveal" role="group" aria-label="Ejemplo: transcripción de una nota de voz de 1 minuto 42 segundos">
+        <div class="ui-head">
+          <span class="ui-title">Grabar</span>
+          <span class="chip">ES · 01:42</span>
+        </div>
+        <p class="transcript">Quedamos en que la nueva pantalla de inicio se entrega el viernes. Hay que mandar los textos finales a Laura antes del miércoles. Tenemos que revisar el color del botón principal porque en modo oscuro casi no se ve. Pendiente pedir el presupuesto de la sesión de fotos. Decidimos dejar la versión en inglés para el próximo mes.<span class="caret" aria-hidden="true"></span></p>
+        <p class="footnote">Nota de ejemplo. Lo que dices se convierte en texto en tu iPhone; el audio no se envía a ningún servidor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · RESUMEN Y PENDIENTES (Gratis) -->
+  <section id="resumen">
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Resumen y pendientes</span>
+        <h2 class="h2">El resumen y los pendientes, <span class="grad">sin escribir nada.</span></h2>
+        <p class="lead">Al terminar, MikeVoice le pone título a tu nota, la resume, saca lo que hay que hacer y le sugiere una categoría. Toca para comparar:</p>
+
+        <div class="seg" role="group" aria-label="Ver la nota de ejemplo como transcripción o como resumen">
+          <button class="seg-btn" type="button" aria-pressed="false" data-view="transcripcion">Transcripción</button>
+          <button class="seg-btn" type="button" aria-pressed="true" data-view="resumen">Resumen</button>
+        </div>
+        <p class="footnote">En iOS 26 con Apple Intelligence, el resumen lo redacta el modelo de Apple dentro de tu iPhone. En otros iPhone, MikeVoice arma el resumen con las frases clave de tu nota. Puede equivocarse: revísalo antes de usarlo para algo importante.</p>
+      </div>
+
+      <div class="ui reveal" role="group" aria-label="Ejemplo: nota Pantalla de inicio">
+        <div class="ui-head">
+          <span class="ui-title">Pantalla de inicio</span>
+          <span class="chip">Trabajo</span>
+        </div>
+        <div class="note-meta muted small">10 dic 2026, 06:50 · 1:42 · #diseño</div>
+        <div data-note-view aria-live="polite">
+          <div class="view" data-panel="resumen">
+            <h3 class="mini-h">Resumen</h3>
+            <p>La nueva pantalla de inicio se entrega el viernes. Se deben enviar los textos finales a Laura antes del miércoles. Se decidió mantener la versión en inglés para el próximo mes y revisar el color del botón principal por su visibilidad en modo oscuro.</p>
+            <h3 class="mini-h">Pendientes</h3>
+            <ul class="todo">
+              <li>Enviar los textos finales a Laura antes del miércoles</li>
+              <li>Revisar el color del botón principal</li>
+              <li>Pedir el presupuesto de la sesión de fotos</li>
+            </ul>
+          </div>
+          <div class="view" data-panel="transcripcion" hidden>
+            <h3 class="mini-h">Transcripción</h3>
+            <p>Quedamos en que la nueva pantalla de inicio se entrega el viernes. Hay que mandar los textos finales a Laura antes del miércoles. Tenemos que revisar el color del botón principal porque en modo oscuro casi no se ve. Pendiente pedir el presupuesto de la sesión de fotos. Decidimos dejar la versión en inglés para el próximo mes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · LEER DOCUMENTOS (Pro) -->
+  <section id="leer" data-pro>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Lectura en voz alta</span> <span class="pro-tag">Pro</span>
+        <h2 class="h2">Tus PDF y ePub, <span class="grad">en voz alta.</span></h2>
+        <p class="lead">Importa un PDF, un ePub, un TXT o un MD y escúchalo mientras manejas, caminas o cocinas. Toca una velocidad:</p>
+
+        <div class="speeds" role="group" aria-label="Velocidad de lectura del ejemplo Manual de bienvenida, que dura 12 minutos a 1×">
+          <button class="speed" type="button" aria-pressed="false" data-speed="1">1×</button>
+          <button class="speed" type="button" aria-pressed="false" data-speed="1.25">1.25×</button>
+          <button class="speed" type="button" aria-pressed="false" data-speed="1.5">1.5×</button>
+          <button class="speed" type="button" aria-pressed="true" data-speed="2">2×</button>
+          <button class="speed" type="button" aria-pressed="false" data-speed="3">3×</button>
+        </div>
+        <div class="result" aria-live="polite" data-speed-result>
+          <div class="path"><span>Manual de bienvenida.pdf</span><span class="arrow" aria-hidden="true">·</span><span>12:00 a 1×</span></div>
+          <div class="total"><b>6:00</b> a 2×</div>
+        </div>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Detecta si el texto está en español o en inglés, o tú lo fijas.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Salta a la oración anterior o a la siguiente.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Controles en la pantalla de bloqueo, con la pantalla apagada.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Voces de Apple en español y voces Kokoro para inglés.</li>
+        </ul>
+        <p class="footnote">Duración de ejemplo. El PDF necesita tener texto: un escaneo sin texto no se puede leer, y un ePub con DRM no se abre. Las voces Kokoro requieren iOS 18 o posterior y se descargan una sola vez.</p>
+      </div>
+
+      <div class="phone reveal">
+        <img src="assets/img/lecturas.jpg" width="660" height="1435" loading="lazy"
+             alt="Pantalla Lecturas de MikeVoice: Manual de bienvenida.pdf de 12:00 con voz de Apple en español, Receta de pan de elote de 1:35 tomada de una imagen del portapapeles y Chapter 1 · The Quiet Garden de 21:00 con voz Kokoro en inglés.">
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · PORTAPAPELES Y ATAJOS (Pro) -->
+  <section id="portapapeles" data-pro>
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Portapapeles y Atajos</span> <span class="pro-tag">Pro</span>
+        <h2 class="h2">Copia, toca <span class="grad">y escúchalo.</span></h2>
+        <ol class="steps">
+          <li><div><h3>Copia un texto o una imagen</h3><p class="muted">De un correo, una página o una captura de pantalla. Si es imagen, MikeVoice saca el texto en tu iPhone.</p></div></li>
+          <li><div><h3>Pídeselo como prefieras</h3><p class="muted">Con Siri, con Tocar atrás (dos toques en la parte trasera del iPhone) o con el Botón de Acción.</p></div></li>
+          <li><div><h3>Escúchalo o llévatelo en audio</h3><p class="muted">MikeVoice lo lee en voz alta, o desde Atajos lo convierte en un archivo .m4a para guardarlo o enviarlo.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="ui reveal" role="group" aria-label="Atajos de MikeVoice para el portapapeles">
+        <div class="ui-head">
+          <span class="ui-title">Atajos</span>
+          <span class="chip">Siri</span>
+        </div>
+        <div class="tx">
+          <span>Leer portapapeles</span><span class="status ok">Lee</span>
+          <span class="d">«Oye Siri, leer portapapeles en MikeVoice»</span>
+        </div>
+        <div class="tx">
+          <span>Generar audio</span><span class="status ok">.m4a</span>
+          <span class="d">«Genera audio del portapapeles en MikeVoice»</span>
+        </div>
+        <div class="row" style="margin-top:6px"><span>Receta de pan de elote</span><span class="amount">1:35</span></div>
+        <div class="row"><span>Origen</span><span class="amount">Portapapeles · Imagen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · BENTO SECUNDARIO -->
+  <section aria-labelledby="mas">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Y además</span>
+        <h2 class="h2" id="mas" style="font-size:clamp(28px,4.6vw,44px)">Lo demás, en orden y a la mano.</h2>
+      </div>
+      <div class="bento">
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>
+          <h3>Siri, sin buscar la app</h3>
+          <p>Empieza a grabar o copia el resumen de tu última nota con la voz.</p>
+          <div class="demo"><span class="muted">«Oye Siri, graba una nota de voz en MikeVoice»</span></div>
+        </article>
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg>
+          <h3>Todo se encuentra</h3>
+          <p>Categorías, #etiquetas y favoritas. Busca en títulos, transcripciones, resúmenes y pendientes.</p>
+          <div class="demo"><span class="muted">Personal · Trabajo · Compras · Ideas · Salud · Pendientes</span></div>
+        </article>
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>
+          <h3>El resumen a tu manera</h3>
+          <p>Corto (3 frases) o medio (5 frases), tus propias categorías y, con Apple Intelligence, tus propias instrucciones para resumir.</p>
+          <div class="demo"><span class="muted">Corto (3 frases) · Medio (5 frases)</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · PRIVACIDAD -->
+  <section class="privacy" id="privacidad">
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Privacidad</span>
+        <h2 class="h2">Tu voz se queda <span class="grad">en tu iPhone.</span></h2>
+        <ul class="plist">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-user-off"/></svg><div><strong>Sin cuenta ni correo</strong><span>Abres la app y grabas. No hay registro.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><div><strong>Transcripción en el dispositivo</strong><span>Tu audio se convierte en texto dentro del iPhone y no se envía a ningún servidor.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg><div><strong>Resumen en el iPhone</strong><span>Con Apple Intelligence o con las reglas de la app, el resumen se hace en tu teléfono.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg><div><strong>Sin anuncios ni rastreo</strong><span>Sin analíticas ni SDKs de publicidad.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><div><strong>Una descarga, y solo si lees en inglés con Kokoro</strong><span>La voz Kokoro se baja una vez de un repositorio público de modelos. No se envían tus notas ni tus textos.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><div><strong>Tú decides qué compartes</strong><span>Nada sale de la app hasta que tú compartes un texto o un audio. Si tienes activado el respaldo de iCloud del iPhone, iOS puede incluir tus notas en ese respaldo.</span></div></li>
+        </ul>
+      </div>
+      <div class="ui reveal" role="group" aria-label="Qué sale y qué no sale de tu iPhone">
+        <div class="ui-head"><span class="ui-title">¿Qué sale del iPhone?</span></div>
+        <div class="tx"><span>Tu audio</span><span class="status ok">No sale</span></div>
+        <div class="tx"><span>Transcripciones y resúmenes</span><span class="status ok">No salen</span></div>
+        <div class="tx"><span>Textos y PDF que escuchas</span><span class="status ok">No salen</span></div>
+        <div class="tx"><span>Lo que tú compartes</span><span class="status rev">Tú decides</span></div>
+        <div class="tx"><span>Voz Kokoro para inglés</span><span class="status rev">Se descarga 1 vez</span></div>
+        <p class="footnote">Puedes borrar el audio después de transcribir y conservar solo el texto (Ajustes › Audio).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · PRECIO -->
+  <section id="precio">
+    <div class="wrap">
+      <div class="reveal" style="text-align:center">
+        <span class="eyebrow">Precio</span>
+        <h2 class="h2">Empieza gratis. <span class="grad">Paga solo si te ahorra tiempo.</span></h2>
+      </div>
+      <div class="plans">
+        <article class="price-card plan reveal" data-plan="gratis">
+          <h3 class="plan-name">Gratis</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Hasta 20 notas de voz guardadas</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Transcripción en tu iPhone, en español o inglés</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Resumen con pendientes y categoría</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Escucha el texto que pegas, <span class="nowrap">de 1× a 1.5×</span></span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta y sin subir tu audio</li>
+          </ul>
+          <a class="btn btn-secondary" data-cta data-cta-label="Empezar gratis" role="link" aria-disabled="true" aria-label="Empezar gratis · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
+        </article>
+        <article class="price-card plan featured reveal" data-plan="pro">
+          <div class="badges"><span class="badge">1 mes de prueba</span></div>
+          <h3 class="plan-name">Pro</h3>
+          <div class="price">$69 <small>MXN/mes</small></div>
+          <p class="commit">Con compromiso de 12 meses · $828 MXN en total · Se cobra cada mes</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Notas de voz ilimitadas</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Escucha PDF, ePub, TXT y MD</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Lee lo que copias, también de una imagen</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Convierte texto en audio .m4a con Atajos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Comparte y guarda tus audios .m4a</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Voces Kokoro para inglés y velocidad de 2× y 3×</li>
+          </ul>
+          <a class="btn" data-cta data-cta-label="Probar Pro 1 mes" role="link" aria-disabled="true" aria-label="Probar Pro 1 mes · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
+          <p class="alt-prices">O <span class="nowrap">$799 MXN/año</span> por adelantado · <span class="nowrap">$99 MXN/mes</span> sin compromiso</p>
+          <p class="alt-prices student">¿Estudias? <strong class="nowrap">Pro Estudiante: $579 MXN/año</strong> por adelantado</p>
+        </article>
+        <article class="price-card plan reveal" data-plan="lifetime">
+          <h3 class="plan-name">Lifetime</h3>
+          <div class="price">$1,699 <small>MXN</small></div>
+          <p class="commit">Pago único</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Todo lo de Pro</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pro de por vida en MikeVoice, sin renovaciones</li>
+          </ul>
+          <a class="btn btn-secondary" data-cta data-cta-label="Comprar Lifetime" role="link" aria-disabled="true" aria-label="Comprar Lifetime · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
+        </article>
+      </div>
+
+      <div class="anchor reveal" id="ancla">
+        <h3>A 2×, un documento de 12 minutos se escucha en 6.</h3>
+        <p>Son 6 minutos que recuperas cada vez. Con un documento así por semana, a 2× son 312 minutos al año: <span class="nowrap">5 h 12 min</span>. Y lo escuchas mientras haces otra cosa.</p>
+        <ul class="scale">
+          <li><b>1 por semana</b><span class="sep" aria-hidden="true"> · </span><span>6 min menos cada semana</span><span class="sep" aria-hidden="true"> · </span><span>al año: <strong>5 h 12 min</strong></span></li>
+          <li><b>3 por semana</b><span class="sep" aria-hidden="true"> · </span><span>18 min menos cada semana</span><span class="sep" aria-hidden="true"> · </span><span>al año: <strong>15 h 36 min</strong></span></li>
+          <li><b>1 al día</b><span class="sep" aria-hidden="true"> · </span><span>42 min menos cada semana</span><span class="sep" aria-hidden="true"> · </span><span>al año: <strong>36 h 24 min</strong></span></li>
+        </ul>
+        <p class="anchor-punch">Pro anual por adelantado: $799 al año, menos de $2.20 al día.</p>
+        <p class="fine">Ejemplo con un documento que dura 12 minutos a 1× y 52 semanas al año. La duración real depende del texto, la voz y la velocidad que elijas. MikeVoice no garantiza un ahorro de tiempo.</p>
+      </div>
+
+      <p class="fine" id="letra-chica">Precios en MXN. La suscripción se cobra a través de Apple y se renueva automáticamente salvo que canceles la renovación. El plan de $69 MXN/mes tiene compromiso de 12 meses ($828 MXN en total) y, si no cancelas la renovación, se renueva por otros 12 meses; el pago mensual con compromiso requiere iOS 26.4 o posterior. Pro Estudiante ($579 MXN/año) se paga por adelantado y es para estudiantes, por declaración propia. MikeVoice funciona en iOS 17 o posterior; las voces Kokoro requieren iOS 18 y el resumen con Apple Intelligence, iOS 26 en un iPhone compatible. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+    </div>
+  </section>
+
+  <!-- 10 · FAQ -->
+  <section id="faq">
+    <div class="wrap faq">
+      <h2 class="h2 reveal" style="margin-bottom:28px">Preguntas</h2>
+      <details>
+        <summary>¿Qué es MikeVoice?</summary>
+        <p>MikeVoice es una app para iPhone que transcribe tus notas de voz en el teléfono, las resume con pendientes y lee en voz alta lo que pegas, tus PDF y tus ePub. No pide cuenta y no sube tu audio a ningún servidor.</p>
+      </details>
+      <details>
+        <summary>¿Ya está disponible?</summary>
+        <p>Todavía no: estamos por publicar MikeVoice en el App Store. Cuando esté disponible, los botones de esta página llevarán a su ficha.</p>
+      </details>
+      <details>
+        <summary>¿Necesito crear una cuenta?</summary>
+        <p>No. MikeVoice no pide registro, correo ni contraseña.</p>
+      </details>
+      <details>
+        <summary>¿Funciona sin internet?</summary>
+        <p>Sí. MikeVoice graba, transcribe, resume y lee con las voces de Apple sin internet, una vez que iOS tiene descargado el reconocimiento de voz de tu idioma. Lo único que MikeVoice descarga es la voz Kokoro para leer en inglés, y solo la primera vez.</p>
+      </details>
+      <details>
+        <summary>¿Dónde viven mis notas?</summary>
+        <p>En tu iPhone: MikeVoice no tiene servidores ni nube propia. Si tienes activado el respaldo de iCloud del iPhone, iOS puede incluirlas en ese respaldo.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cuesta?</summary>
+        <p>En MikeVoice puedes empezar gratis con hasta 20 notas de voz guardadas, con su transcripción y su resumen. Pro cuesta $69 MXN/mes con compromiso de 12 meses ($828 MXN en total), $799 MXN/año por adelantado o $99 MXN/mes sin compromiso, y Lifetime cuesta $1,699 MXN una sola vez. Los precios finales se confirman en el App Store antes de pagar.</p>
+      </details>
+      <details>
+        <summary>¿Cómo funciona el mes de prueba de Pro?</summary>
+        <p>MikeVoice Pro incluye 1 mes de prueba, una vez por cuenta de Apple. No se te cobra durante la prueba. Si no quieres continuar, cancela antes de que termine la prueba desde tu cuenta de Apple.</p>
+      </details>
+      <details>
+        <summary>¿El compromiso de 12 meses se paga todo junto?</summary>
+        <p>No. En MikeVoice Pro se cobra $69 MXN cada mes durante 12 meses, $828 MXN en total. Puedes cancelar la renovación cuando quieras: los pagos del compromiso vigente se completan y ya no empieza otro.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si cancelo Pro?</summary>
+        <p>Tus notas y lecturas no se borran: las sigues viendo, escuchando y copiando en MikeVoice. Solo ya no puedes guardar notas nuevas por encima de 20 ni usar las funciones Pro.</p>
+      </details>
+      <details>
+        <summary>¿Hay precio para estudiantes?</summary>
+        <p>Sí. MikeVoice Pro Estudiante cuesta $579 MXN al año, pagado por adelantado, con todo lo de Pro. Es para estudiantes y basta con tu declaración.</p>
+      </details>
+      <details>
+        <summary>¿La transcripción y el resumen son exactos?</summary>
+        <p>No siempre: la transcripción y el resumen de MikeVoice dependen del ruido, de cómo hablas y del modelo de tu iPhone. El diccionario personal ayuda con nombres y palabras difíciles. Revisa el texto antes de usarlo para algo importante.</p>
+      </details>
+      <details>
+        <summary>¿Hay versión para Android?</summary>
+        <p>Por ahora MikeVoice es solo para iPhone y funciona en iOS 17 o posterior.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 11 · CIERRE -->
+  <section class="closing">
+    <div class="wrap reveal">
+      <img class="app" src="assets/img/icon-192.png" alt="" width="96" height="96">
+      <h2 class="h2">Habla y queda escrito. <span class="grad">Copia y te lo lee.</span></h2>
+      <div class="actions">
+        <a class="btn btn-lg" data-cta role="link" aria-disabled="true">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+        </a>
+        <p class="cta-note" data-cta-note>Empieza gratis · Para iPhone · Estamos por publicarla</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · MÁS APPS DE APPSMIKE -->
+  <section class="more-apps" aria-labelledby="mas-apps">
+    <div class="wrap">
+      <div class="more-head">
+        <h2 id="mas-apps">Más apps de AppsMike</h2>
+        <a href="/#apps">Ver todas</a>
+      </div>
+      <div class="more-grid">
+        <a class="more-card" href="/mikecash/">
+          <img src="assets/img/apps/mikecash.png" alt="" width="44" height="44" loading="lazy">
+          <span><strong>MikeCash</strong><span>Tus tarjetas de crédito, en orden.</span></span>
+        </a>
+        <a class="more-card" href="/mikepack/">
+          <img src="assets/img/apps/mikepack.png" alt="" width="44" height="44" loading="lazy">
+          <span><strong>MikePack</strong><span>Audio por capítulos, con notas.</span></span>
+        </a>
+        <a class="more-card" href="/eka/">
+          <img src="assets/img/apps/eka.png" alt="" width="44" height="44" loading="lazy">
+          <span><strong>EKA</strong><span>Cartas para niños de 3 a 8 años.</span></span>
+        </a>
+        <a class="more-card" href="/mikefecha/">
+          <img src="assets/img/apps/mikefecha.png" alt="" width="44" height="44" loading="lazy">
+          <span><strong>MikeFecha</strong><span>Entrena «¿Qué día cayó?».</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="assets/img/icon-192.png" alt="" width="32" height="32"><span>MikeVoice</span></a>
+    <!-- TODO(legal): cuando existan los términos, poner su URL en LINKS.terms de js/site.js -->
+    <nav class="links" aria-label="Legal y soporte">
+      <a href="/privacidad/">Aviso de privacidad</a>
+      <a data-link="terms" class="soon">Términos (próximamente)</a>
+      <a href="/soporte/">Soporte</a>
+    </nav>
+    <p>Las transcripciones y los resúmenes de MikeVoice pueden tener errores; revísalos antes de usarlos para algo importante. Las notas, nombres, documentos y duraciones de esta página son ejemplos ilustrativos.</p>
+    <p style="margin-top:8px">© 2026 AppsMike</p>
+    <p style="margin-top:4px">Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time></p>
+  </div>
+</footer>
+</body>
+</html>

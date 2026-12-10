@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MikeFecha: aprende a calcular qué día cayó, de cabeza</title>
+  <meta name="description" content="Aprende a calcular de cabeza el día de la semana de fechas de 2000 a 2099 con un método de tres sumas. App para iPhone, sin cuenta y sin internet.">
+  <link rel="canonical" href="https://appsmike.com/mikefecha/">
+  <meta name="theme-color" content="#070B16">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:title" content="MikeFecha · ¿Qué día cayó? Dilo de cabeza.">
+  <meta property="og:description" content="Aprende a calcular de cabeza el día de la semana de fechas de 2000 a 2099 con un método de tres sumas. App para iPhone, sin cuenta y sin internet.">
+  <meta property="og:url" content="https://appsmike.com/mikefecha/">
+  <meta property="og:image" content="https://appsmike.com/mikefecha/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ícono de MikeFecha junto al título «¿Qué día cayó? Dilo de cabeza.» y la fórmula mes + día + año, residuo entre 7.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikeFecha · ¿Qué día cayó? Dilo de cabeza.">
+  <meta name="twitter:description" content="Aprende a calcular de cabeza el día de la semana de fechas de 2000 a 2099 con un método de tres sumas. App para iPhone, sin cuenta y sin internet.">
+  <meta name="twitter:image" content="https://appsmike.com/mikefecha/assets/og.png">
+
+  <!-- TODO(App Store): cuando exista la ficha, agregar
+       <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://appsmike.com/mikefecha/#app",
+      "name": "MikeFecha",
+      "url": "https://appsmike.com/mikefecha/",
+      "description": "Aprende a calcular de cabeza el día de la semana de fechas de 2000 a 2099 con un método de tres sumas. App para iPhone, sin cuenta y sin internet.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "iOS 17 o posterior",
+      "inLanguage": "es-MX",
+      "image": "https://appsmike.com/mikefecha/assets/img/icon-512.png",
+      "dateModified": "2026-12-10",
+      "publisher": { "@id": "https://appsmike.com/#org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AppsMike", "item": "https://appsmike.com/" },
+        { "@type": "ListItem", "position": 2, "name": "MikeFecha", "item": "https://appsmike.com/mikefecha/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Qué es MikeFecha?", "acceptedAnswer": { "@type": "Answer", "text": "MikeFecha es una app para iPhone que te enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099. Tiene cuatro lecciones, dos taladros y práctica con fechas guiadas y libres." } },
+        { "@type": "Question", "name": "¿Cómo funciona el método?", "acceptedAnswer": { "@type": "Answer", "text": "Sumas el código del mes, el día y el código del año, y te quedas con el residuo entre 7: 1 es lunes y así hasta 6, sábado; 0 es domingo. Por ejemplo, 19 de enero de 2007: 6 + 19 + 1 = 26, residuo 5, viernes." } },
+        { "@type": "Question", "name": "¿Qué fechas cubre?", "acceptedAnswer": { "@type": "Answer", "text": "Del 1 de enero de 2000 al 31 de diciembre de 2099, salvo enero y febrero de los años bisiestos, que esta versión todavía no practica. Son 35,025 fechas y en ninguna te da un día equivocado." } },
+        { "@type": "Question", "name": "¿Necesito cuenta o internet?", "acceptedAnswer": { "@type": "Answer", "text": "No. La app no pide cuenta y no se conecta a internet." } },
+        { "@type": "Question", "name": "¿Dónde se guarda mi progreso?", "acceptedAnswer": { "@type": "Answer", "text": "Solo en tu iPhone. Desde Progreso puedes borrarlo, y la app te pide confirmar antes." } },
+        { "@type": "Question", "name": "¿Me manda notificaciones o lleva rachas?", "acceptedAnswer": { "@type": "Answer", "text": "No. No hay recordatorios ni rachas: practicas cuando quieras y ves tu nivel en cada pieza." } },
+        { "@type": "Question", "name": "¿Está para Android o iPad?", "acceptedAnswer": { "@type": "Answer", "text": "Por ahora es solo para iPhone, con iOS 17 o posterior." } }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Íconos (trazo en --icon; nunca el color de los botones) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<!-- Franja AppsMike -->
+<div class="strip">
+  <div class="wrap">
+    <a class="strip-home" href="/">
+      <svg class="strip-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1E1E25"/><polygon points="12,50 12,14 21,14 21,50" fill="#F4F2EE"/><polygon points="21,14 32,31 32,45 21,28" fill="#A9A49A"/><polygon points="32,31 43,14 43,28 32,45" fill="#D9D4CA"/><polygon points="43,14 52,14 52,50 43,50" fill="#F4F2EE"/><polygon points="43,14 52,14 52,19 43,19" fill="#E8A54B"/></svg>
+      AppsMike
+    </a>
+    <span class="strip-note">Una app de AppsMike</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MikeFecha, ir al inicio">
+      <img src="assets/img/icon-192.png" alt="" width="34" height="34">
+      <span>MikeFecha</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1 · HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap fila">
+      <div class="col-texto">
+        <span class="eyebrow">Cálculo mental de fechas</span>
+        <h1>¿Qué día cayó? <span class="grad">Dilo de cabeza.</span></h1>
+        <p class="sub">MikeFecha es una app para iPhone que te enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099 con un método de tres sumas, y te pone a practicarlo.</p>
+        <div class="actions" id="app-store">
+          <a class="btn btn-lg" data-cta role="link" aria-disabled="true" tabindex="0">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+          </a>
+          <p class="cta-note">Para iPhone · iOS 17 o posterior</p>
+        </div>
+      </div>
+      <div class="col-visual">
+        <div class="card formula-card" role="group" aria-label="La fórmula de la app con un ejemplo resuelto">
+          <span class="card-label">La fórmula de la app</span>
+          <div class="formula">mes + día + año → residuo entre 7</div>
+          <div class="ejemplo">
+            <strong data-ej-fecha>19 de enero de 2007</strong>
+            <span>mes 6 + día 19 + año 1 = 26 → residuo 5 → <b data-ej-dia>viernes</b></span>
+          </div>
+          <ol class="codigos" aria-label="Códigos de día">
+            <li><b>1</b><span>Lun</span></li>
+            <li><b>2</b><span>Mar</span></li>
+            <li><b>3</b><span>Mié</span></li>
+            <li><b>4</b><span>Jue</span></li>
+            <li class="on"><b>5</b><span>Vie</span></li>
+            <li><b>6</b><span>Sáb</span></li>
+            <li><b>0</b><span>Dom</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · TIRA DE CONFIANZA -->
+  <section class="trust" aria-label="Lo esencial">
+    <div class="wrap">
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Funciona sin internet</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin analíticas ni rastreo</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tu progreso, solo en tu iPhone</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · APRENDE -->
+  <section id="funciones">
+    <div class="wrap fila">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Aprende</span>
+        <h2 class="h2">Cuatro lecciones y <span class="grad">ya tienes el método.</span></h2>
+        <p class="lead">Códigos de día, códigos de mes, código de año y la fórmula completa. Cada mes trae una pista para recordarlo, y cada lección cierra con una pregunta para comprobar que quedó.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="card meses-card">
+          <table class="meses">
+            <caption class="sr-only">Código y pista de cada mes</caption>
+            <tbody>
+              <tr><th scope="row">Enero</th><td class="c">6</td><td>Reyes, 6 de enero</td></tr>
+              <tr><th scope="row">Febrero</th><td class="c">2</td><td>Candelaria, 2 de febrero</td></tr>
+              <tr><th scope="row">Marzo</th><td class="c">2</td><td>gemelo de febrero</td></tr>
+              <tr><th scope="row">Abril</th><td class="c">5</td><td>ABRIL tiene 5 letras</td></tr>
+              <tr><th scope="row">Mayo</th><td class="c">0</td><td>sin mayonesa, may-0</td></tr>
+              <tr><th scope="row">Junio</th><td class="c">3</td><td>SOL, 3 letras, entra el verano</td></tr>
+              <tr><th scope="row">Julio</th><td class="c">5</td><td>JULIO tiene 5 letras</td></tr>
+              <tr><th scope="row">Agosto</th><td class="c">1</td><td>empieza con A, la primera letra</td></tr>
+              <tr><th scope="row">Septiembre</th><td class="c">4</td><td>VIVA, 4 letras</td></tr>
+              <tr><th scope="row">Octubre</th><td class="c">6</td><td>TERROR, 6 letras</td></tr>
+              <tr><th scope="row">Noviembre</th><td class="c">2</td><td>Día de Muertos, 2 de noviembre</td></tr>
+              <tr><th scope="row">Diciembre</th><td class="c">4</td><td>PINO / NOEL, 4 letras</td></tr>
+            </tbody>
+          </table>
+          <p class="gemelos">Gemelos: enero = octubre · febrero = marzo · abril = julio · septiembre = diciembre</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · TALADROS -->
+  <section id="taladros">
+    <div class="wrap fila reverse">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Taladros</span>
+        <h2 class="h2">Meses y años, <span class="grad">hasta que salgan solos.</span></h2>
+        <p class="lead">Un taladro te pregunta el código de un mes; otro, el de un año entre 2000 y 2099. Respondes con un toque del 0 al 6 y, bien o mal, ves la cuenta completa.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="card taladro-card" role="group" aria-label="Ejemplo del taladro de años: 2061 tiene código 6">
+          <span class="card-label">¿Qué código tiene el año?</span>
+          <span class="big-num">2061</span>
+          <div class="teclado" aria-hidden="true">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="ok">6</span>
+          </div>
+          <div class="explica">
+            <strong>¡Correcto!</strong>
+            <span>2061: 61 + 15 = 76 → 6</span>
+            <span>61 ÷ 4 = 15 (sin decimales); 76 entre 7 deja 6.</span>
+          </div>
+          <span class="demo-fija">DEMO · imagen fija</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · FECHA GUIADA -->
+  <section id="guiada">
+    <div class="wrap fila">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Fecha guiada</span>
+        <h2 class="h2">Una fecha, <span class="grad">tres pasos.</span></h2>
+        <p class="lead">Primero el código del mes, luego el del año y al final el día. Si algo falla, la app te dice qué repasar: el mes, el año o el día final.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="card guiada-card" role="group" aria-label="Ejemplo de fecha guiada: 2 de noviembre de 2061 cayó en miércoles">
+          <span class="card-label centro">Resultado</span>
+          <span class="guiada-fecha" data-guiada-fecha>2 de noviembre de 2061</span>
+          <div class="chips">
+            <span><b>Mes</b>2<svg aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span><b>Año</b>6<svg aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span><b>Día</b>Mié<svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          </div>
+          <div class="explica">
+            <strong>¡Cayó en <span data-guiada-dia>miércoles</span>!</strong>
+            <span>mes 2 + día 2 + año 6 = 10 → residuo 3 → miércoles</span>
+            <span>Noviembre es 2: Día de Muertos, 2 de noviembre</span>
+            <span>2061: 61 + 15 = 76 → 6</span>
+          </div>
+          <span class="demo-fija centro">DEMO · imagen fija</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · FECHA LIBRE (demo interactiva) -->
+  <section id="libre">
+    <div class="wrap fila reverse">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Fecha libre</span>
+        <h2 class="h2">Ahora sin ayuda. <span class="grad">Pruébalo aquí.</span></h2>
+        <p class="lead">Te da una fecha completa y tú eliges el día. Después ves la cuenta, el código del mes con su pista y el del año. Toca un día en la demo.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="demo">
+          <span class="demo-tag">DEMO · reproduce la pantalla Fecha libre</span>
+          <div class="ios" role="group" aria-label="Demo interactiva: ¿Qué día cayó?" data-demo>
+            <div class="ios-bar">
+              <span class="ios-back" aria-hidden="true"><svg width="12" height="18" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg>MikeFecha</span>
+              Fecha libre
+            </div>
+            <div class="ios-body">
+              <p class="ios-sesion" aria-live="polite" data-sesion>Sesión nueva</p>
+              <div class="ios-prompt">
+                <span>¿Qué día cayó?</span>
+                <strong data-fecha>19 de enero de 2007</strong>
+              </div>
+              <div class="pad">
+                <button type="button" data-dia="1" aria-pressed="false" aria-label="Lunes">Lun</button>
+                <button type="button" data-dia="2" aria-pressed="false" aria-label="Martes">Mar</button>
+                <button type="button" data-dia="3" aria-pressed="false" aria-label="Miércoles">Mié</button>
+                <button type="button" data-dia="4" aria-pressed="false" aria-label="Jueves">Jue</button>
+                <button type="button" data-dia="5" aria-pressed="false" aria-label="Viernes">Vie</button>
+                <button type="button" data-dia="6" aria-pressed="false" aria-label="Sábado">Sáb</button>
+                <button type="button" data-dia="0" aria-pressed="false" aria-label="Domingo">Dom</button>
+              </div>
+              <div class="ios-feedback" data-feedback aria-live="polite" hidden>
+                <svg class="fb-ok" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#15803D"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="fb-mal" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z" fill="none" stroke="#C2570C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div>
+                  <strong data-titulo></strong>
+                  <span data-linea></span>
+                  <span data-linea></span>
+                  <span data-linea></span>
+                </div>
+              </div>
+              <button type="button" class="ios-next" data-otra hidden>Otra fecha</button>
+              <p class="ios-sinjs">Respuesta: cayó en viernes. mes 6 + día 19 + año 1 = 26 → residuo 5 → viernes.</p>
+            </div>
+          </div>
+          <span class="demo-nota">Fechas reales, calculadas con el método y comprobadas con el calendario.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · PROGRESO -->
+  <section id="progreso">
+    <div class="wrap fila">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Progreso</span>
+        <h2 class="h2">Tu nivel por pieza, <span class="grad">sin rachas ni castigos.</span></h2>
+        <p class="lead">Meses, años, fecha guiada y fecha libre llevan su propia cuenta: intentos, precisión y la mediana de tu tiempo. También ves tus errores recientes con la explicación.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="card niveles-card">
+          <span class="card-label">Los cuatro niveles</span>
+          <dl class="niveles">
+            <div><dt>Sin empezar</dt><dd>Aún no hay intentos</dd></div>
+            <div><dt>Aprendiendo</dt><dd>Ya empezaste</dd></div>
+            <div><dt>En camino</dt><dd>10 intentos o más y 70 % en los últimos 20</dd></div>
+            <div><dt>Dominado</dt><dd>20 intentos o más y 90 % en los últimos 20</dd></div>
+          </dl>
+          <span class="demo-fija">Reglas tal como las calcula la app.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Y ADEMÁS -->
+  <section aria-labelledby="mas" id="ademas">
+    <div class="wrap">
+      <h2 class="h2 reveal" id="mas">Y además</h2>
+      <div class="bento">
+        <article class="tile reveal"><h3>Sugerencia de qué practicar</h3><p>El inicio te propone la primera pieza que aún no dominas.</p></article>
+        <article class="tile reveal"><h3>Sabes qué falló</h3><p>Cada error se marca como mes, año o día final.</p></article>
+        <article class="tile reveal"><h3>Cronómetro silencioso</h3><p>Mide tu tiempo sin presionarte y muestra la mediana por pieza.</p></article>
+        <article class="tile reveal"><h3>Vibración al responder</h3><p>Una vibración distinta para acierto y error.</p></article>
+        <article class="tile reveal"><h3>VoiceOver y texto grande</h3><p>Botones con nombre y teclados que se reacomodan con letra grande.</p></article>
+        <article class="tile reveal"><h3>Borrar con confirmación</h3><p>Borras tu progreso solo después de confirmar cuántos intentos se van.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · CAPTURAS (pendientes: al copiar las imágenes reales con estos nombres a assets/img/, la página las toma sola) -->
+  <section id="capturas" aria-labelledby="capturas-h">
+    <div class="wrap">
+      <h2 class="h2 reveal" id="capturas-h">Así se ve <span class="grad">en tu iPhone.</span></h2>
+      <div class="galeria">
+        <figure class="captura" data-captura="assets/img/inicio.jpg" data-alt="Pantalla de inicio de MikeFecha con la sugerencia de qué practicar y las piezas: lecciones, taladros, fecha guiada, fecha libre y progreso.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: pantalla de inicio"><b>Captura pendiente</b><code>inicio.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Inicio</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/aprende.jpg" data-alt="Lección de MikeFecha con los códigos de los meses y su pista para recordarlos.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: lecciones"><b>Captura pendiente</b><code>aprende.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Aprende</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/taladro.jpg" data-alt="Taladro de años de MikeFecha: pregunta el código de un año y muestra el teclado del 0 al 6.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: taladro"><b>Captura pendiente</b><code>taladro.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Taladros</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/fecha-guiada.jpg" data-alt="Fecha guiada de MikeFecha: el resultado con el código del mes, el del año y el día.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: fecha guiada"><b>Captura pendiente</b><code>fecha-guiada.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Fecha guiada</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/fecha-libre.jpg" data-alt="Fecha libre de MikeFecha: pregunta qué día cayó una fecha y muestra la cuenta al responder.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: fecha libre"><b>Captura pendiente</b><code>fecha-libre.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Fecha libre</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/progreso.jpg" data-alt="Pantalla Progreso de MikeFecha con el nivel, los intentos, la precisión y la mediana de tiempo de cada pieza.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: progreso"><b>Captura pendiente</b><code>progreso.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Progreso</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · PRIVACIDAD -->
+  <section id="privacidad">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Privacidad</span>
+        <h2 class="h2">Tu práctica <span class="grad">se queda en tu iPhone.</span></h2>
+      </div>
+      <div class="priv">
+        <div class="tile reveal"><h3>Qué guarda</h3><p>Cada intento: la pregunta, si acertaste, tu tiempo y qué parte falló. Solo en el iPhone, y lo borras cuando quieras desde Progreso.</p></div>
+        <div class="tile reveal"><h3>Qué sale del iPhone</h3><p>Nada. No hay cuenta, servidor, analíticas ni rastreo, y la app no se conecta a internet.</p></div>
+      </div>
+      <p class="footnote">Si respaldas tu iPhone, el respaldo de Apple puede incluir los datos de las apps.</p>
+    </div>
+  </section>
+
+  <!-- 11 · FAQ -->
+  <section id="faq">
+    <div class="wrap faq">
+      <h2 class="h2 reveal">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué es MikeFecha?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>MikeFecha es una app para iPhone que te enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099. Tiene cuatro lecciones, dos taladros y práctica con fechas guiadas y libres.</p>
+      </details>
+      <details>
+        <summary>¿Cómo funciona el método?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Sumas el código del mes, el día y el código del año, y te quedas con el residuo entre 7: 1 es lunes y así hasta 6, sábado; 0 es domingo. Por ejemplo, 19 de enero de 2007: 6 + 19 + 1 = 26, residuo 5, viernes.</p>
+      </details>
+      <details>
+        <summary>¿Qué fechas cubre?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Del 1 de enero de 2000 al 31 de diciembre de 2099, salvo enero y febrero de los años bisiestos, que esta versión todavía no practica. Son 35,025 fechas y en ninguna te da un día equivocado.</p>
+      </details>
+      <details>
+        <summary>¿Necesito cuenta o internet?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>No. La app no pide cuenta y no se conecta a internet.</p>
+      </details>
+      <details>
+        <summary>¿Dónde se guarda mi progreso?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Solo en tu iPhone. Desde Progreso puedes borrarlo, y la app te pide confirmar antes.</p>
+      </details>
+      <details>
+        <summary>¿Me manda notificaciones o lleva rachas?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>No. No hay recordatorios ni rachas: practicas cuando quieras y ves tu nivel en cada pieza.</p>
+      </details>
+      <details>
+        <summary>¿Está para Android o iPad?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Por ahora es solo para iPhone, con iOS 17 o posterior.</p>
+      </details>
+      <p class="actualizado">Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time></p>
+    </div>
+  </section>
+
+  <!-- 12 · CIERRE -->
+  <section class="closing">
+    <div class="wrap reveal">
+      <img class="app" src="assets/img/icon-192.png" alt="Ícono de MikeFecha: una M blanca junto a una hoja de calendario sobre fondo azul marino" width="72" height="72">
+      <h2 class="h2">¿Qué día cayó? <span class="grad">Dilo de cabeza.</span></h2>
+      <div class="actions">
+        <a class="btn btn-lg" data-cta role="link" aria-disabled="true" tabindex="0">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+        </a>
+        <p class="cta-note">Para iPhone · iOS 17 o posterior</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p>Las fechas de ejemplo son reales y están calculadas con el método de la app.</p>
+    <nav aria-label="Legal y soporte">
+      <a href="/privacidad/">Privacidad</a>
+      <span>Términos · pendiente</span>
+      <a href="/soporte/">Soporte</a>
+    </nav>
+  </div>
+</footer>
+
+<section class="mas-apps" aria-labelledby="mas-apps">
+  <div class="wrap">
+    <div class="mas-head">
+      <h2 id="mas-apps">Más apps de AppsMike</h2>
+      <a href="/#apps">Ver todas</a>
+    </div>
+    <div class="mas-grid">
+      <a class="mas-app" href="/mikecash/"><img src="assets/img/apps/mikecash.png" alt="" width="44" height="44"><span><b>MikeCash</b><span>Tus tarjetas de crédito, en orden.</span></span></a>
+      <a class="mas-app" href="/mikevoice/"><img src="assets/img/apps/mikevoice.png" alt="" width="44" height="44"><span><b>MikeVoice</b><span>Dicta notas y escucha tus textos.</span></span></a>
+      <a class="mas-app" href="/mikepack/"><img src="assets/img/apps/mikepack.png" alt="" width="44" height="44"><span><b>MikePack</b><span>Audio por capítulos, con notas.</span></span></a>
+      <a class="mas-app" href="/eka/"><img src="assets/img/apps/eka.png" alt="" width="44" height="44"><span><b>EKA</b><span>Cartas para niños de 3 a 8 años.</span></span></a>
+    </div>
+    <p class="copy">© 2026 AppsMike · <a href="/">appsmike.com</a></p>
+  </div>
+</section>
+</body>
+</html>

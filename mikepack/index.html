@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MikePack · Escucha por capítulos, quédate con lo que importa</title>
+  <meta name="description" content="MikePack reproduce tus packs de audio por capítulos en el iPhone: retoma donde te quedaste, ajusta la velocidad y guarda momentos con notas. Sin cuenta.">
+  <link rel="canonical" href="https://appsmike.com/mikepack/">
+  <meta name="theme-color" content="#05070C">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:title" content="MikePack · Escucha por capítulos, quédate con lo que importa">
+  <meta property="og:description" content="MikePack reproduce tus packs de audio por capítulos en el iPhone: retoma donde te quedaste, ajusta la velocidad y guarda momentos con notas. Sin cuenta.">
+  <meta property="og:url" content="https://appsmike.com/mikepack/">
+  <meta property="og:image" content="https://appsmike.com/mikepack/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MikePack en modo manejo, con botones grandes para pausar y saltar.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikePack · Escucha por capítulos, quédate con lo que importa">
+  <meta name="twitter:description" content="MikePack reproduce tus packs de audio por capítulos en el iPhone: retoma donde te quedaste, ajusta la velocidad y guarda momentos con notas. Sin cuenta.">
+  <meta name="twitter:image" content="https://appsmike.com/mikepack/assets/og.png">
+  <meta name="twitter:image:alt" content="MikePack en modo manejo, con botones grandes para pausar y saltar.">
+  <!-- Smart App Banner: descomentar y poner el app-id cuando exista la ficha del App Store.
+  <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX">
+  -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://appsmike.com/mikepack/#app",
+      "name": "MikePack",
+      "description": "MikePack es una app para iPhone que reproduce packs de audio por capítulos (archivos ZIP que tú importas): retoma donde ibas, ajusta la velocidad y guarda el minuto exacto con notas. Sin cuenta.",
+      "url": "https://appsmike.com/mikepack/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "iOS",
+      "inLanguage": "es-MX",
+      "image": "https://appsmike.com/mikepack/assets/og.png",
+      "publisher": {
+        "@id": "https://appsmike.com/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://appsmike.com/mikepack/#web",
+      "url": "https://appsmike.com/mikepack/",
+      "name": "MikePack · Escucha por capítulos, quédate con lo que importa",
+      "inLanguage": "es-MX",
+      "dateModified": "2026-12-10",
+      "isPartOf": {
+        "@id": "https://appsmike.com/#web"
+      },
+      "about": {
+        "@id": "https://appsmike.com/mikepack/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://appsmike.com/mikepack/#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://appsmike.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://appsmike.com/mikepack/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AppsMike",
+          "item": "https://appsmike.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MikePack",
+          "item": "https://appsmike.com/mikepack/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://appsmike.com/mikepack/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es MikePack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MikePack es una app para iPhone que reproduce packs de audio por capítulos: retoma donde ibas, ajusta la velocidad y guarda el minuto exacto con notas. No pide cuenta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Ya está disponible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todavía no. MikePack está por publicarse en el App Store; cuando esté, los botones de esta página llevarán a su ficha."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es un pack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un pack es un archivo ZIP en formato MikePack con audios por capítulo y, si los trae, transcripciones y fragmentos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿De dónde saco packs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MikePack no incluye packs ni los crea: importas archivos ZIP en formato MikePack que ya tengas, desde Archivos, Google Drive o con Compartir. Hoy no hay una tienda de packs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes empezar gratis en MikePack con hasta 3 packs. Pro cuesta $59 MXN/mes o $599 MXN/año por adelantado. Los precios finales se confirman en el App Store antes de pagar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona el mes de prueba de Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MikePack Pro incluye 1 mes de prueba, una vez por cuenta de Apple, y no se te cobra durante la prueba. Si no quieres continuar, cancela antes de que termine desde tu cuenta de Apple."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si cancelo Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tus packs y notas siguen en MikePack, no se borran. Ya no puedes agregar más de 3 packs ni usar las funciones Pro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona sin internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí: MikePack reproduce el audio de los capítulos sin conexión. Los fragmentos de video se ven en YouTube y necesitan internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde viven mis datos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En tu iPhone. MikePack no pide cuenta y no tiene servidor propio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay versión para Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Por ahora MikePack es solo para iPhone."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Íconos (trazo en --icon; nunca el color de los botones) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-bank-off" viewBox="0 0 24 24"><path d="M3 10h18L12 4 3 10z"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/><path d="M2 2l20 20"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></symbol>
+</svg>
+
+<div class="am-strip">
+  <div class="wrap">
+    <a class="am-home" href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>AppsMike</a>
+    <span class="am-tag">Una app de AppsMike</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MikePack, ir al inicio">
+      <img src="assets/img/icon-192.png" alt="" width="32" height="32"><span>MikePack</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#funciones">Funciones</a><a href="#precio">Precio</a><a href="#privacidad">Privacidad</a><a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn" data-cta role="link" aria-disabled="true">Muy pronto<span class="sr-only"> en el App Store</span></a>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="inicio">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Para quien aprende escuchando</span>
+        <h1>Escucha por capítulos y <span class="grad">quédate con lo que importa.</span></h1>
+        <p class="sub">MikePack es una app para iPhone que reproduce packs de audio por capítulos (archivos ZIP que tú importas): retoma donde ibas, ajusta la velocidad y guarda el minuto exacto con notas. Sin cuenta.</p>
+        <div class="actions" id="descargar">
+          <a class="btn btn-lg" data-cta data-cta-label="Descargar MikePack" role="link" aria-disabled="true">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+          </a>
+          <p class="cta-note" data-cta-note>Empieza gratis · Para iPhone · Estamos por publicarla</p>
+        </div>
+      </div>
+      <div class="hero-device">
+        <div class="phone"><img src="assets/img/manejo.jpg" width="659" height="1434" fetchpriority="high" alt="Modo manejo de MikePack: capítulo 2, Bloques de enfoque, con botones grandes para saltar 15 segundos, reproducir, guardar favorito y grabar nota de voz."></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Lo esencial">
+    <div class="wrap"><ul>
+      <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Tus packs viven en tu iPhone</li>
+      <li><svg aria-hidden="true"><use href="#i-user-off"/></svg>Sin cuenta</li>
+      <li><svg aria-hidden="true"><use href="#i-eye-off"/></svg>Sin analíticas</li>
+    </ul></div>
+  </section>
+
+  <section id="funciones">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Reproductor</span>
+        <h2 class="h2">A tu ritmo, <span class="grad">sin perder el hilo.</span></h2>
+        <p class="lead">Velocidad de 0.75× a 2× y saltos de 5, 10, 15 o 30 segundos. Toca una velocidad:</p>
+        <div class="rates" role="group" aria-label="Velocidad de reproducción de ejemplo">
+          <button class="rate" type="button" data-rate="0.75" aria-pressed="false">0.75×</button><button class="rate" type="button" data-rate="1" aria-pressed="false">1×</button><button class="rate" type="button" data-rate="1.25" aria-pressed="true">1.25×</button><button class="rate" type="button" data-rate="1.5" aria-pressed="false">1.5×</button><button class="rate" type="button" data-rate="1.75" aria-pressed="false">1.75×</button><button class="rate" type="button" data-rate="2" aria-pressed="false">2×</button>
+        </div>
+        <div class="result" aria-live="polite" data-result><div class="total"><b>24 min</b></div><p class="muted">para un capítulo de 30 minutos a 1.25×</p></div>
+      </div>
+      <div class="reveal">
+        <div class="callouts" style="grid-template-columns:1fr">
+          <div class="callout"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Modo manejo</h3><p class="muted">Botones grandes para pausar, saltar y guardar sin buscar en la pantalla.</p></div>
+          <div class="callout"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><h3>Pantalla bloqueada y audífonos</h3><p class="muted">El audio sigue en segundo plano y lo controlas sin abrir la app.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capitulos">
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Capítulos</span>
+        <h2 class="h2">Retoma justo <span class="grad">donde te quedaste.</span></h2>
+        <p class="lead">Cada capítulo guarda su avance. Ves cuáles ya escuchaste y sigues con un toque. Si vuelves a importar un pack, conservas tu progreso.</p>
+      </div>
+      <div class="reveal"><div class="phone"><img src="assets/img/pack.jpg" width="659" height="1434" loading="lazy" alt="Pack de ejemplo Ordena tu semana sin prisa: botón Continuar escuchando, 9 fragmentos, 3 notas y 5 capítulos con su avance."></div></div>
+    </div>
+  </section>
+
+  <section id="notas" data-pro>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Notas de voz</span> <span class="pro-tag">Pro</span>
+        <h2 class="h2">Dilo antes de <span class="grad">que se te olvide.</span></h2>
+        <p class="lead">Graba una nota desde el capítulo y se transcribe en tu iPhone. Queda con el minuto exacto, lista para editar, copiar o compartir.</p>
+      </div>
+      <div class="reveal"><div class="phone"><img src="assets/img/notas.jpg" width="659" height="1434" loading="lazy" alt="Lista de momentos guardados de MikePack, cada uno con capítulo, minuto, nota y botones para editar, copiar y compartir."></div></div>
+    </div>
+  </section>
+
+  <section id="buscar" data-pro>
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Búsqueda</span> <span class="pro-tag">Pro</span>
+        <h2 class="h2">¿Dónde lo <span class="grad">dijeron?</span></h2>
+        <p class="lead">Busca una palabra en las transcripciones de todos tus packs y abre el capítulo desde el resultado.</p>
+        <p class="footnote">Con Apple Intelligence (iOS 26 o posterior, en un iPhone compatible), MikePack también redacta en el teléfono una respuesta a partir de los pasajes encontrados, citando el pack y el minuto.</p>
+      </div>
+      <div class="ui reveal" role="group" aria-label="Ejemplo de resultados de búsqueda">
+        <div class="ui-head"><span class="ui-title">«semana»</span><span class="chip">2 pasajes</span></div>
+        <div class="tx"><span>…un bloque antes del correo… pruébalo esta semana</span><span class="amount">Cap. 2</span><span class="d">Ordena tu semana sin prisa</span></div>
+        <div class="tx"><span>…qué se mueve… pruébalo esta semana</span><span class="amount">Cap. 4</span><span class="d">Ordena tu semana sin prisa</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ademas" aria-labelledby="ademas-titulo">
+    <div class="wrap">
+      <div class="reveal"><span class="eyebrow">Y además</span><h2 class="h2" id="ademas-titulo" style="font-size:clamp(28px,4.6vw,44px)">Tu biblioteca, en orden.</h2></div>
+      <div class="bento">
+        <article class="tile reveal"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><h3>Importa desde donde lo tengas</h3><p>Abre el ZIP desde Archivos, Google Drive o con Compartir.</p></article>
+        <article class="tile reveal"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><h3>Filtra y encuentra</h3><p>Por estado, tema, canal o persona.</p></article>
+        <article class="tile reveal"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><h3>Cuida tu espacio</h3><p>Ve cuánto pesa cada pack y borra los que ya escuchaste sin perder tus notas.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacidad">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Privacidad</span>
+        <h2 class="h2">Lo que escuchas <span class="grad">es asunto tuyo.</span></h2>
+        <ul class="plist">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-user-off"/></svg><div><strong>Sin cuenta ni correo</strong><span>Abres la app e importas. No hay registro.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-cloud-off"/></svg><div><strong>Sin servidor propio</strong><span>Tus packs, avance y notas se guardan en tu iPhone.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><div><strong>Tu voz se transcribe en el teléfono</strong><span>Las notas de voz no se envían a un servidor.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg><div><strong>Qué sí sale a internet</strong><span>Si abres un fragmento de video, se carga desde YouTube y aplican sus políticas. Si importas desde Drive o iCloud, iOS descarga el archivo.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="precio">
+    <div class="wrap">
+      <div class="reveal" style="text-align:center"><span class="eyebrow">Precio</span><h2 class="h2">Empieza gratis. <span class="grad">Crece cuando tu biblioteca crezca.</span></h2></div>
+      <div class="plans">
+        <article class="price-card plan reveal" data-plan="gratis">
+          <h3 class="plan-name">Gratis</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Hasta 3 packs en tu biblioteca</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Reproductor completo y modo manejo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Favoritos con el minuto exacto</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta</li>
+          </ul>
+          <a class="btn btn-secondary" data-cta data-cta-label="Empezar gratis" role="link" aria-disabled="true"><span>Muy pronto en el App Store</span></a>
+        </article>
+        <article class="price-card plan featured reveal" data-plan="pro">
+          <div class="badges"><span class="badge">1 mes de prueba</span></div>
+          <h3 class="plan-name">Pro</h3>
+          <div class="price">$59 <small>MXN/mes</small></div>
+          <p class="commit">Se cobra cada mes · Cancela cuando quieras</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Packs ilimitados</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Notas de voz transcritas</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Búsqueda en todas tus transcripciones</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Exporta tus notas</li>
+          </ul>
+          <a class="btn" data-cta data-cta-label="Probar Pro 1 mes" role="link" aria-disabled="true"><span>Muy pronto en el App Store</span></a>
+          <p class="alt-prices">O <span class="nowrap">$599 MXN/año</span> por adelantado</p>
+        </article>
+      </div>
+      <div class="anchor reveal" id="ancla">
+        <h3>El año sale en menos de $50 al mes.</h3>
+        <p>12 meses pagados uno por uno suman <span class="nowrap">$708 MXN</span>. El plan anual cuesta <span class="nowrap">$599 MXN</span>: <span class="nowrap">$109 menos.</span></p>
+      </div>
+      <p class="fine" id="letra-chica">Precios en MXN. La suscripción se cobra a través de Apple y se renueva automáticamente salvo que canceles la renovación. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <h2 class="h2 reveal" style="margin-bottom:28px">Preguntas</h2>
+      <details><summary>¿Qué es MikePack?</summary><p>MikePack es una app para iPhone que reproduce packs de audio por capítulos: retoma donde ibas, ajusta la velocidad y guarda el minuto exacto con notas. No pide cuenta.</p></details>
+      <details><summary>¿Ya está disponible?</summary><p>Todavía no. MikePack está por publicarse en el App Store; cuando esté, los botones de esta página llevarán a su ficha.</p></details>
+      <details><summary>¿Qué es un pack?</summary><p>Un pack es un archivo ZIP en formato MikePack con audios por capítulo y, si los trae, transcripciones y fragmentos.</p></details>
+      <details><summary>¿De dónde saco packs?</summary><p>MikePack no incluye packs ni los crea: importas archivos ZIP en formato MikePack que ya tengas, desde Archivos, Google Drive o con Compartir. Hoy no hay una tienda de packs.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Puedes empezar gratis en MikePack con hasta 3 packs. Pro cuesta $59 MXN/mes o $599 MXN/año por adelantado. Los precios finales se confirman en el App Store antes de pagar.</p></details>
+      <details><summary>¿Cómo funciona el mes de prueba de Pro?</summary><p>MikePack Pro incluye 1 mes de prueba, una vez por cuenta de Apple, y no se te cobra durante la prueba. Si no quieres continuar, cancela antes de que termine desde tu cuenta de Apple.</p></details>
+      <details><summary>¿Qué pasa si cancelo Pro?</summary><p>Tus packs y notas siguen en MikePack, no se borran. Ya no puedes agregar más de 3 packs ni usar las funciones Pro.</p></details>
+      <details><summary>¿Funciona sin internet?</summary><p>Sí: MikePack reproduce el audio de los capítulos sin conexión. Los fragmentos de video se ven en YouTube y necesitan internet.</p></details>
+      <details><summary>¿Dónde viven mis datos?</summary><p>En tu iPhone. MikePack no pide cuenta y no tiene servidor propio.</p></details>
+      <details><summary>¿Hay versión para Android?</summary><p>Por ahora MikePack es solo para iPhone.</p></details>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap reveal">
+      <img class="app" src="assets/img/icon-192.png" alt="" width="96" height="96">
+      <h2 class="h2">Escucha por capítulos y <span class="grad">quédate con lo que importa.</span></h2>
+      <div class="actions">
+        <a class="btn btn-lg" data-cta data-cta-label="Descargar MikePack" role="link" aria-disabled="true">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+          </a>
+          <p class="cta-note" data-cta-note>Empieza gratis · Para iPhone · Estamos por publicarla</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="more-apps" id="mas-apps" aria-labelledby="mas-apps-titulo">
+  <div class="wrap">
+    <div class="more-head">
+      <h2 id="mas-apps-titulo">Más apps de AppsMike</h2>
+      <a href="/#apps">Ver todas</a>
+    </div>
+    <ul class="more-grid">
+      <li><a href="/mikecash/"><strong>MikeCash</strong><span>Tus tarjetas de crédito, en orden.</span></a></li>
+      <li><a href="/mikevoice/"><strong>MikeVoice</strong><span>Dicta notas y escucha tus textos.</span></a></li>
+      <li><a href="/eka/"><strong>EKA</strong><span>Cartas para niños de 3 a 8 años.</span></a></li>
+      <li><a href="/mikefecha/"><strong>MikeFecha</strong><span>Entrena «¿Qué día cayó?».</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="assets/img/icon-192.png" alt="" width="32" height="32"><span>MikePack</span></a>
+    <!-- TODO(legal): cuando se publiquen los términos, poner su URL en LINKS.terms de js/site.js -->
+    <nav class="links" aria-label="Legal y soporte">
+      <a data-link="privacy" href="/privacidad/">Aviso de privacidad</a><a data-link="terms" data-label="Términos de uso">Términos (próximamente)</a><a data-link="support" href="/soporte/">Soporte</a>
+    </nav>
+    <p>Los packs, personas, canales y textos de esta página son ejemplos ficticios.</p>
+    <p style="margin-top:8px">Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time>.</p>
+    <p style="margin-top:8px">© 2026 AppsMike.</p>
+  </div>
+</footer>
+</body>
+</html>

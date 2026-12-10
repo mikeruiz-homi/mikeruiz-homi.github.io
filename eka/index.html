@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EKA: juego de cartas para niños de 3 a 8 años | AppsMike</title>
+  <meta name="description" content="Juego de cartas para iPhone y iPad para niños de 3 a 8 años: encuentra el par, en 5 idiomas y 5 mundos. Habla en voz alta y funciona sin internet.">
+  <link rel="canonical" href="https://appsmike.com/eka/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1C3C9C">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="EKA: juego de cartas para niños de 3 a 8 años">
+  <meta property="og:description" content="Juego de cartas para iPhone y iPad para niños de 3 a 8 años: encuentra el par, en 5 idiomas y 5 mundos. Habla en voz alta y funciona sin internet.">
+  <meta property="og:url" content="https://appsmike.com/eka/">
+  <meta property="og:image" content="https://appsmike.com/eka/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eka, el camaleón arcoíris, junto a dos cartas de EKA con un personaje repetido.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EKA: juego de cartas para niños de 3 a 8 años">
+  <meta name="twitter:description" content="Juego de cartas para iPhone y iPad para niños de 3 a 8 años: encuentra el par, en 5 idiomas y 5 mundos. Habla en voz alta y funciona sin internet.">
+  <meta name="twitter:image" content="https://appsmike.com/eka/assets/og.png">
+
+  <!-- TODO(App Store): poner solo cuando exista el ID de App Store
+       <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
+  <!-- llms.txt vive solo en el paraguas (appsmike.com/llms.txt); la entrada de EKA está en README.md. -->
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://appsmike.com/eka/#app",
+      "name": "EKA",
+      "url": "https://appsmike.com/eka/",
+      "description": "Juego de cartas para niños de 3 a 8 años: en cada par de cartas hay exactamente un personaje repetido.",
+      "operatingSystem": "iOS 16 o posterior, iPadOS 16 o posterior",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Juego de cartas para niños",
+      "inLanguage": [
+        "es",
+        "en",
+        "pt-BR",
+        "fr",
+        "ru"
+      ],
+      "audience": {
+        "@type": "PeopleAudience",
+        "suggestedMinAge": 3,
+        "suggestedMaxAge": 8
+      },
+      "typicalAgeRange": "3-8",
+      "image": "https://appsmike.com/eka/assets/img/icono-512.png",
+      "screenshot": [
+        "https://appsmike.com/eka/assets/img/inicio.jpg",
+        "https://appsmike.com/eka/assets/img/detective.jpg"
+      ],
+      "publisher": {
+        "@id": "https://appsmike.com/#org"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://appsmike.com/#org"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AppsMike",
+          "item": "https://appsmike.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EKA",
+          "item": "https://appsmike.com/eka/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es EKA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EKA es un juego de cartas para iPhone y iPad para niñas y niños de 3 a 8 años. En cada par de cartas hay exactamente un personaje repetido, y los juegos van de encontrarlo a clasificar, contar y recordar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Para qué edad es?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De 3 a 8 años. Cada nivel tiene una edad mínima, y el adulto pone la edad de cada niño en su perfil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesita internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. EKA funciona completa sin internet, también en modo avión, y no abre páginas web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Mi hijo necesita saber leer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cada pregunta se dice en voz alta, los botones llevan ícono y la app avanza sola al terminar un nivel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué idiomas está?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En español, inglés, portugués de Brasil, francés y ruso, y se cambia dentro de la app. Algunos videos de EKA TV solo están en español."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona en iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Funciona en iPhone y iPad con iOS 16 o posterior; en iPad gira en las cuatro orientaciones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué datos recoge EKA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ninguno. No tiene cuenta, anuncios ni analítica, y no manda nada a internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde se guarda el progreso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En el propio iPhone o iPad, y entra en su copia de seguridad. Si borras la app y no tienes respaldo, el progreso se pierde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Pueden jugar dos niños a la vez?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. En «Juntos» juegan dos en el mismo dispositivo, frente a frente o lado a lado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito las cartas físicas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Todos los juegos de la app van en la pantalla; Árbitro y «Juegos con tus cartas» son para quien además tiene la baraja de EKA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EKA todavía no está en el App Store. El precio se confirmará ahí cuando se publique."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay versión para Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. EKA es solo para iPhone y iPad."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Íconos (trazo en --icon; nunca el color de los botones) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.4a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M3 3l18 18"/></symbol>
+  <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6M3 3l18 18"/></symbol>
+  <symbol id="i-voz" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></symbol>
+</svg>
+
+<div class="studio">
+  <div class="wrap">
+    <a href="/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1E1E25"/><polygon points="12,50 12,14 21,14 21,50" fill="#F4F2EE"/><polygon points="21,14 32,31 32,45 21,28" fill="#A9A49A"/><polygon points="32,31 43,14 43,28 32,45" fill="#D9D4CA"/><polygon points="43,14 52,14 52,50 43,50" fill="#F4F2EE"/><polygon points="43,14 52,14 52,19 43,19" fill="#E8A54B"/></svg>
+      AppsMike
+    </a>
+    <span>Una app de AppsMike</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="EKA, ir al inicio">
+      <img src="assets/img/icono-192.png" alt="" width="40" height="40">
+      <span>EKA</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#como">Cómo se juega</a>
+      <a href="#mundos">Mundos e idiomas</a>
+      <a href="#familias">Para familias</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1 · HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Para niñas y niños de 3 a 8 años</span>
+        <h1>Juego de cartas para encontrar el par, en iPhone y iPad.</h1>
+        <p class="sub" id="definicion"><strong>EKA es un juego de cartas para iPhone y iPad para niñas y niños de 3 a 8 años</strong> en el que cada par de cartas comparte exactamente un personaje. Dice todo en voz alta, viene en 5 idiomas y 5 mundos, y funciona sin internet.</p>
+        <div class="actions" id="cta-hero">
+          <span class="btn" data-cta role="link" aria-disabled="true" aria-label="EKA en el App Store: muy pronto">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+          </span>
+          <p class="note">Para iPhone y iPad · iOS 16 o posterior · <span class="nowrap">Actualizado: <time datetime="2026-12-10">10 de diciembre de 2026</time></span></p>
+        </div>
+      </div>
+      <div class="hero-phone">
+        <div class="device">
+          <img src="assets/img/inicio.jpg" width="414" height="900" fetchpriority="high"
+               alt="Inicio de EKA en iPhone: Eka saluda «¡Hola! ¿Jugamos?», botón grande Jugar, Sorpresa y seis cartas de juegos: Conoce, Encuentra, Clasifica, Memoria, Cuenta y Detective.">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · FRANJA DE CONFIANZA -->
+  <div class="trust hondo" role="region" aria-label="Lo esencial">
+    <ul class="wrap">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg>Sin internet, también en modo avión</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-user-off"/></svg>Sin cuenta y sin anuncios</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-voz"/></svg>Todo en voz alta, en 5 idiomas</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>No recoge datos</li>
+    </ul>
+  </div>
+
+  <!-- 3 · DEMO «ENCUENTRA EL PAR» (cartas reales: animales.deck[0] y deck[1] de datos/eka_datos.json) -->
+  <section class="como block" id="como">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Pruébalo aquí</span>
+        <h2 class="h2">Siempre hay un personaje en las dos cartas.</h2>
+        <p class="lead">Así se juega «Encuentra», uno de los 7 juegos. Toca el personaje que se repite. Son dos cartas reales del mundo Animales.</p>
+      </div>
+      <div class="demo" data-demo>
+        <div class="demo-top">
+          <!-- «¡Muy bien! Bruno está en las dos cartas.» es texto de esta página, no de la app. -->
+          <p class="demo-msg" aria-live="polite" data-demo-msg>¿Quién está en las dos cartas?</p>
+          <button class="chip ink" type="button" data-demo-reset>Otra vez</button>
+        </div>
+        <div class="cartas">
+          <div class="carta" role="group" aria-label="Carta 1">
+            <button class="pz" type="button" aria-pressed="false" aria-label="Aura, el zorro ártico" data-pz="025"><img src="assets/img/cartas/ANI-025.webp" alt="" width="260" height="246" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Fani, la foca" data-pz="023"><img src="assets/img/cartas/ANI-023.webp" alt="" width="260" height="255" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Pía, la gallina" data-pz="004"><img src="assets/img/cartas/ANI-004.webp" alt="" width="188" height="260" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Tuki, el tucán" data-pz="007"><img src="assets/img/cartas/ANI-007.webp" alt="" width="197" height="260" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Bombo, el hipopótamo" data-pz="015"><img src="assets/img/cartas/ANI-015.webp" alt="" width="260" height="254" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Bruno, el elefante" data-pz="013"><img src="assets/img/cartas/ANI-013.webp" alt="" width="253" height="260" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="carta" role="group" aria-label="Carta 2">
+            <button class="pz" type="button" aria-pressed="false" aria-label="Duna, el venado" data-pz="028"><img src="assets/img/cartas/ANI-028.webp" alt="" width="203" height="260" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Lupe, el cangrejo" data-pz="019"><img src="assets/img/cartas/ANI-019.webp" alt="" width="260" height="246" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Yago, el jaguar" data-pz="009"><img src="assets/img/cartas/ANI-009.webp" alt="" width="253" height="260" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Oli, el pulpo" data-pz="016"><img src="assets/img/cartas/ANI-016.webp" alt="" width="259" height="260" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Leo, el león" data-pz="011"><img src="assets/img/cartas/ANI-011.webp" alt="" width="232" height="260" loading="lazy" decoding="async"></button>
+            <button class="pz" type="button" aria-pressed="false" aria-label="Bruno, el elefante" data-pz="013"><img src="assets/img/cartas/ANI-013.webp" alt="" width="253" height="260" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <p class="note">En la app la pregunta se dice en voz alta y, si se equivoca dos veces, el personaje correcto brilla. Ilustraciones reales de EKA.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · 7 JUEGOS -->
+  <section class="block tight-top" id="juegos">
+    <div class="wrap split">
+      <div class="split-copy reveal">
+        <span class="eyebrow">No necesita saber leer</span>
+        <h2 class="h2">7 juegos, cada uno con su anfitrión.</h2>
+        <p class="lead">Cada pregunta se dice en voz alta con voz de mujer del propio dispositivo. Los botones llevan ícono, y al terminar un nivel la app avanza sola si nadie toca nada.</p>
+        <ul class="juegos">
+          <li style="--banda: var(--j-rosa)"><strong>Conoce</strong> · con Nina: nombres y sombras</li>
+          <li style="--banda: var(--j-amarillo)"><strong>Encuentra</strong> · con Duna: el par</li>
+          <li style="--banda: var(--j-verde)"><strong>Clasifica</strong> · con Mila: cada quien a su casa</li>
+          <li style="--banda: var(--j-morado)"><strong>Memoria</strong> · con Bruno: memorama</li>
+          <li style="--banda: var(--j-azul)"><strong>Cuenta</strong> · con Pía: contar tocando</li>
+          <li style="--banda: var(--j-rojo)"><strong>Detective</strong> · con Roco: adivina quién</li>
+          <li style="--banda: var(--tinta)"><strong>Mundo</strong> · con Tuki: mapas (Países y Estados)</li>
+        </ul>
+      </div>
+      <div class="shot-col reveal">
+        <img class="shot" src="assets/img/detective.jpg" width="414" height="900" loading="lazy"
+             alt="Juego Detective de EKA: «EKA pensó en un personaje», ocho cartas y botones de preguntas con ícono como bosque, lentes o rojo.">
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · MUNDOS E IDIOMAS (sin JS se ven los 5 mundos; con JS, uno a la vez) -->
+  <section class="mundos hondo block" id="mundos">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Mundos e idiomas</span>
+        <h2 class="h2">Los mismos personajes en 5 mundos.</h2>
+        <p class="lead">Leo siempre es el león, sea en Animales, Profesiones o Verbos. <span class="js-inline">Elige un mundo:</span></p>
+      </div>
+      <div class="chips js-only" role="group" aria-label="Mundos">
+        <button class="chip" type="button" aria-pressed="true" aria-controls="mundo-animales" data-mundo="animales">Animales</button>
+        <button class="chip" type="button" aria-pressed="false" aria-controls="mundo-profesiones" data-mundo="profesiones">Profesiones</button>
+        <button class="chip" type="button" aria-pressed="false" aria-controls="mundo-paises" data-mundo="paises">Países</button>
+        <button class="chip" type="button" aria-pressed="false" aria-controls="mundo-estados" data-mundo="estados">Estados de México</button>
+        <button class="chip" type="button" aria-pressed="false" aria-controls="mundo-verbos" data-mundo="verbos">Verbos</button>
+      </div>
+      <div class="mundo-lista">
+        <div class="mundo-panel" id="mundo-animales" data-panel="animales">
+          <h3>Animales</h3>
+          <p>30 animales con nombre y Eka, el camaleón arcoíris. Los retos usan su hábitat, su accesorio y su color.</p>
+        </div>
+        <div class="mundo-panel" id="mundo-profesiones" data-panel="profesiones">
+          <h3>Profesiones</h3>
+          <p>Los mismos personajes con su oficio, su herramienta y su lugar de trabajo.</p>
+        </div>
+        <div class="mundo-panel" id="mundo-paises" data-panel="paises">
+          <h3>Países</h3>
+          <p>Cada país viene en dos cartas, bandera y traje. Hay continentes, capitales, saludos y mapa del mundo.</p>
+        </div>
+        <div class="mundo-panel" id="mundo-estados" data-panel="estados">
+          <h3>Estados de México</h3>
+          <p>Regiones, mares, capitales y el mapa de México.</p>
+        </div>
+        <div class="mundo-panel" id="mundo-verbos" data-panel="verbos">
+          <h3>Verbos</h3>
+          <p>La pregunta es la acción: «¿Quién corre?». Los perfiles traen audio grabado.</p>
+        </div>
+      </div>
+      <div class="idiomas">
+        <strong>5 idiomas:</strong>
+        <span lang="es">Español</span>
+        <span lang="en">English</span>
+        <span lang="pt-BR">Português (Brasil)</span>
+        <span lang="fr">Français</span>
+        <span lang="ru">Русский</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · EN LA MESA -->
+  <section class="block" id="mesa">
+    <div class="wrap split reverse">
+      <div class="split-copy reveal">
+        <span class="eyebrow">En la mesa</span>
+        <h2 class="h2">Para jugar juntos, no solo en la pantalla.</h2>
+        <ul class="mesa-lista">
+          <li><strong>Juntos:</strong> dos niños en el mismo iPhone o iPad, frente a frente. Al final no hay perdedor: «¡Qué bien jugaron los dos!»</li>
+          <li><strong>Árbitro:</strong> dados, reloj y marcador para jugar con las cartas de EKA, de 2 a 6 jugadores. La pantalla no se apaga.</li>
+          <li><strong>Reto del día:</strong> 30 segundos de pares, el mismo para todos ese día, con racha por niño.</li>
+        </ul>
+      </div>
+      <div class="shot-col reveal">
+        <img class="shot" src="assets/img/mesa.jpg" width="414" height="900" loading="lazy"
+             alt="Pantalla En la mesa de EKA con tres opciones: Árbitro, Juntos y Reto del día, y debajo Juegos con tus cartas.">
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Y ADEMÁS -->
+  <section class="ademas block tight-top" id="ademas" aria-labelledby="ademas-h">
+    <div class="wrap">
+      <h2 class="h2 reveal" id="ademas-h">Y además</h2>
+      <div class="bento">
+        <article class="tile reveal"><h3>EKA TV</h3><p>Videos cortos con Eka y sus amigos. Al terminar, el siguiente arranca solo.</p></article>
+        <article class="tile reveal"><h3>Sorpresa y Sesión de hoy</h3><p>Una ruleta que elige un juego, o 3 juegos seguidos según cómo va.</p></article>
+        <article class="tile reveal"><h3>Calma</h3><p>Si pica muchas veces seguidas, la pantalla descansa un momento. Sin regaños.</p></article>
+        <article class="tile reveal"><h3>Suena en silencio</h3><p>La voz se oye aunque el interruptor de silencio esté puesto.</p></article>
+        <article class="tile reveal"><h3>Colores con dibujo</h3><p>Cada color lleva su patrón (rayas, puntos, ondas) para ayudar a niños daltónicos.</p></article>
+        <article class="tile reveal"><h3>Hecha también para iPad</h3><p>Ilustraciones más grandes y las cuatro orientaciones.</p></article>
+      </div>
+      <img class="ipad reveal" src="assets/img/ipad-paises.jpg" width="675" height="900" loading="lazy"
+           alt="EKA en iPad, mundo Países: botón Jugar, Sorpresa, siete cartas de juegos con personajes que sostienen banderas y la tarjeta EKA TV.">
+    </div>
+  </section>
+
+  <!-- 8 · PARA FAMILIAS (privacidad) -->
+  <section class="familias papel block" id="familias">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Para mamás, papás y maestros</span>
+        <h2 class="h2">Nada sale del iPhone o iPad.</h2>
+        <p class="lead">EKA no hace ninguna conexión a internet y bloquea cualquier página web, así que no hay enlaces que saquen al niño de la app.</p>
+      </div>
+      <div class="dos">
+        <div class="caja reveal">
+          <h3>Se queda en el dispositivo</h3>
+          <ul><li>Perfiles de cada niño: nombre, avatar y edad.</li><li>Progreso, rachas y ajustes.</li><li>Todo entra en la copia de seguridad del iPhone o iPad.</li></ul>
+        </div>
+        <div class="caja reveal">
+          <h3>No existe en EKA</h3>
+          <ul><li>Cuenta, correo o inicio de sesión.</li><li>Anuncios, analítica o rastreo.</li><li>Envío de datos a un servidor.</li></ul>
+        </div>
+      </div>
+      <div class="adultos">
+        <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+        <p>La zona de <strong>Adultos</strong> se abre manteniendo presionado el candado 2 segundos. Ahí se agregan niños, se ve su progreso de los últimos 7 días y se apaga la voz o los patrones.</p>
+        <a href="privacidad/">Leer privacidad para familias</a>
+      </div>
+      <p class="note">La app solo pide permiso a Fotos si decides guardar la imagen del Reto del día.</p>
+    </div>
+  </section>
+
+  <!-- 9 · PREGUNTAS (idénticas al FAQPage del JSON-LD; tests/run.mjs lo comprueba) -->
+  <section class="faq block" id="preguntas">
+    <div class="wrap">
+      <h2 class="h2">Preguntas frecuentes</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>¿Qué es EKA?</summary>
+          <p>EKA es un juego de cartas para iPhone y iPad para niñas y niños de 3 a 8 años. En cada par de cartas hay exactamente un personaje repetido, y los juegos van de encontrarlo a clasificar, contar y recordar.</p>
+        </details>
+        <details>
+          <summary>¿Para qué edad es?</summary>
+          <p>De 3 a 8 años. Cada nivel tiene una edad mínima, y el adulto pone la edad de cada niño en su perfil.</p>
+        </details>
+        <details>
+          <summary>¿Necesita internet?</summary>
+          <p>No. EKA funciona completa sin internet, también en modo avión, y no abre páginas web.</p>
+        </details>
+        <details>
+          <summary>¿Mi hijo necesita saber leer?</summary>
+          <p>No. Cada pregunta se dice en voz alta, los botones llevan ícono y la app avanza sola al terminar un nivel.</p>
+        </details>
+        <details>
+          <summary>¿En qué idiomas está?</summary>
+          <p>En español, inglés, portugués de Brasil, francés y ruso, y se cambia dentro de la app. Algunos videos de EKA TV solo están en español.</p>
+        </details>
+        <details>
+          <summary>¿Funciona en iPad?</summary>
+          <p>Sí. Funciona en iPhone y iPad con iOS 16 o posterior; en iPad gira en las cuatro orientaciones.</p>
+        </details>
+        <details>
+          <summary>¿Qué datos recoge EKA?</summary>
+          <p>Ninguno. No tiene cuenta, anuncios ni analítica, y no manda nada a internet.</p>
+        </details>
+        <details>
+          <summary>¿Dónde se guarda el progreso?</summary>
+          <p>En el propio iPhone o iPad, y entra en su copia de seguridad. Si borras la app y no tienes respaldo, el progreso se pierde.</p>
+        </details>
+        <details>
+          <summary>¿Pueden jugar dos niños a la vez?</summary>
+          <p>Sí. En «Juntos» juegan dos en el mismo dispositivo, frente a frente o lado a lado.</p>
+        </details>
+        <details>
+          <summary>¿Necesito las cartas físicas?</summary>
+          <p>No. Todos los juegos de la app van en la pantalla; Árbitro y «Juegos con tus cartas» son para quien además tiene la baraja de EKA.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta?</summary>
+          <p>EKA todavía no está en el App Store. El precio se confirmará ahí cuando se publique.</p>
+        </details>
+        <details>
+          <summary>¿Hay versión para Android?</summary>
+          <p>No. EKA es solo para iPhone y iPad.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · CIERRE -->
+  <section class="closing hondo block" id="cierre">
+    <div class="wrap reveal">
+      <img src="assets/img/icono-192.png" alt="" width="88" height="88">
+      <h2 class="h2">Encuentra el par, en 5 idiomas y sin internet.</h2>
+      <span class="btn" data-cta role="link" aria-disabled="true" aria-label="EKA en el App Store: muy pronto">
+        <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+      </span>
+      <p class="note">Para iPhone y iPad · iOS 16 o posterior</p>
+    </div>
+  </section>
+</main>
+
+<!-- MÁS APPS + PIE (negro del estudio, como LandingApp.dc.html del paraguas) -->
+<section class="mas-apps" id="mas-apps" aria-labelledby="mas-apps-h">
+  <div class="wrap">
+    <div class="mas-head">
+      <h2 id="mas-apps-h">Más apps de AppsMike</h2>
+      <a href="/#apps">Ver todas</a>
+    </div>
+    <ul class="apps">
+      <li><a href="/mikecash/"><img src="assets/img/apps/mikecash.png" alt="" width="44" height="44"><span><b>MikeCash</b><small>Tus tarjetas de crédito, en orden.</small></span></a></li>
+      <li><a href="/mikevoice/"><img src="assets/img/apps/mikevoice.png" alt="" width="44" height="44"><span><b>MikeVoice</b><small>Dicta notas y escucha tus textos.</small></span></a></li>
+      <li><a href="/mikepack/"><img src="assets/img/apps/mikepack.png" alt="" width="44" height="44"><span><b>MikePack</b><small>Audio por capítulos, con notas.</small></span></a></li>
+      <li><a href="/mikefecha/"><img src="assets/img/apps/mikefecha.png" alt="" width="44" height="44"><span><b>MikeFecha</b><small>Entrena «¿Qué día cayó?».</small></span></a></li>
+    </ul>
+    <footer class="pie">
+      <span>© 2026 AppsMike · EKA es una app para iPhone y iPad · Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      <nav aria-label="Legal y soporte">
+        <a href="privacidad/">Privacidad para familias</a>
+        <a href="/privacidad/">Privacidad de AppsMike</a>
+        <a href="/soporte/">Soporte</a>
+        <span>Términos (pendiente)</span>
+      </nav>
+    </footer>
+  </div>
+</section>
+</body>
+</html>

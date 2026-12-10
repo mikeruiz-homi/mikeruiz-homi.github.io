@@ -1,0 +1,19 @@
+# AppsMike
+
+> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Ninguna está publicada todavía en el App Store.
+
+## Apps
+- [MikeCash](https://appsmike.com/mikecash/): app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy.
+  Sin cuenta, sin servidor y sin pedir tu banca; importa el PDF de tu estado de cuenta en el iPhone. Aún no está en el App Store.
+- [MikeVoice](https://appsmike.com/mikevoice/): app para iPhone que transcribe notas de voz en el teléfono, las resume con pendientes y lee en voz alta textos, PDF y ePub. Sin cuenta y sin subir el audio. iOS 17 o posterior. Todavía no está publicada en el App Store.
+- [MikePack](https://appsmike.com/mikepack/): app para iPhone que reproduce packs de audio por capítulos (archivos ZIP en formato MikePack que tú importas): retoma donde ibas, ajusta la velocidad y guarda el minuto exacto con notas. Sin cuenta.
+  No incluye ni crea packs. Aún no está en el App Store.
+- [EKA](https://appsmike.com/eka/): juego de cartas para iPhone y iPad para niñas y niños de 3 a 8 años; en cada par de cartas hay exactamente un personaje repetido. 7 juegos, 5 mundos (Animales, Profesiones, Países, Estados de México, Verbos), 5 idiomas (es, en, pt-BR, fr, ru), todo en voz alta; iOS/iPadOS 16 o posterior.
+  Qué no hace: no se conecta a internet, no tiene cuenta, anuncios ni analítica, no recoge datos; sin Android ni Atajos de Siri. En desarrollo: aún no está en el App Store.
+  - [Privacidad de EKA para familias](https://appsmike.com/eka/privacidad/)
+- [MikeFecha](https://appsmike.com/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099 con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos.
+  Sin cuenta, sin internet, progreso solo en el iPhone. En desarrollo: aún no está en el App Store.
+
+## Ayuda
+- [Privacidad](https://appsmike.com/privacidad/): qué puede salir del iPhone, app por app.
+- [Soporte](https://appsmike.com/soporte/): contacto por correo.

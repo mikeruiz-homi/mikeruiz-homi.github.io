@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MikeCash · Cuánto pagar, cuándo y qué tarjeta usar hoy</title>
+  <meta name="description" content="MikeCash es una app para iPhone que te dice cuánto pagar para no generar intereses, cuándo vence cada tarjeta y cuál usar hoy. Sin cuenta ni banca.">
+  <link rel="canonical" href="https://appsmike.com/mikecash/">
+  <meta name="theme-color" content="#05080A">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:title" content="MikeCash · Cuánto pagar, cuándo y qué tarjeta usar hoy">
+  <meta property="og:description" content="MikeCash es una app para iPhone que te dice cuánto pagar para no generar intereses, cuándo vence cada tarjeta y cuál usar hoy. Sin cuenta ni banca.">
+  <meta property="og:url" content="https://appsmike.com/mikecash/">
+  <meta property="og:image" content="https://appsmike.com/mikecash/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MikeCash en un iPhone: Norte Platino, paga $8,450.00 para no generar intereses antes del 24 de diciembre.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikeCash · Cuánto pagar, cuándo y qué tarjeta usar hoy">
+  <meta name="twitter:description" content="MikeCash es una app para iPhone que te dice cuánto pagar para no generar intereses, cuándo vence cada tarjeta y cuál usar hoy. Sin cuenta ni banca.">
+  <meta name="twitter:image" content="https://appsmike.com/mikecash/assets/og.png">
+  <meta name="twitter:image:alt" content="MikeCash en un iPhone: Norte Platino, paga $8,450.00 para no generar intereses antes del 24 de diciembre.">
+
+  <!-- Smart App Banner: descomentar y poner el ID cuando exista la ficha del App Store.
+  <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX">
+  -->
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+  <!-- JSON-LD: el FAQPage es idéntico a la FAQ visible (lo verifica tests/run.mjs). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://appsmike.com/mikecash/#app",
+        "name": "MikeCash",
+        "url": "https://appsmike.com/mikecash/",
+        "description": "MikeCash es una app para iPhone que te dice cuánto pagar para no generar intereses, cuándo vence cada tarjeta y cuál usar hoy. Sin cuenta ni banca.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "iOS",
+        "inLanguage": "es-MX",
+        "image": "https://appsmike.com/mikecash/assets/img/icon-512.png",
+        "screenshot": "https://appsmike.com/mikecash/assets/img/hero-norte-platino.jpg",
+        "dateModified": "2026-12-10",
+        "publisher": {
+          "@id": "https://appsmike.com/#org"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://appsmike.com/mikecash/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AppsMike",
+            "item": "https://appsmike.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "MikeCash",
+            "item": "https://appsmike.com/mikecash/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://appsmike.com/mikecash/#faq",
+        "inLanguage": "es-MX",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es MikeCash?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Funciona sin cuenta, sin servidor y sin pedirte tu banca."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Ya está disponible?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aún no. MikeCash estará muy pronto en el App Store, para iPhone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Se conecta a mi banco?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, por diseño. MikeCash nunca te pide usuario ni contraseña de tu banca. Tú importas el PDF de tu estado de cuenta o capturas tus datos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Necesito crear una cuenta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. MikeCash funciona sin registro, sin correo y sin contraseña."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde viven mis datos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En tu iPhone. MikeCash guarda los datos más sensibles, como el número completo de tu tarjeta, en el Llavero de iOS. Si quieres un respaldo, tú eliges dónde guardarlo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuesta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En MikeCash puedes empezar gratis con 1 tarjeta de crédito y todos sus recordatorios. Pro cuesta $69 MXN/mes con compromiso de 12 meses ($828 MXN en total), $799 MXN/año por adelantado o $99 MXN/mes sin compromiso, y Lifetime cuesta $1,699 MXN una sola vez. Los precios finales se confirman en el App Store antes de pagar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona el mes de prueba de Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MikeCash Pro incluye 1 mes de prueba, una vez por cuenta de Apple. No se te cobra durante la prueba. Si no quieres continuar, cancela antes de que termine la prueba desde tu cuenta de Apple."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El compromiso de 12 meses se paga todo junto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. MikeCash Pro se cobra $69 MXN cada mes durante 12 meses, $828 MXN en total. Puedes cancelar la renovación cuando quieras: los pagos del compromiso vigente se completan y ya no empieza otro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué pasa si cancelo Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tus datos no se borran. Conservas tus tarjetas en MikeCash y sus recordatorios siguen sonando; solo ya no puedes agregar más tarjetas ni usar las funciones Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hay precio para estudiantes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. MikeCash Pro Estudiante cuesta $579 MXN al año, pagado por adelantado, con todo lo de Pro. Es para estudiantes y basta con tu declaración."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Me garantiza no pagar intereses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. MikeCash te recuerda las fechas y hace las cuentas con los datos que tú importas o capturas. Revisa siempre tu estado de cuenta oficial y las fechas con tu banco."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hay versión para Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Por ahora MikeCash es solo para iPhone."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Íconos (trazo en --icon; nunca el color de los botones) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-bank-off" viewBox="0 0 24 24"><path d="M3 10h18L12 4 3 10z"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/><path d="M2 2l20 20"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></symbol>
+</svg>
+
+<nav class="umbrella" aria-label="AppsMike">
+  <div class="wrap">
+    <a href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>AppsMike</a>
+    <span>Una app de AppsMike</span>
+  </div>
+</nav>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MikeCash, ir al inicio">
+      <img src="assets/img/icon-192.png" alt="" width="32" height="32">
+      <span>MikeCash</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#precio">Precio</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn" data-cta role="link" aria-disabled="true" tabindex="0"><span>Muy pronto<span class="hide-sm"> en el App Store</span></span></a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1 · HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Para tus tarjetas de crédito en México</span>
+        <h1>Sabe cuánto pagar, cuándo pagarlo y <span class="grad">qué tarjeta usar hoy.</span></h1>
+        <p class="sub">MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Sin cuenta, sin servidor y sin dar tu banca.</p>
+        <div class="actions" id="app-store">
+          <a class="btn btn-lg" data-cta role="link" aria-disabled="true" tabindex="0">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+          </a>
+          <p class="cta-note" data-cta-note>Empieza gratis · Para iPhone · Estamos por publicarla</p>
+        </div>
+      </div>
+
+      <div class="hero-device">
+        <div class="notif" role="img" aria-label="Notificación de MikeCash, lunes 21 de diciembre a las 10:00: Pago próximo, Norte Platino. Vence el 24 dic. Paga $8,450.00 para no generar intereses.">
+          <img src="assets/img/icon-192.png" alt="" width="38" height="38">
+          <div>
+            <div class="meta"><span>MIKECASH</span><span>lun 21 dic, 10:00</span></div>
+            <strong>Pago próximo: Norte Platino</strong>
+            Vence el 24 dic. Paga $8,450.00 para no generar intereses.
+          </div>
+        </div>
+        <div class="phone">
+          <img src="assets/img/hero-norte-platino.jpg" width="660" height="1434" fetchpriority="high"
+               alt="Pantalla de MikeCash con la tarjeta Norte Platino: pago para no generar intereses $8,450.00, último corte 4 de diciembre y fecha límite 24 de diciembre de 2026.">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · TIRA DE CONFIANZA -->
+  <section class="trust" id="esencial" aria-label="Lo esencial">
+    <div class="wrap">
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Vive en tu iPhone</li>
+        <li><svg aria-hidden="true"><use href="#i-user-off"/></svg>Sin cuenta</li>
+        <li><svg aria-hidden="true"><use href="#i-bank-off"/></svg>Sin dar tu banca</li>
+        <li><svg aria-hidden="true"><use href="#i-flag"/></svg>Hecho para tarjetas de México</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · TE AVISA -->
+  <section id="funciones">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Recordatorios</span>
+        <h2 class="h2">Te avisa antes de que <span class="grad">se te pase.</span></h2>
+        <p class="lead">Avisos a las 10 de la mañana desde 3 días antes del límite. No se callan hasta que marcas tu pago.</p>
+
+        <div class="callouts">
+          <div class="callout">
+            <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+            <h3>Se queda en tu Inicio</h3>
+            <p class="muted">Mientras no marques el pago, el recordatorio sigue a la vista. Al marcarlo, los avisos de ese pago se detienen.</p>
+          </div>
+          <div class="callout">
+            <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
+            <h3>¿No te alcanza este mes?</h3>
+            <p class="muted">Toca «No tengo para pagar» y MikeCash te responde: <q>Dejamos de avisarte por este pago. No te vamos a insistir.</q></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <ol class="timeline" aria-label="Avisos de Norte Platino, que vence el jueves 24 de diciembre">
+          <li>
+            <div class="when">LUN 21 DIC · 10:00 <span class="tag">3 días antes</span></div>
+            <div class="card-notif"><strong>Pago próximo: Norte Platino</strong>Vence el 24 dic. Paga $8,450.00 para no generar intereses.</div>
+          </li>
+          <li>
+            <div class="when">MIÉ 23 DIC · 10:00 <span class="tag">1 día antes</span></div>
+            <div class="card-notif"><strong>Mañana vence Norte Platino</strong>Mañana vence Norte Platino. ¿Ya pagaste?</div>
+          </li>
+          <li>
+            <div class="when">JUE 24 DIC · 10:00 <span class="tag">Día límite</span></div>
+            <div class="card-notif"><strong>Hoy vence Norte Platino</strong>Hoy vence Norte Platino. Paga hoy, aunque sea el mínimo.</div>
+          </li>
+          <li>
+            <div class="when">JUE 24 DIC · 21:00 <span class="tag">Opcional</span></div>
+            <div class="card-notif"><strong>Aviso 9pm · Norte Platino</strong>Son las 9 de la noche y no tengo registrado tu pago de Norte Platino. ¿Ya pagaste?</div>
+          </li>
+        </ol>
+        <p class="footnote">Si para el viernes no has marcado tu pago, llega un último aviso. iOS no entrega alertas con el teléfono apagado o en un modo de Enfoque que las silencie; por eso el recordatorio también se queda en tu Inicio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · EL MÍNIMO -->
+  <section id="minimo">
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Pago para no generar intereses</span>
+        <h2 class="h2">Pagar el mínimo sale caro. <span class="grad">MikeCash te dice cuánto.</span></h2>
+        <p class="lead">Antes de pagar, ve lo que cuesta cada opción con los números de tu propio estado de cuenta. Tú decides, con la cuenta hecha.</p>
+      </div>
+
+      <div class="ui reveal" role="group" aria-label="Ejemplo: estado de cuenta de Norte Platino">
+        <div class="ui-head">
+          <span class="ui-title">Norte Platino</span>
+          <span class="chip">Vence 24 dic</span>
+        </div>
+        <div class="row"><span>Pago para no generar intereses</span><span class="amount red">$8,450.00</span></div>
+        <div class="row"><span>Pago mínimo</span><span class="amount">$744.70</span></div>
+
+        <div class="compare">
+          <div class="opt good">
+            <div class="k">Si pagas $8,450.00</div>
+            <div class="v">$0 de intereses</div>
+          </div>
+          <div class="opt bad">
+            <div class="k">Si pagas solo $744.70</div>
+            <div class="v">≈ $389.55</div>
+            <div class="k">de intereses + IVA este periodo</div>
+          </div>
+        </div>
+        <p class="footnote">Ejemplo ilustrativo: tasa ordinaria de 52.30% anual sobre lo que no cubres ($7,705.30), más IVA, estimado para un mes. Tu tasa real está en tu estado de cuenta y MikeCash la toma del PDF que importas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · QUÉ TARJETA USAR HOY -->
+  <section id="tarjeta-hoy" data-pro>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Mejor tarjeta hoy</span> <span class="pro-tag">Pro</span>
+        <h2 class="h2">Qué tarjeta usar <span class="grad">hoy.</span></h2>
+        <p class="lead">La que acaba de cortar te da más días para pagar sin intereses. MikeCash la encuentra por ti. Toca una tarjeta:</p>
+
+        <div class="picker" role="group" aria-label="Compara cuántos días sin intereses da cada tarjeta para una compra de hoy, lunes 7 de diciembre">
+          <button class="pick" type="button" aria-pressed="true" data-card="norte">
+            <span class="mini" style="background:linear-gradient(135deg,#1E3A8A,#0f1d4a)" aria-hidden="true"></span>
+            <span><span class="name">Norte Platino</span><span class="best">Mejor hoy</span><br><span class="sub">Cortó el 4 dic</span></span>
+            <span class="days">49 <small>días</small></span>
+          </button>
+          <button class="pick" type="button" aria-pressed="false" data-card="andes">
+            <span class="mini" style="background:linear-gradient(135deg,#D97706,#7a4204)" aria-hidden="true"></span>
+            <span><span class="name">Andes Oro</span><br><span class="sub">Corta el 17 dic</span></span>
+            <span class="days">30 <small>días</small></span>
+          </button>
+          <button class="pick" type="button" aria-pressed="false" data-card="nova">
+            <span class="mini" style="background:linear-gradient(135deg,#374151,#111827)" aria-hidden="true"></span>
+            <span><span class="name">Nova Black</span><br><span class="sub">Corta el 14 dic</span></span>
+            <span class="days">28 <small>días</small></span>
+          </button>
+        </div>
+
+        <div class="result" aria-live="polite" data-result>
+          <div class="path"><span>Compras hoy, 7 dic</span><span class="arrow" aria-hidden="true">→</span><span>corte 4 ene</span><span class="arrow" aria-hidden="true">→</span><span>pagas el 25 ene</span></div>
+          <div class="total"><b>49 días</b> sin intereses</div>
+        </div>
+        <p class="footnote">Ojo: el 25 ene es para lo que compres hoy. El pago actual de Norte Platino sigue venciendo el 24 dic. Fechas de ejemplo; MikeCash usa el corte y el plazo de pago de cada tarjeta tuya.</p>
+      </div>
+
+      <div class="phone reveal">
+        <img src="assets/img/mejor-tarjeta.jpg" width="660" height="1434" loading="lazy"
+             alt="Pantalla Mejor Tarjeta Hoy de MikeCash: Norte Platino, 49 días sin intereses, corte 4 de enero y límite 25 de enero. Con Andes Oro, pagas el 6 de enero, 30 días.">
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · ESTADO DE CUENTA -->
+  <section id="estado-de-cuenta" data-pro>
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Estados de cuenta en PDF</span> <span class="pro-tag">Pro</span>
+        <h2 class="h2">Carga tu estado de cuenta <span class="grad">y listo.</span></h2>
+        <ol class="steps">
+          <li><div><h3>Importa el PDF de tu banco</h3><p class="muted">El mismo que ya te llega cada mes.</p></div></li>
+          <li><div><h3>Se lee en tu iPhone</h3><p class="muted">Fechas, pago para no generar intereses, mínimo, MSI y movimientos. Nada sale del teléfono.</p></div></li>
+          <li><div><h3>Confirma y cuadra</h3><p class="muted">Cada movimiento se compara con lo que ya registraste: mismo monto (<span class="nowrap">±$0.01</span>) y fecha cercana (<span class="nowrap">±2 días</span>). Lo que no cuadra queda «por revisar»; MikeCash no lo inventa.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="ui reveal" role="group" aria-label="Ejemplo: cuadre del estado de cuenta de Norte Platino">
+        <div class="ui-head">
+          <span class="ui-title">Norte Platino · PDF</span>
+          <span class="chip">En tu iPhone</span>
+        </div>
+        <div class="tx">
+          <span>Súper del Valle</span><span class="amount">$2,450.00</span>
+          <span class="d">Coincide con tu registro</span><span class="status ok">Cuadra</span>
+        </div>
+        <div class="tx">
+          <span>Café La Esquina</span><span class="amount">$145.00</span>
+          <span class="d">Coincide con tu registro</span><span class="status ok">Cuadra</span>
+        </div>
+        <div class="tx">
+          <span>Librería Central</span><span class="amount">$380.00</span>
+          <span class="d">No lo tenías registrado</span><span class="status rev">Por revisar</span>
+        </div>
+        <div class="row" style="margin-top:6px"><span>Pago para no generar intereses</span><span class="amount red">$8,450.00</span></div>
+        <div class="row"><span>Fecha límite</span><span class="amount">24 dic</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · MSI -->
+  <section id="msi" data-pro>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Meses sin intereses</span> <span class="pro-tag">Pro</span>
+        <h2 class="h2">Tus meses sin intereses, <span class="grad">claros.</span></h2>
+        <p class="lead">Cuánto pagas de MSI cada mes, cuándo baja la mensualidad y en qué mes quedas libre.</p>
+
+        <div class="stats">
+          <div class="stat"><div class="k">Te falta</div><div class="v msi">$40,600</div></div>
+          <div class="stat"><div class="k">Ya pagaste</div><div class="v ok">$17,300</div></div>
+          <div class="stat"><div class="k">Libre en</div><div class="v">ago 2027</div></div>
+        </div>
+
+        <div class="msi-chart ui" style="max-width:none">
+          <table>
+            <caption>Mensualidad MSI en tus 3 tarjetas <span class="muted small">(sin compras nuevas)</span></caption>
+            <tbody>
+              <tr><th scope="row">dic 2026</th><td><div class="bar"><i style="width:60%"></i><span>$6,700</span></div></td></tr>
+              <tr><th scope="row">ene</th><td><div class="bar"><i style="width:60%"></i><span>$6,700</span></div></td></tr>
+              <tr><th scope="row">feb</th><td><div class="bar"><i style="width:55.5%"></i><span>$6,200</span><em>termina Estudio Pro</em></div></td></tr>
+              <tr><th scope="row">mar</th><td><div class="bar"><i style="width:55.5%"></i><span>$6,200</span></div></td></tr>
+              <tr><th scope="row">abr</th><td><div class="bar"><i style="width:28.6%"></i><span>$3,200</span><em>termina Vuelo a Madrid</em></div></td></tr>
+              <tr><th scope="row">may</th><td><div class="bar"><i style="width:28.6%"></i><span>$3,200</span></div></td></tr>
+              <tr><th scope="row">jun</th><td><div class="bar"><i style="width:28.6%"></i><span>$3,200</span></div></td></tr>
+              <tr><th scope="row">jul</th><td><div class="bar"><i style="width:28.6%"></i><span>$3,200</span></div></td></tr>
+              <tr><th scope="row">ago 2027</th><td><div class="bar"><i style="width:17.9%"></i><span>$2,000</span><em>termina Seguro de auto</em></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="phone reveal">
+        <img src="assets/img/msi.jpg" width="660" height="1434" loading="lazy"
+             alt="Pantalla MSI y Pagos de MikeCash: libre de deuda MSI en 9 meses, agosto 2027. Pagado $17,300.00, restante $40,600.00, pago fijo MSI este mes $6,700.00.">
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · BENTO SECUNDARIO -->
+  <section id="y-ademas" aria-labelledby="mas">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Y además</span>
+        <h2 class="h2" id="mas" style="font-size:clamp(28px,4.6vw,44px)">Lo demás, en orden y sin estorbar.</h2>
+      </div>
+      <div class="bento">
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>
+          <h3>Servicios que necesitan tu atención</h3>
+          <p>Luz, agua e internet con su fecha de pago. Si un recibo sube de más, te das cuenta.</p>
+          <div class="demo"><span class="warn-line">La luz subió 27% este periodo</span><br><span class="muted">540 kWh vs. 425 kWh el anterior</span></div>
+        </article>
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+          <h3>Seguros con SOS en 1 toque</h3>
+          <p>El teléfono de tu aseguradora y tu número de póliza, a la mano cuando más los necesitas.</p>
+          <div class="demo"><span class="sos" aria-hidden="true">📞 Llamar</span> <span class="muted">Auto Cobertura Plus · Copiar póliza</span></div>
+        </article>
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+          <h3>Bóveda con Face ID</h3>
+          <p>Tu INE, pasaporte y CURP guardados en el iPhone, protegidos con Face ID o tu PIN.</p>
+          <div class="demo"><span class="muted">Pasaporte · vence en 120 días</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · PRIVACIDAD -->
+  <section class="privacy" id="privacidad">
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Privacidad</span>
+        <h2 class="h2">Tus finanzas no salen <span class="grad">de tu iPhone.</span></h2>
+        <ul class="plist">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-user-off"/></svg><div><strong>Sin cuenta ni correo</strong><span>Abres la app y empiezas. No hay registro.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-cloud-off"/></svg><div><strong>Sin servidor</strong><span>MikeCash no tiene servidores ni nube propia. Tus datos no se envían a ningún lado.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-bank-off"/></svg><div><strong>Sin usuario ni contraseña de tu banco</strong><span>No se conecta a tu banca en línea. Tú importas tu PDF o capturas tus datos.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg><div><strong>Sin anuncios ni rastreo</strong><span>Sin analíticas ni SDKs de terceros.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><div><strong>Hasta tu voz se procesa en el iPhone</strong><span>El dictado de gastos se reconoce en el teléfono.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><div><strong>Respaldo solo si tú quieres</strong><span>Tú eliges si guardas una copia en Archivos o en tu iCloud Drive.</span></div></li>
+        </ul>
+      </div>
+      <div class="phone reveal">
+        <img src="assets/img/privacidad.jpg" width="660" height="1434" loading="lazy"
+             alt="Pantalla Acerca de y Privacidad de MikeCash: sin recolección de datos, sin servidor, sin analíticas y sin cuenta.">
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · PRECIO -->
+  <section id="precio">
+    <div class="wrap">
+      <div class="reveal" style="text-align:center">
+        <span class="eyebrow">Precio</span>
+        <h2 class="h2">Empieza gratis. <span class="grad">Paga solo si te ahorra dinero.</span></h2>
+      </div>
+      <div class="plans">
+        <article class="price-card plan reveal" data-plan="gratis">
+          <h3 class="plan-name">Gratis</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1 tarjeta de crédito</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Todos sus recordatorios de corte y pago</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>El aviso que insiste hasta que marcas tu pago</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta y sin servidor</li>
+          </ul>
+          <a class="btn btn-secondary" data-cta data-cta-label="Empezar gratis" role="link" aria-disabled="true" tabindex="0" aria-label="Empezar gratis · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
+        </article>
+        <article class="price-card plan featured reveal" data-plan="pro">
+          <div class="badges"><span class="badge">1 mes de prueba</span></div>
+          <h3 class="plan-name">Pro</h3>
+          <div class="price">$69 <small>MXN/mes</small></div>
+          <p class="commit">Con compromiso de 12 meses · $828 MXN en total · Se cobra cada mes</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tarjetas ilimitadas</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Importa estados de cuenta en PDF</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Mejor tarjeta hoy</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Proyección de meses sin intereses</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>¿Me alcanza? Tu ingreso contra tus pagos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tus compras con Apple Pay se registran solas con Atajos</li>
+          </ul>
+          <a class="btn" data-cta data-cta-label="Probar Pro 1 mes" role="link" aria-disabled="true" tabindex="0" aria-label="Probar Pro 1 mes · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
+          <p class="alt-prices">O <span class="nowrap">$799 MXN/año</span> por adelantado · <span class="nowrap">$99 MXN/mes</span> sin compromiso</p>
+          <p class="alt-prices student">¿Estudias? <strong class="nowrap">Pro Estudiante: $579 MXN/año</strong> por adelantado</p>
+        </article>
+        <article class="price-card plan reveal" data-plan="lifetime">
+          <h3 class="plan-name">Lifetime</h3>
+          <div class="price">$1,699 <small>MXN</small></div>
+          <p class="commit">Pago único</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Todo lo de Pro</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pro de por vida en MikeCash, sin renovaciones</li>
+          </ul>
+          <a class="btn btn-secondary" data-cta data-cta-label="Comprar Lifetime" role="link" aria-disabled="true" tabindex="0" aria-label="Comprar Lifetime · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
+        </article>
+      </div>
+
+      <div class="anchor reveal" id="ancla">
+        <h3>Un solo olvido cuesta más que meses de Pro.</h3>
+        <p>Si no cubres ni el pago mínimo a tiempo, una tarjeta que cobra $400 + IVA por pago tardío te cobra $464 por ese olvido: casi 7 meses de Pro a $69. Y cada tarjeta trae 12 fechas de pago al año.</p>
+        <ul class="scale">
+          <li><b>1 tarjeta</b><span class="sep" aria-hidden="true"> · </span><span>12 fechas al año</span><span class="sep" aria-hidden="true"> · </span><span>un olvido: <strong>$464</strong></span></li>
+          <li><b>3 tarjetas</b><span class="sep" aria-hidden="true"> · </span><span>36 fechas</span><span class="sep" aria-hidden="true"> · </span><span>un olvido en cada una: <strong>$1,392</strong></span></li>
+          <li><b>5 tarjetas</b><span class="sep" aria-hidden="true"> · </span><span>60 fechas</span><span class="sep" aria-hidden="true"> · </span><span>un olvido en cada una: <strong>$2,320</strong></span></li>
+        </ul>
+        <p class="anchor-punch">Pro las vigila todas desde $799 al año.</p>
+        <p class="anchor-more">¿Y el mantenimiento, la luz, el agua o el internet? Una fecha que se pasa puede costar recargos, el descuento por pronto pago o una reconexión que se cobra aparte del adeudo.</p>
+        <p class="fine">Ejemplo con comisión de $400 + IVA por evento. La comisión varía por banco y tarjeta; revisa tu estado de cuenta. MikeCash no garantiza evitar cargos.</p>
+      </div>
+
+      <p class="fine" id="letra-chica">Precios en MXN. La suscripción se cobra a través de Apple y se renueva automáticamente salvo que canceles la renovación. El plan de $69 MXN/mes tiene compromiso de 12 meses ($828 MXN en total) y, si no cancelas la renovación, se renueva por otros 12 meses; el pago mensual con compromiso requiere iOS 26.4 o posterior. Pro Estudiante ($579 MXN/año) se paga por adelantado y es para estudiantes, por declaración propia. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+    </div>
+  </section>
+
+  <!-- 11 · FAQ -->
+  <section id="faq">
+    <div class="wrap faq">
+      <h2 class="h2 reveal" style="margin-bottom:28px">Preguntas</h2>
+      <details>
+        <summary>¿Qué es MikeCash?</summary>
+        <p>MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Funciona sin cuenta, sin servidor y sin pedirte tu banca.</p>
+      </details>
+      <details>
+        <summary>¿Ya está disponible?</summary>
+        <p>Aún no. MikeCash estará muy pronto en el App Store, para iPhone.</p>
+      </details>
+      <details>
+        <summary>¿Se conecta a mi banco?</summary>
+        <p>No, por diseño. MikeCash nunca te pide usuario ni contraseña de tu banca. Tú importas el PDF de tu estado de cuenta o capturas tus datos.</p>
+      </details>
+      <details>
+        <summary>¿Necesito crear una cuenta?</summary>
+        <p>No. MikeCash funciona sin registro, sin correo y sin contraseña.</p>
+      </details>
+      <details>
+        <summary>¿Dónde viven mis datos?</summary>
+        <p>En tu iPhone. MikeCash guarda los datos más sensibles, como el número completo de tu tarjeta, en el Llavero de iOS. Si quieres un respaldo, tú eliges dónde guardarlo.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cuesta?</summary>
+        <p>En MikeCash puedes empezar gratis con 1 tarjeta de crédito y todos sus recordatorios. Pro cuesta $69 MXN/mes con compromiso de 12 meses ($828 MXN en total), $799 MXN/año por adelantado o $99 MXN/mes sin compromiso, y Lifetime cuesta $1,699 MXN una sola vez. Los precios finales se confirman en el App Store antes de pagar.</p>
+      </details>
+      <details>
+        <summary>¿Cómo funciona el mes de prueba de Pro?</summary>
+        <p>MikeCash Pro incluye 1 mes de prueba, una vez por cuenta de Apple. No se te cobra durante la prueba. Si no quieres continuar, cancela antes de que termine la prueba desde tu cuenta de Apple.</p>
+      </details>
+      <details>
+        <summary>¿El compromiso de 12 meses se paga todo junto?</summary>
+        <p>No. MikeCash Pro se cobra $69 MXN cada mes durante 12 meses, $828 MXN en total. Puedes cancelar la renovación cuando quieras: los pagos del compromiso vigente se completan y ya no empieza otro.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si cancelo Pro?</summary>
+        <p>Tus datos no se borran. Conservas tus tarjetas en MikeCash y sus recordatorios siguen sonando; solo ya no puedes agregar más tarjetas ni usar las funciones Pro.</p>
+      </details>
+      <details>
+        <summary>¿Hay precio para estudiantes?</summary>
+        <p>Sí. MikeCash Pro Estudiante cuesta $579 MXN al año, pagado por adelantado, con todo lo de Pro. Es para estudiantes y basta con tu declaración.</p>
+      </details>
+      <details>
+        <summary>¿Me garantiza no pagar intereses?</summary>
+        <p>No. MikeCash te recuerda las fechas y hace las cuentas con los datos que tú importas o capturas. Revisa siempre tu estado de cuenta oficial y las fechas con tu banco.</p>
+      </details>
+      <details>
+        <summary>¿Hay versión para Android?</summary>
+        <p>Por ahora MikeCash es solo para iPhone.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 12 · CIERRE -->
+  <section class="closing" id="cierre">
+    <div class="wrap reveal">
+      <img class="app" src="assets/img/icon-192.png" alt="" width="96" height="96">
+      <h2 class="h2">Sabe cuánto pagar, cuándo pagarlo y <span class="grad">qué tarjeta usar hoy.</span></h2>
+      <div class="actions">
+        <a class="btn btn-lg" data-cta role="link" aria-disabled="true" tabindex="0">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+        </a>
+        <p class="cta-note" data-cta-note>Empieza gratis · Para iPhone · Estamos por publicarla</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · MÁS APPS DE APPSMIKE (enlaces absolutos a la raíz del paraguas) -->
+  <section class="more-apps" id="otras-apps" aria-labelledby="mas-apps">
+    <div class="wrap">
+      <div class="more-head">
+        <h2 id="mas-apps">Más apps de AppsMike</h2>
+        <a href="/#apps">Ver todas</a>
+      </div>
+      <ul class="more-grid">
+        <li><a href="/mikevoice/"><img src="assets/img/apps/mikevoice.png" alt="" width="44" height="44"><span><b>MikeVoice</b><span>Dicta notas y escucha tus textos.</span></span></a></li>
+        <li><a href="/mikepack/"><img src="assets/img/apps/mikepack.png" alt="" width="44" height="44"><span><b>MikePack</b><span>Audio por capítulos, con notas.</span></span></a></li>
+        <li><a href="/eka/"><img src="assets/img/apps/eka.png" alt="" width="44" height="44"><span><b>EKA</b><span>Cartas para niños de 3 a 8 años.</span></span></a></li>
+        <li><a href="/mikefecha/"><img src="assets/img/apps/mikefecha.png" alt="" width="44" height="44"><span><b>MikeFecha</b><span>Entrena «¿Qué día cayó?».</span></span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="assets/img/icon-192.png" alt="" width="32" height="32"><span>MikeCash</span></a>
+    <!-- Privacidad y soporte viven en el paraguas. TODO(legal): publicar los términos y poner su URL en LINKS.terms de js/site.js -->
+    <nav class="links" aria-label="Legal y soporte">
+      <a href="/privacidad/">Aviso de privacidad</a>
+      <span class="soon" data-link="terms">Términos de uso <span class="soon-tag">(próximamente)</span></span>
+      <a href="/soporte/">Soporte</a>
+    </nav>
+    <p>MikeCash no es un banco ni da asesoría financiera. Las tarjetas, bancos, comercios y cifras de esta página son ejemplos ilustrativos.</p>
+    <p style="margin-top:8px">Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time>.</p>
+    <p style="margin-top:8px">© 2026 AppsMike · <a href="/">appsmike.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

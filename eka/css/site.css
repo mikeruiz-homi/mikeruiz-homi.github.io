@@ -1,0 +1,324 @@
+/* EKA · página pública v1 · «la mesa de juego»
+   Tokens del diseño aprobado (pantalla 11 · Sistema). Los colores viven SOLO aquí. tests/run.mjs verifica:
+   - ΔE2000(--action, --icon) ≥ 20  (un ícono nunca se confunde con un botón)
+   - contraste(--on-action, --action) ≥ 4.5:1
+   - contraste de texto y texto atenuado ≥ 4.5:1 sobre la mesa y sobre el papel
+   Fuentes: Pangolin y Nunito servidas desde assets/fonts (copiadas de referencia_web/fonts, OFL). */
+
+@font-face { font-family: "Pangolin"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../assets/fonts/pangolin-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Pangolin"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../assets/fonts/pangolin-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(../assets/fonts/nunito-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(../assets/fonts/nunito-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(../assets/fonts/nunito-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root {
+  /* Acción: botones y controles pulsables (CTA, chips activos) */
+  --action: #FFC21A;
+  --action-shadow: #B8860B;
+  --on-action: #1B2552;
+
+  /* Íconos fuera de botones */
+  --icon: #FFFDF7;        /* sobre la mesa */
+  --icon-muted: #B9C4EA;  /* íconos y notas secundarias sobre la mesa */
+  --icon-papel: #2F6BD8;  /* íconos y eyebrows sobre papel */
+
+  --danger: #B3261E;
+  --success: #1E7A36;
+
+  /* Superficies y texto */
+  --mesa: #1C3C9C;        /* App/Design/Theme.swift:19 */
+  --mesa-hondo: #122A73;  /* App/Design/Theme.swift:20 */
+  --marco: #0E1A45;       /* marco de las capturas */
+  --sombra-demo: #0E2160;
+  --papel: #FFFDF7;
+  --papel-azul: #EEF2FD;
+  --aviso: #FFF3CC;
+  --borde-papel: #E4E0D4;
+  --tinta: #1B2552;
+  --tinta-suave: #4A5378;
+  --bg: #1C3C9C;
+  --text: #FFFDF7;
+  --text-muted: #B9C4EA;
+
+  /* Estudio AppsMike (franja superior y «Más apps») */
+  --estudio: #0C0C0F;
+  --estudio-tarjeta: #131317;
+  --estudio-borde: #22222A;
+  --estudio-borde-2: #26262E;
+  --estudio-texto: #F4F2EE;
+  --estudio-suave: #A8A6AE;
+  --estudio-link: #CFCDD3;
+
+  /* Colores de juego (solo bandas decorativas) */
+  --j-rosa: #FF5FA2; --j-amarillo: #FFC21A; --j-verde: #2E9E4A; --j-morado: #8B4FC9; --j-azul: #2F6BD8; --j-rojo: #E4352B;
+
+  --maxw: 1200px;
+  --font: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Pangolin", "Chalkboard SE", "Comic Sans MS", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; height: auto; }
+a { color: var(--text); }
+a:hover { color: var(--action); }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p, ul, ol { margin: 0; }
+.nowrap { white-space: nowrap; }
+
+:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; border-radius: 6px; }
+.papel :focus-visible, .on-papel:focus-visible { outline-color: var(--icon-papel); }
+
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 10; background: var(--action); color: var(--on-action); padding: 10px 14px; border-radius: 10px; font-weight: 800; }
+.skip:focus { left: 8px; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+
+/* ---------- Franja del estudio ---------- */
+.studio { background: var(--estudio); border-bottom: 1px solid var(--estudio-borde); }
+.studio .wrap { height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.studio a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: var(--estudio-texto); font-size: 14px; font-weight: 700; }
+.studio a:hover { color: #FFFFFF; }
+.studio span { font-size: 13px; color: var(--estudio-suave); }
+.studio svg { flex: none; }
+
+/* ---------- Barra de la app ---------- */
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; color: var(--text); }
+.logo img { border-radius: 10px; }
+.logo span { font-family: var(--display); font-size: 28px; line-height: 1; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a { font-weight: 700; font-size: 15px; text-decoration: none; padding: 10px 12px; }
+
+/* ---------- Tipografía ---------- */
+.eyebrow { display: inline-block; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--action); }
+.papel .eyebrow { color: var(--icon-papel); }
+h1 { font-family: var(--display); font-weight: 400; line-height: 1.08; font-size: 58px; }
+.h2 { font-family: var(--display); font-weight: 400; line-height: 1.12; font-size: 42px; color: var(--text); }
+.papel .h2 { color: var(--tinta); }
+.lead { font-size: 17px; line-height: 1.55; }
+.sub { font-size: 19px; line-height: 1.55; max-width: 600px; }
+.note { font-size: 14px; color: var(--text-muted); }
+.head { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+
+section.block { padding-top: 80px; padding-bottom: 80px; }
+section.block.tight-top { padding-top: 0; }
+.hondo { background: var(--mesa-hondo); }
+.papel { background: var(--papel); color: var(--tinta); }
+
+/* ---------- CTA desactivado ---------- */
+.btn {
+  height: 56px; padding: 0 24px; border-radius: 16px; background: var(--action); color: var(--on-action);
+  font-weight: 800; font-size: 17px; display: inline-flex; align-items: center; gap: 10px;
+  box-shadow: 0 5px 0 var(--action-shadow); text-decoration: none; border: 0;
+}
+.btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.btn[aria-disabled="true"] { cursor: not-allowed; }
+a.btn:hover { color: var(--on-action); }
+.actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+
+/* ---------- Hero ---------- */
+.hero .wrap { display: flex; align-items: center; gap: 56px; padding-top: 48px; padding-bottom: 72px; }
+.hero-copy { display: flex; flex-direction: column; gap: 18px; flex: 1 1 520px; min-width: 0; }
+.hero-phone { display: flex; justify-content: center; flex: 0 0 340px; }
+.device { width: 320px; border-radius: 40px; padding: 10px; background: var(--marco); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+.device img { width: 100%; border-radius: 30px; }
+.shot { width: 100%; max-width: 300px; border-radius: 30px; border: 8px solid var(--marco); }
+.shot-col { display: flex; justify-content: center; flex: 0 0 320px; }
+
+/* Imagen que no carga: la tarjeta muestra su texto alternativo (estado 06 del diseño). */
+img.rota { aspect-ratio: 414 / 900; background: var(--papel); color: var(--tinta-suave); font-size: 14px; padding: 24px; text-align: center; }
+
+/* ---------- Franja de confianza ---------- */
+.trust ul { list-style: none; padding-top: 18px; padding-bottom: 18px; display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trust li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.ico { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--icon); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.papel .ico { stroke: var(--icon-papel); }
+
+/* ---------- Demo «Encuentra el par» ---------- */
+.como .wrap { display: flex; flex-direction: column; gap: 24px; }
+.demo { background: var(--papel); color: var(--tinta); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 8px 0 var(--sombra-demo); }
+.demo-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.demo-msg { font-family: var(--display); font-size: 24px; line-height: 1.25; }
+.chip {
+  cursor: pointer; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 0 18px;
+  background: transparent; color: var(--text); border: 2px solid var(--icon-muted);
+}
+.chip[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.chip.ink { border-color: var(--tinta); background: var(--papel); color: var(--tinta); }
+.chip.ink:focus-visible { outline-color: var(--icon-papel); }
+.cartas { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.carta { background: #FFFFFF; border: 2px solid var(--borde-papel); border-radius: 22px; padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pz { background: none; border: 0; padding: 6px; border-radius: 14px; cursor: pointer; transition: transform .15s; transform: rotate(var(--r, 0deg)); }
+.pz:hover { transform: rotate(var(--r, 0deg)) scale(1.06); }
+.pz:focus-visible { outline-color: var(--action); }
+.pz img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+.pz.brilla { box-shadow: 0 0 0 4px var(--action), 0 0 18px var(--action); background: #FFF6D6; }
+.pz:nth-child(1) { --r: -8deg; } .pz:nth-child(2) { --r: 5deg; } .pz:nth-child(3) { --r: -3deg; }
+.pz:nth-child(4) { --r: 7deg; } .pz:nth-child(5) { --r: -6deg; } .pz:nth-child(6) { --r: 4deg; }
+.demo .note { color: var(--tinta-suave); }
+
+/* ---------- Secciones partidas ---------- */
+.split { display: flex; gap: 40px; align-items: center; }
+.split.reverse { flex-direction: row-reverse; }
+.split-copy { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.juegos { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.juegos li { background: var(--papel); color: var(--tinta); border-radius: 14px; padding: 12px 14px; border-bottom: 6px solid var(--banda); }
+.mesa-lista { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.5; }
+
+/* ---------- Mundos ---------- */
+.mundos .wrap { display: flex; flex-direction: column; gap: 22px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.mundo-panel { background: var(--papel); color: var(--tinta); border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; max-width: 760px; }
+.mundo-panel h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
+.mundo-panel p { font-size: 16px; line-height: 1.55; }
+.mundo-lista { display: flex; flex-direction: column; gap: 12px; }
+.js .mundo-lista .mundo-panel[hidden] { display: none; }
+.no-js-only { display: block; }
+.js .no-js-only { display: none; }
+.js-only { display: none; }
+.js .js-only { display: flex; }
+.idiomas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.idiomas strong { font-size: 16px; margin-right: 6px; }
+.idiomas span { border: 2px solid var(--icon-muted); border-radius: 999px; padding: 8px 14px; font-weight: 700; }
+
+/* ---------- Y además ---------- */
+.ademas .wrap { display: flex; flex-direction: column; gap: 20px; }
+.bento { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile { background: var(--papel); color: var(--tinta); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.tile h3 { font-size: 17px; font-weight: 800; }
+.tile p { font-size: 15px; line-height: 1.5; color: var(--tinta-suave); }
+.ipad { width: 100%; max-width: 560px; align-self: center; border-radius: 28px; border: 10px solid var(--marco); }
+
+/* ---------- Para familias ---------- */
+.familias .wrap { display: flex; flex-direction: column; gap: 22px; }
+.familias .head { max-width: 780px; }
+.familias .lead { color: var(--tinta-suave); }
+.dos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.caja { border: 2px solid var(--borde-papel); border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.caja h3 { font-size: 19px; font-weight: 800; }
+.caja ul { padding-left: 20px; font-size: 16px; line-height: 1.6; }
+.adultos { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: var(--papel-azul); border-radius: 20px; padding: 18px 22px; }
+.adultos .ico { width: 36px; height: 36px; }
+.adultos p { flex: 1 1 320px; font-size: 16px; line-height: 1.55; }
+.adultos a, .papel a { color: var(--tinta); font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; }
+.papel a:hover { color: var(--icon-papel); }
+.familias .note { color: var(--tinta-suave); }
+
+/* ---------- FAQ ---------- */
+.faq .wrap { display: flex; flex-direction: column; gap: 18px; }
+.faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 860px; }
+.faq details { background: var(--papel); color: var(--tinta); border-radius: 16px; overflow: hidden; }
+.faq summary {
+  list-style: none; cursor: pointer; min-height: 56px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-weight: 800; font-size: 17px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; color: var(--icon-papel); flex: none; }
+.faq details[open] summary::after { content: "−"; }
+.faq summary:focus-visible { outline-color: var(--action); outline-offset: -3px; }
+.faq details p { padding: 0 18px 16px; font-size: 16px; line-height: 1.55; color: var(--tinta-suave); }
+
+/* ---------- Cierre ---------- */
+.closing .wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.closing img { border-radius: 22px; }
+
+/* ---------- Más apps y pie ---------- */
+.mas-apps { background: var(--estudio); border-top: 1px solid var(--estudio-borde); color: var(--estudio-texto); }
+.mas-apps .wrap { padding-top: 44px; padding-bottom: 36px; display: flex; flex-direction: column; gap: 18px; }
+.mas-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mas-head h2 { font-weight: 800; font-size: 24px; color: var(--estudio-texto); }
+.mas-apps a { color: var(--estudio-texto); }
+.mas-apps a:hover { color: #FFFFFF; }
+.mas-head a { font-size: 15px; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.apps { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.apps a { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 16px; border: 1px solid var(--estudio-borde-2); background: var(--estudio-tarjeta); text-decoration: none; height: 100%; }
+.apps a:hover { border-color: #4A4954; }
+.apps img { border-radius: 11px; flex: none; }
+.apps span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.apps b { font-weight: 700; font-size: 15px; }
+.apps small { font-size: 13px; line-height: 1.4; color: var(--estudio-suave); }
+footer.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--estudio-suave); border-top: 1px solid var(--estudio-borde); padding-top: 16px; }
+footer.pie nav { display: flex; gap: 16px; flex-wrap: wrap; }
+footer.pie a { color: var(--estudio-link); }
+
+/* ---------- Página de privacidad ---------- */
+.legal-bar { background: var(--mesa); color: var(--papel); }
+.legal-bar .wrap, .legal .wrap { max-width: 860px; padding-left: 24px; padding-right: 24px; }
+.legal-bar .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.legal-bar a { display: inline-flex; align-items: center; gap: 10px; color: var(--papel); text-decoration: none; font-weight: 800; min-height: 44px; }
+.legal-bar a img { border-radius: 8px; }
+.legal-bar span { font-size: 13px; color: var(--text-muted); }
+body.legal-page { background: var(--papel); color: var(--tinta); }
+.legal .wrap { padding-top: 48px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 26px; }
+.legal .aviso { background: var(--aviso); border-radius: 14px; padding: 12px 16px; font-size: 14px; line-height: 1.5; }
+.legal h1 { font-size: 44px; line-height: 1.1; }
+.legal .meta { font-size: 15px; color: var(--tinta-suave); margin-top: 8px; }
+.legal .corto { background: var(--papel-azul); border-radius: 18px; padding: 20px 22px; font-size: 18px; line-height: 1.55; }
+.legal section { display: flex; flex-direction: column; gap: 8px; }
+.legal h2 { font-size: 24px; font-weight: 800; }
+.legal p, .legal li { font-size: 17px; line-height: 1.6; }
+.legal ul { padding-left: 22px; }
+.legal li { line-height: 1.7; }
+.btn.volver { height: 52px; padding: 0 22px; border-radius: 14px; box-shadow: none; align-self: flex-start; }
+.legal-page .mas-apps .wrap { max-width: 860px; padding: 20px 24px; }
+
+/* ---------- Entrada al hacer scroll (la clase js la pone site.js) ---------- */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 860px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .nav-links { display: none; }
+  h1 { font-size: 36px; }
+  .h2 { font-size: 30px; }
+  .sub { font-size: 17px; }
+  section.block { padding-top: 48px; padding-bottom: 48px; }
+  .hero .wrap { flex-direction: column; gap: 28px; padding-top: 16px; padding-bottom: 40px; }
+  .hero-copy { flex: none; width: 100%; }
+  .hero-phone, .shot-col { flex: none; width: 100%; }
+  .device { width: 240px; }
+  .trust ul, .cartas, .juegos, .bento, .dos, .apps { grid-template-columns: minmax(0, 1fr); }
+  .split, .split.reverse { flex-direction: column; }
+  .split-copy { flex: none; width: 100%; }
+  .demo { padding: 16px; }
+  .cartas { gap: 14px; }
+  .legal h1 { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pz { transition: none; }
+  .pz:hover { transform: rotate(var(--r, 0deg)); }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Texto que solo tiene sentido con JS (los chips de mundos) */
+.js-inline { display: none; }
+.js .js-inline { display: inline; }
+
+/* Enlaces dentro del texto legal (sobre papel) */
+.legal a:not(.btn) { color: var(--tinta); font-weight: 800; }
+.legal a:not(.btn):hover { color: var(--icon-papel); }
+.legal :focus-visible { outline-color: var(--icon-papel); }

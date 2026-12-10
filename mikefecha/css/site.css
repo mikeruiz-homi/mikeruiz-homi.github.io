@@ -1,0 +1,306 @@
+/* MikeFecha · página pública v1 (appsmike.com/mikefecha/)
+   Tema: los tokens de color viven SOLO aquí. tests/run.mjs verifica:
+   - ΔE2000(--action, --icon) ≥ 20  (un ícono nunca se confunde con un botón)
+   - contraste(--on-action, --action) ≥ 4.5:1
+   - contraste de texto y texto atenuado sobre fondo y superficies ≥ 4.5:1 (AA)
+   - los colores de la demo son los de Theme.swift de la app (--app-*) */
+:root {
+  /* Marca: fondo del ícono de la app (solo en el ícono; sobre el fondo da 1.90:1) */
+  --brand: #1E3A8A;
+
+  /* Acción: botones y controles accionables */
+  --action: #7AA2FF;
+  --action-hover: #9BBAFF;
+  --on-action: #06122E;
+
+  /* Íconos fuera de botones: naranja de Theme.swift, aclarado para fondo oscuro */
+  --icon: #F59E5B;
+  --icon-muted: #9AA3B5;
+
+  --danger: #F87171;
+  --success: #4ADE80;
+
+  /* Superficies y texto */
+  --bg: #070B16;
+  --surface: #0E1424;
+  --surface-2: #141B2C;
+  --line: #1A2235;
+  --border: #1F2937;
+  --text: #F4F6FB;
+  --text-2: #C9CFDB;
+  --text-muted: #9AA3B5;
+
+  /* Franja AppsMike (común a todas las landings) */
+  --strip-bg: #0C0C0F;
+  --strip-border: #22222A;
+  --strip-text: #F4F2EE;
+  --strip-muted: #A8A6AE;
+
+  /* Colores exactos de la app (Design/Theme.swift:51-57), solo dentro de la demo */
+  --app-action: #1D4ED8;
+  --app-on-action: #FFFFFF;
+  --app-icon: #C2570C;
+  --app-muted: #6B7280;
+  --app-danger: #B91C1C;
+  --app-success: #15803D;
+
+  --maxw: 1200px;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--text); }
+a:hover { color: #FFFFFF; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--icon); outline-offset: 3px; border-radius: 6px; }
+
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--action); color: var(--on-action); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { left: 8px; }
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+@media (min-width: 900px) { .wrap { padding: 0 40px; } }
+.nowrap { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Franja AppsMike ---------- */
+.strip { background: var(--strip-bg); border-bottom: 1px solid var(--strip-border); }
+.strip .wrap { height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.strip-home { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: var(--strip-text); font-size: 14px; font-weight: 600; }
+.strip-arrow { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.strip-note { font-size: 13px; color: var(--strip-muted); }
+
+/* ---------- Nav ---------- */
+.nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 14px; padding-bottom: 14px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 19px; }
+.logo img { width: 34px; height: 34px; border-radius: 8px; }
+.nav-links { display: flex; gap: 14px; }
+.nav-links a { color: var(--text-2); text-decoration: none; font-size: 15px; padding: 10px 4px; }
+.nav-links a:hover { color: var(--text); }
+@media (min-width: 900px) { .nav-links { gap: 28px; } }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 54px; padding: 0 24px; border-radius: 14px; border: 0;
+  background: var(--action); color: var(--on-action);
+  font: inherit; font-weight: 600; font-size: 17px; text-decoration: none; white-space: nowrap;
+  cursor: pointer; transition: background .15s ease, transform .1s ease;
+}
+a.btn[href]:hover { background: var(--action-hover); color: var(--on-action); }
+.btn:active { transform: scale(0.97); }
+.btn[aria-disabled="true"] { cursor: not-allowed; }
+.btn[aria-disabled="true"]:active { transform: none; }
+.btn svg { width: 20px; height: 20px; fill: currentColor; }
+.cta-note { margin-top: 10px; font-size: 14px; color: var(--text-muted); }
+
+/* ---------- Secciones ---------- */
+section { padding: 48px 0; }
+@media (min-width: 900px) { section { padding: 88px 0; } }
+.eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--icon); }
+.h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; font-size: 30px; }
+@media (min-width: 900px) { .h2 { font-size: 42px; } }
+.lead { font-size: 17px; line-height: 1.6; color: var(--text-2); }
+/* Texto de color en títulos: --action sólido, sin degradado (Sistema del diseño). */
+.grad { color: var(--action); }
+
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.fila.reverse { flex-direction: row-reverse; }
+@media (min-width: 900px) { .fila { gap: 64px; } }
+.col-texto { display: flex; flex-direction: column; gap: 16px; flex: 1 1 420px; min-width: 0; }
+.col-visual { display: flex; justify-content: center; flex: 1 1 420px; min-width: 0; }
+@media (max-width: 520px) { .col-texto, .col-visual { flex-basis: 100%; } }
+
+/* ---------- Tarjetas ---------- */
+.card { width: 100%; max-width: 440px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.card-label { font-size: 14px; color: var(--text-muted); }
+.centro { text-align: center; }
+.demo-fija { font-size: 12px; color: var(--text-muted); }
+.explica { padding: 14px; border-radius: 12px; background: var(--surface-2); display: flex; flex-direction: column; gap: 4px; }
+.explica strong { font-size: 15px; }
+.explica span { font-size: 14px; color: var(--text-2); }
+.explica strong span { font-size: inherit; color: inherit; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 20px 0 44px; }
+@media (min-width: 900px) { .hero { padding: 56px 0 88px; } .hero .fila { gap: 56px; } }
+.hero .col-texto { flex-basis: 480px; gap: 18px; }
+.hero .col-visual { flex-basis: 380px; }
+.hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.04; font-size: 40px; }
+@media (min-width: 900px) { .hero h1 { font-size: 64px; } }
+.hero .sub { font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: 560px; }
+.hero .actions { margin-top: 4px; display: flex; flex-direction: column; align-items: flex-start; }
+.formula-card { padding: 28px; gap: 18px; border-radius: 24px; }
+.formula { border: 2px solid var(--icon); border-radius: 14px; padding: 16px 10px; text-align: center; font: 600 17px var(--font-mono); white-space: nowrap; }
+@media (max-width: 420px) { .formula { font-size: 14px; padding: 14px 6px; } .formula-card { padding: 20px; } }
+.ejemplo { display: flex; flex-direction: column; gap: 6px; }
+.ejemplo strong { font-size: 18px; }
+.ejemplo span { font-size: 16px; line-height: 1.5; color: var(--text-2); }
+.ejemplo b { color: var(--text); }
+.codigos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.codigos li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-radius: 10px; background: var(--surface-2); color: var(--text-2); }
+.codigos li b { font-size: 16px; }
+.codigos li span { font-size: 11px; }
+.codigos li.on { background: var(--icon); color: #1A0E02; }
+
+/* ---------- Tira de confianza ---------- */
+.trust { padding: 0; border-top: 1px solid #141B2C; border-bottom: 1px solid #141B2C; background: #0A0F1C; }
+.trust ul { list-style: none; margin: 0; padding: 22px 0; display: grid; gap: 14px 28px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .trust ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.trust li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; }
+.trust svg { width: 20px; height: 20px; stroke: var(--icon); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Aprende: meses ---------- */
+.meses-card { max-width: 480px; padding: 18px 20px; gap: 0; }
+.meses { width: 100%; border-collapse: collapse; font-size: 14px; }
+.meses th, .meses td { text-align: left; padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.meses th { font-weight: 600; width: 104px; }
+.meses td.c { font-weight: 700; color: var(--icon); width: 24px; }
+.meses td:last-child { color: var(--text-muted); line-height: 1.35; }
+.gemelos { margin-top: 12px; font-size: 13px; color: var(--text-2); }
+
+/* ---------- Taladros ---------- */
+.taladro-card { max-width: 420px; text-align: center; }
+.taladro-card .explica { text-align: left; }
+.big-num { font-family: var(--font-display); font-weight: 700; font-size: 40px; }
+.teclado { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.teclado span { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; font-weight: 700; font-size: 19px; color: var(--app-on-action); background: var(--app-muted); }
+.teclado span.ok { background: var(--app-success); }
+
+/* ---------- Fecha guiada ---------- */
+.guiada-fecha { font-family: var(--font-display); font-weight: 700; font-size: 28px; text-align: center; line-height: 1.15; }
+.chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.chips span { display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 8px; border-radius: 999px; background: var(--surface-2); font-size: 14px; }
+.chips svg { width: 14px; height: 14px; fill: none; stroke: var(--success); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Demo Fecha libre (colores de la app, tema claro como en el iPhone) ---------- */
+.demo { width: 100%; max-width: 390px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.demo-tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 3px 10px; border-radius: 999px; background: #2A2418; color: #F2C77F; }
+.demo-nota { font-size: 12px; color: var(--text-muted); text-align: center; }
+.ios { width: 100%; border-radius: 40px; border: 10px solid #1A1F2B; background: #FFFFFF; color: #000000; overflow: hidden; display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; }
+.ios-bar { height: 52px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #E5E5EA; font-size: 16px; font-weight: 600; position: relative; }
+.ios-back { position: absolute; left: 14px; color: var(--app-action); font-size: 16px; font-weight: 400; display: inline-flex; align-items: center; gap: 2px; }
+.ios-back svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ios-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 18px; min-height: 560px; }
+.ios-sesion { text-align: center; font-size: 13px; color: #6B6B70; }
+.ios-prompt { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ios-prompt span { font-size: 15px; color: #6B6B70; }
+.ios-prompt strong { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; }
+@media (max-width: 400px) { .ios-prompt strong { font-size: 26px; } }
+.pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pad button { min-height: 64px; border: 0; border-radius: 14px; color: var(--app-on-action); background: var(--app-action); font: 700 21px -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; cursor: pointer; transition: transform .1s ease-out; }
+.pad button:active { transform: scale(.95); }
+.pad button:disabled { cursor: default; transform: none; }
+.pad button.correcto { background: var(--app-success); }
+.pad button.error { background: var(--app-danger); }
+.pad button.resto { background: var(--app-muted); }
+.pad button:focus-visible, .ios-next:focus-visible { outline: 3px solid var(--icon); outline-offset: 2px; }
+.ios-feedback { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; background: #F2F2F7; }
+.ios-feedback[hidden] { display: none; }
+.ios-feedback svg { flex: none; }
+.ios-feedback > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ios-feedback strong { font-size: 16px; }
+.ios-feedback span { font-size: 14px; line-height: 1.4; color: #4A4A50; }
+.ios-feedback.bien .fb-mal, .ios-feedback.mal .fb-ok { display: none; }
+.ios-next { height: 56px; border: 0; border-radius: 14px; background: var(--app-action); color: var(--app-on-action); font: 600 19px -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; cursor: pointer; }
+.ios-next[hidden] { display: none; }
+.ios-sinjs { font-size: 14px; line-height: 1.4; color: #4A4A50; padding: 14px; border-radius: 14px; background: #F2F2F7; }
+.js .ios-sinjs { display: none; }
+
+/* ---------- Progreso ---------- */
+.niveles-card { padding: 20px 22px; gap: 12px; }
+.niveles { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.niveles div { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.niveles dt { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--line); flex: none; }
+.niveles dd { margin: 0; font-size: 14px; color: var(--text-2); text-align: right; line-height: 1.4; }
+
+/* ---------- Bento ---------- */
+.bento { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 760px) { .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { border-radius: 18px; border: 1px solid var(--border); background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.tile h3 { font-size: 16px; font-weight: 700; }
+.tile p { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+
+/* ---------- Capturas (pendientes hasta copiar las imágenes reales) ---------- */
+.galeria { display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 14px; margin-top: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+@media (min-width: 1000px) { .galeria { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; } }
+.captura { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; }
+.captura img, .pendiente { width: 100%; aspect-ratio: 1179 / 2556; border-radius: 22px; }
+.captura img { height: auto; border: 1px solid var(--border); background: #000; }
+.pendiente { border: 2px dashed #3A4560; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; }
+.pendiente b { font-size: 14px; }
+.pendiente code { font: 600 13px var(--font-mono); color: var(--icon); }
+.pendiente span { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.captura figcaption { font-size: 14px; color: var(--text-2); text-align: center; }
+
+/* ---------- Privacidad ---------- */
+#privacidad .wrap { display: flex; flex-direction: column; gap: 22px; }
+#privacidad .wrap > .reveal { display: flex; flex-direction: column; gap: 16px; }
+.priv { display: grid; gap: 14px; }
+@media (min-width: 760px) { .priv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.priv .tile { padding: 22px; }
+.priv h3 { font-size: 17px; }
+.priv p { line-height: 1.55; }
+.footnote { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+
+/* ---------- FAQ ---------- */
+.faq { display: flex; flex-direction: column; gap: 10px; }
+.faq .h2 { margin-bottom: 12px; }
+.faq details { max-width: 860px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+.faq details[open] { border-color: #3A4560; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; font-size: 17px; font-weight: 600; border-radius: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--icon-muted); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.faq details[open] summary svg { transform: rotate(180deg); }
+.faq details p { padding: 0 20px 18px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+.actualizado { margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+
+/* ---------- Cierre ---------- */
+.closing .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+.closing { padding: 48px 0 56px; }
+@media (min-width: 900px) { .closing { padding: 96px 0 104px; } }
+.closing img.app { width: 72px; height: 72px; border-radius: 16px; }
+.closing .actions { display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- Pie ---------- */
+.pie { border-top: 1px solid #141B2C; }
+.pie .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 18px; padding-bottom: 18px; }
+.pie p { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.pie nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.pie nav a, .pie nav span { font-size: 14px; padding: 10px 0; }
+.pie nav a { color: var(--text-2); }
+.pie nav span { color: var(--text-muted); }
+
+/* ---------- Más apps de AppsMike ---------- */
+.mas-apps { background: var(--strip-bg); border-top: 1px solid var(--strip-border); padding: 44px 0 40px; }
+.mas-apps .wrap { display: flex; flex-direction: column; gap: 20px; }
+.mas-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mas-head h2 { font-family: var(--font-display); font-weight: 700; font-size: 26px; color: var(--strip-text); }
+.mas-head a { font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; color: var(--strip-text); }
+.mas-grid { display: grid; gap: 12px; }
+@media (min-width: 900px) { .mas-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mas-app { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 16px; border: 1px solid #26262E; background: #131317; text-decoration: none; color: var(--strip-text); }
+.mas-app:hover { border-color: #3A4560; color: var(--strip-text); }
+.mas-app img { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+.mas-app > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mas-app b { font-weight: 600; font-size: 15px; }
+.mas-app > span > span { font-size: 13px; line-height: 1.4; color: var(--strip-muted); }
+.copy { margin-top: 8px; font-size: 13px; color: #8A8892; }
+.copy a { color: #CFCDD3; }
+
+/* ---------- Animación de entrada (la clase js la pone site.js) ---------- */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .pad button, .faq summary svg { transition: none; }
+}
