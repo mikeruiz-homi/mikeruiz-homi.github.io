@@ -1,4 +1,4 @@
-# appsmike.com · robots.txt
+# apps.mikeruiz.com.mx · robots.txt
 # Decisión D12 (Mike, 10 dic 2026): «solo búsqueda y respuesta».
 # Se bloquean los rastreadores que recolectan textos para entrenar modelos;
 # buscadores y asistentes que responden preguntas sí pueden leer el sitio.
@@ -16,6 +16,21 @@ User-agent: Applebot-Extended
 Disallow: /
 
 User-agent: CCBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: anthropic-ai
 Disallow: /
 
 User-agent: *
