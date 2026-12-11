@@ -415,3 +415,10 @@ footer .soon { color: var(--text-muted); }
 .origen-col p { margin: 0 0 14px; font-size: 17px; line-height: 1.6; }
 .origen-cierre { margin: 28px 0 0; font-size: 18px; font-weight: 600; max-width: 62ch; }
 @media (max-width: 760px) { .origen-grid { grid-template-columns: 1fr; gap: 20px; } }
+
+/* historia-visible: banda propia para #origen */
+.origen-banda {
+  background: var(--surface-2, var(--mesa-hondo, rgba(255, 255, 255, 0.05)));
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+}

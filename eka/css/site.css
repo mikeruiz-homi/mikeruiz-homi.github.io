@@ -322,3 +322,17 @@ body.legal-page { background: var(--papel); color: var(--tinta); }
 .legal a:not(.btn) { color: var(--tinta); font-weight: 800; }
 .legal a:not(.btn):hover { color: var(--icon-papel); }
 .legal :focus-visible { outline-color: var(--icon-papel); }
+
+/* historia-visible: banda propia para #origen */
+.origen-banda {
+  background: var(--surface-2, var(--mesa-hondo, rgba(255, 255, 255, 0.05)));
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+}
+
+/* Historia (#origen): mismas reglas que las demás landings */
+.origen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; }
+.origen-col h3 { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 12px; }
+.origen-col p { margin: 0 0 14px; font-size: 17px; line-height: 1.6; }
+.origen-cierre { margin: 28px 0 0; font-size: 18px; font-weight: 600; max-width: 62ch; }
+@media (max-width: 760px) { .origen-grid { grid-template-columns: 1fr; gap: 20px; } }
