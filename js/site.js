@@ -83,7 +83,7 @@ const SOPORTE_EMAIL = "soporte@appsmike.com";
   function soporte() {
     const form = document.querySelector("[data-soporte]");
     if (!form) return;
-    const APPS = { mikecash: "MikeCash", mikevoice: "MikeVoice", mikepack: "MikePack", eka: "EKA", mikefecha: "MikeFecha", web: "Otra cosa" };
+    const APPS = { mikecash: "MikeCash", mikevoice: "MikeVoice", mikepack: "MikePack", eka: "EKA", mikefecha: "MikeFecha", mikeclipboard: "MikeClipboard", web: "Otra cosa" };
     const TEMAS = { duda: "Tengo una duda", falla: "Algo no funciona", compras: "Compras y suscripciones", idea: "Una sugerencia" };
     const $ = (s) => form.querySelector(s);
     const appBtns = [...form.querySelectorAll("[data-app]")];

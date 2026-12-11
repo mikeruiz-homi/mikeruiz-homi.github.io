@@ -18,6 +18,7 @@
 - [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099 con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos.
   Sin cuenta, sin internet, progreso solo en el iPhone. En desarrollo: aún no está en el App Store.
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de cabeza, con un método y pistas para recordar, qué día de la semana cae una fecha.
+- [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio con textos fijados y tableros; sincroniza con tu Mac por Tailscale si quieres. Sin cuenta. En desarrollo: aún no está en el App Store.
 
 ## Ayuda
 - [Privacidad](https://apps.mikeruiz.com.mx/privacidad/): qué puede salir del iPhone, app por app.

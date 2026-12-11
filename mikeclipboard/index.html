@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MikeClipboard: tu portapapeles con memoria, en iPhone</title>
+  <meta name="description" content="Guarda lo que copias, lee el texto de tus capturas y pégalo desde un teclado propio. App para iPhone, sin cuenta. Sincroniza con tu Mac si quieres.">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikeclipboard/">
+  <meta name="theme-color" content="#06100B">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:title" content="MikeClipboard · Lo que copias, siempre a la mano.">
+  <meta property="og:description" content="Guarda lo que copias, lee el texto de tus capturas y pégalo desde un teclado propio. App para iPhone, sin cuenta. Sincroniza con tu Mac si quieres.">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikeclipboard/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikeclipboard/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ícono de MikeClipboard, un clip metálico sobre fondo verde, junto al título «Lo que copias, siempre a la mano.»">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikeClipboard · Lo que copias, siempre a la mano.">
+  <meta name="twitter:description" content="Guarda lo que copias, lee el texto de tus capturas y pégalo desde un teclado propio. App para iPhone, sin cuenta. Sincroniza con tu Mac si quieres.">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikeclipboard/assets/og.png">
+
+  <!-- TODO(App Store): cuando exista la ficha, agregar
+       <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://apps.mikeruiz.com.mx/mikeclipboard/#app",
+      "name": "MikeClipboard",
+      "url": "https://apps.mikeruiz.com.mx/mikeclipboard/",
+      "description": "Guarda lo que copias, lee el texto de tus capturas y pégalo desde un teclado propio. App para iPhone, sin cuenta. Sincroniza con tu Mac si quieres.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "iOS 17 o posterior",
+      "inLanguage": "es-MX",
+      "image": "https://apps.mikeruiz.com.mx/mikeclipboard/assets/img/icon-512.png",
+      "dateModified": "2026-12-11",
+      "publisher": {
+        "@id": "https://apps.mikeruiz.com.mx/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AppsMike",
+          "item": "https://apps.mikeruiz.com.mx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MikeClipboard",
+          "item": "https://apps.mikeruiz.com.mx/mikeclipboard/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es MikeClipboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MikeClipboard es una app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio. Tiene historial con búsqueda, tableros, textos fijados y sincronización opcional con tu Mac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito una cuenta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MikeClipboard no pide cuenta ni registro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo activo el teclado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Ajustes de iOS, entra a General, Teclado, Teclados, toca Agregar nuevo teclado y elige MikeClipboard. Para cambiar a él, mantén presionado el globo del teclado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tengo que dar Acceso total al teclado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No es obligatorio. Sin Acceso total, el teclado de MikeClipboard pega tus textos fijados; con él, además, puede pegar lo último que copiaste y leer tu historial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito una Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MikeClipboard funciona solo en tu iPhone. Si usas MikeClipboard en tu Mac, puedes emparejarla para mandar clips entre las dos por Tailscale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué sale de mi iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Por defecto, solo las vistas previas de enlaces, que consultan el sitio de cada enlace que copias y puedes apagar. Si emparejas una Mac, tus clips también viajan a ella por tu red de Tailscale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tiene que ver con Maccy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La versión para Mac de MikeClipboard está basada en Maccy, un administrador de portapapeles de código abierto con licencia MIT. MikeClipboard no usa su nombre ni su logo como marca."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Está para Android o iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MikeClipboard es una app para iPhone con iOS 17 o posterior; por ahora no hay versión para Android."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Íconos (trazo en --icon; nunca el color de los botones) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4zM4 12l8 4 8-4M4 16l8 4 8-4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+</svg>
+
+<!-- Franja AppsMike -->
+<div class="strip">
+  <div class="wrap">
+    <a class="strip-home" href="/">
+      <svg class="strip-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1E1E25"/><polygon points="12,50 12,14 21,14 21,50" fill="#F4F2EE"/><polygon points="21,14 32,31 32,45 21,28" fill="#A9A49A"/><polygon points="32,31 43,14 43,28 32,45" fill="#D9D4CA"/><polygon points="43,14 52,14 52,50 43,50" fill="#F4F2EE"/><polygon points="43,14 52,14 52,19 43,19" fill="#E8A54B"/></svg>
+      AppsMike
+    </a>
+    <span class="strip-note">Una app de AppsMike</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MikeClipboard, ir al inicio">
+      <img src="assets/img/icon-192.png" alt="" width="34" height="34">
+      <span>MikeClipboard</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1 · HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap fila">
+      <div class="col-texto">
+        <span class="eyebrow">Portapapeles para iPhone</span>
+        <h1>Lo que copias, <span class="grad">siempre a la mano.</span></h1>
+        <p class="sub">MikeClipboard es una app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio con tus textos fijados.</p>
+        <div class="actions" id="app-store">
+          <a class="btn btn-lg" data-cta role="link" aria-disabled="true" tabindex="0">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+          </a>
+          <p class="cta-note">Para iPhone · iOS 17 o posterior</p>
+        </div>
+      </div>
+      <div class="col-visual">
+        <div class="card flujo-card" role="group" aria-label="Cómo se usa MikeClipboard en tres pasos">
+          <span class="card-label">Cómo se usa</span>
+          <ol class="flujo">
+            <li><span><b>Copias</b> algo en cualquier app: texto, un enlace o una imagen.</span></li>
+            <li><span>Abres MikeClipboard o tocas <b>Capturar</b>, y queda en tu historial.</span></li>
+            <li><span>Lo <b>pegas</b> desde el teclado de MikeClipboard, en la app que estés usando.</span></li>
+          </ol>
+          <span class="flujo-pie">iOS no deja que una app lea el portapapeles en segundo plano, por eso la captura ocurre al abrir la app, con el botón o desde el teclado.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · TIRA DE CONFIANZA -->
+  <section class="trust" aria-label="Lo esencial">
+    <div class="wrap">
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tu historial vive en tu iPhone</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin analíticas ni rastreo</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Teclado con tus textos fijados</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TODO: Así nació, pendiente de historia de Mike -->
+
+  <!-- 3 · HISTORIAL -->
+  <section id="funciones">
+    <div class="wrap fila">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Historial</span>
+        <h2 class="h2">Todo lo que copias, <span class="grad">en un solo lugar.</span></h2>
+        <p class="lead">Texto, enlaces e imágenes quedan guardados con su fecha. Busca por texto, por el texto leído de una imagen, por app o por dirección, y filtra por tipo y por día. Marca tus favoritos para encontrarlos rápido.</p>
+        <p class="lead">La app captura el portapapeles al abrirse (viene activado y lo apagas en Ajustes) o cuando tocas Capturar.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="demo">
+          <span class="demo-tag">DEMO · reproduce la pantalla Historial</span>
+          <div class="ios" role="group" aria-label="Demo interactiva del historial con filtros por tipo" data-historial>
+            <div class="ios-bar">MikeClipboard</div>
+            <div class="ios-body">
+              <div class="ios-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Buscar texto, OCR, app o URL…</div>
+              <div class="chips-f" role="group" aria-label="Filtrar por tipo">
+                <button type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+                <button type="button" data-filtro="texto" aria-pressed="false">Texto</button>
+                <button type="button" data-filtro="enlace" aria-pressed="false">Enlaces</button>
+                <button type="button" data-filtro="imagen" aria-pressed="false">Imágenes</button>
+              </div>
+              <ul class="clips" aria-live="polite">
+                <li data-tipo="texto"><b>Nos vemos el jueves a las 4 pm en la sala 2.</b><span>Portapapeles iPhone</span></li>
+                <li data-tipo="enlace"><b>https://ejemplo.com/menu-del-dia</b><span>Portapapeles iPhone</span></li>
+                <li data-tipo="imagen"><b>Reunión de equipo</b><span>Imagen iPhone</span><span class="tag">OCR</span></li>
+                <li data-tipo="texto"><b>Número de pedido: 48213</b><span>Portapapeles iPhone</span></li>
+                <li data-tipo="enlace"><b>https://ejemplo.com/recibo-4821</b><span>Portapapeles iPhone</span></li>
+              </ul>
+              <p class="ios-vacio" data-vacio hidden>Sin elementos de este tipo.</p>
+            </div>
+            <div class="ios-tabs" aria-hidden="true">
+              <span class="on"><svg viewBox="0 0 24 24"><use href="#i-clip"/></svg>Historial</span>
+              <span><svg viewBox="0 0 24 24"><use href="#i-board"/></svg>Tableros</span>
+              <span><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg>Ajustes</span>
+            </div>
+          </div>
+          <span class="demo-nota">Datos de ejemplo. Los filtros son los de la app: Todo, Texto, Enlaces e Imágenes.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · OCR -->
+  <section id="ocr">
+    <div class="wrap fila reverse">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Texto de tus capturas</span>
+        <h2 class="h2">Una imagen, <span class="grad">y su texto listo para copiar.</span></h2>
+        <p class="lead">Cuando capturas una imagen, la app lee su texto en el iPhone, en español e inglés. Puedes corregirlo, agregarle una nota y buscarlo después en tu historial.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="card ocr-card" role="group" aria-label="Ejemplo: una captura con la invitación a una reunión y el texto que la app lee de ella">
+          <span class="card-label">Captura</span>
+          <div class="ocr-shot"><b>Reunión de equipo</b><span>Jueves 4 pm · Sala 2</span><span>Trae la presentación</span></div>
+          <div class="ocr-flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>Texto leído, editable y buscable</div>
+          <div class="ocr-texto">Reunión de equipo<br>Jueves 4 pm · Sala 2<br>Trae la presentación</div>
+          <span class="demo-fija">DEMO · imagen fija con texto de ejemplo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · TECLADO -->
+  <section id="teclado">
+    <div class="wrap fila">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Teclado</span>
+        <h2 class="h2">Pega lo tuyo <span class="grad">sin salir de la app.</span></h2>
+        <p class="lead">El teclado de MikeClipboard trae cuatro pestañas: Historial, Tableros, Fijados y Atajos. Un toque inserta el texto donde tengas el cursor; con Deshacer y Rehacer corriges si te equivocas.</p>
+        <p class="lead">Tus textos fijados son frases que escribes una vez, hasta 10,000 caracteres cada una, y las ordenas como quieras. Atajos lanza uno de tu app Atajos por su nombre. Y si lo prefieres, cada texto se pega con un Enter al final.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="demo">
+          <span class="demo-tag">DEMO · reproduce el teclado</span>
+          <div class="ios" role="group" aria-label="Demo interactiva del teclado de MikeClipboard" data-teclado>
+            <div class="ios-bar">Mensaje nuevo</div>
+            <div class="ios-body">
+              <div class="kb-campo vacio" data-campo aria-live="polite">Toca un texto del teclado para pegarlo aquí.</div>
+              <p class="ios-sinjs">En el teclado, un toque en cualquier texto lo inserta donde tengas el cursor.</p>
+            </div>
+            <div class="kb">
+              <div class="kb-tabs" role="group" aria-label="Pestañas del teclado">
+                <button type="button" data-tab="historial" aria-pressed="true">Historial</button>
+                <button type="button" data-tab="tableros" aria-pressed="false">Tableros</button>
+                <button type="button" data-tab="fijados" aria-pressed="false">Fijados</button>
+                <button type="button" data-tab="atajos" aria-pressed="false">Atajos</button>
+              </div>
+              <div class="kb-list" data-lista>
+                <button type="button" class="kb-key" data-texto="Nos vemos el jueves a las 4 pm en la sala 2.">Nos vemos el jueves a las 4 pm en la sala 2.</button>
+                <button type="button" class="kb-key" data-texto="https://ejemplo.com/menu-del-dia">https://ejemplo.com/menu-del-dia</button>
+                <button type="button" class="kb-key" data-texto="Número de pedido: 48213">Número de pedido: 48213</button>
+              </div>
+              <p class="kb-aviso" data-aviso aria-live="polite"></p>
+              <button type="button" class="kb-key" data-vaciar hidden>Vaciar el campo de la demo</button>
+            </div>
+          </div>
+          <span class="demo-nota">Pestañas y textos de ejemplo. En la app, Fijados muestra tus textos y Atajos tus nombres de atajo.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · TABLEROS -->
+  <section id="tableros">
+    <div class="wrap fila reverse">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Tableros</span>
+        <h2 class="h2">Lo que repites, <span class="grad">guardado donde lo necesitas.</span></h2>
+        <p class="lead">Crea un tablero con su nombre y su ícono, y agrega cualquier elemento del historial desde su detalle. Los tableros también salen en el teclado.</p>
+        <p class="lead">Al limpiar el historial, lo que está en un tablero, en favoritos o con texto o nota editados se conserva.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="card tableros-card" role="group" aria-label="Ejemplo de dos tableros: Respuestas rápidas y Direcciones">
+          <span class="card-label">Tableros</span>
+          <ul class="clips-dark">
+            <li><b>Respuestas rápidas</b><span>3 elementos</span></li>
+            <li><b>Direcciones</b><span>2 elementos</span></li>
+          </ul>
+          <div class="explica">
+            <strong>Limpiar historial</strong>
+            <span>Se borran los clips sueltos. Se conservan los protegidos: en tableros, favoritos o con texto o nota editados.</span>
+          </div>
+          <span class="demo-fija">DEMO · imagen fija con datos de ejemplo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · MAC -->
+  <section id="mac">
+    <div class="wrap fila">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Con tu Mac, opcional</span>
+        <h2 class="h2">Tu iPhone y tu Mac, <span class="grad">de un clip a otro.</span></h2>
+        <p class="lead">Si usas MikeClipboard en tu Mac, los empareja con un enlace y se mandan clips por tu red de Tailscale: texto, imágenes y una cola de envío para cuando no hay conexión. Las imágenes se descargan al abrirlas, si lo dejas así.</p>
+        <p class="lead">Necesitas Tailscale en los dos aparatos; es una app aparte. Sin Mac, el historial, los tableros y el teclado funcionan igual en tu iPhone.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="card mac-card" role="group" aria-label="Cómo se conectan el iPhone y la Mac">
+          <span class="card-label">Cómo se conectan</span>
+          <ol class="flujo">
+            <li><span>En tu Mac copias el <b>enlace de emparejamiento</b>.</span></li>
+            <li><span>En el iPhone, en Ajustes, tocas <b>Pegar enlace</b> y listo.</span></li>
+            <li><span>Desde un clip eliges <b>Enviar al Mac</b>, o sincronizas todo.</span></li>
+          </ol>
+          <span class="flujo-pie">Los clips viajan por tu red de Tailscale hacia tu Mac, no por un servidor de AppsMike.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Y ADEMÁS -->
+  <section aria-labelledby="mas" id="ademas">
+    <div class="wrap">
+      <h2 class="h2 reveal" id="mas">Y además</h2>
+      <div class="bento">
+        <article class="tile reveal"><h3>Vista previa de enlaces</h3><p>Al copiar un enlace, la app muestra su título y su imagen. Viene activada y la apagas en Ajustes.</p></article>
+        <article class="tile reveal"><h3>Capturas a Fotos, con nombre</h3><p>Si activas Copiar y Guardar, tus capturas van a un álbum de Fotos con un nombre que sale de su texto, empezando por la fecha.</p></article>
+        <article class="tile reveal"><h3>Enlace de YouTube con el minuto</h3><p>De una captura de un video, la app lee el minuto y te ayuda a encontrar el enlace con ese tiempo.</p></article>
+        <article class="tile reveal"><h3>Notas y favoritos</h3><p>Agrega una nota a cualquier clip, corrige su texto leído y márcalo como favorito.</p></article>
+        <article class="tile reveal"><h3>Respaldo de textos fijados</h3><p>Exporta tus textos fijados a un archivo y vuelve a importarlos. El respaldo no incluye tu historial.</p></article>
+        <article class="tile reveal"><h3>Compartir y copiar</h3><p>Copia de nuevo un clip al portapapeles, comparte su texto, su texto leído o su enlace, o elimínalo desde su menú.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · CAPTURAS (pendientes: al copiar las imágenes reales con estos nombres a assets/img/, la página las toma sola) -->
+  <section id="capturas" aria-labelledby="capturas-h">
+    <div class="wrap">
+      <h2 class="h2 reveal" id="capturas-h">Así se ve <span class="grad">en tu iPhone.</span></h2>
+      <div class="galeria">
+        <figure class="captura" data-captura="assets/img/historial.jpg" data-alt="Historial de MikeClipboard con la búsqueda, los filtros por tipo y varios clips de texto, enlaces e imágenes.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: historial"><b>Captura pendiente</b><code>historial.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Historial</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/detalle-ocr.jpg" data-alt="Detalle de una imagen en MikeClipboard con el texto leído de la captura, editable, y el campo de nota.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: detalle con OCR"><b>Captura pendiente</b><code>detalle-ocr.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Texto de una captura</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/teclado.jpg" data-alt="Teclado de MikeClipboard abierto en una conversación, con las pestañas Historial, Tableros, Fijados y Atajos.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: teclado"><b>Captura pendiente</b><code>teclado.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Teclado</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/tableros.jpg" data-alt="Pantalla Tableros de MikeClipboard con dos tableros de ejemplo, cada uno con su ícono y su número de elementos.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: tableros"><b>Captura pendiente</b><code>tableros.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Tableros</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/textos-fijados.jpg" data-alt="Lista de textos fijados de MikeClipboard, ordenables, con el botón para crear un texto nuevo.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: textos fijados"><b>Captura pendiente</b><code>textos-fijados.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Textos fijados</figcaption>
+        </figure>
+        <figure class="captura" data-captura="assets/img/ajustes.jpg" data-alt="Ajustes de MikeClipboard con la captura al abrir, las vistas previas de enlaces y la sincronización con la Mac.">
+          <div class="pendiente" role="img" aria-label="Captura pendiente: ajustes"><b>Captura pendiente</b><code>ajustes.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+          <figcaption>Ajustes</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · PRIVACIDAD -->
+  <section id="privacidad">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Privacidad</span>
+        <h2 class="h2">Tu historial <span class="grad">vive en tu iPhone.</span></h2>
+      </div>
+      <div class="priv tres">
+        <div class="tile reveal"><h3>Qué guarda</h3><p>Tu historial con texto, imágenes, el texto leído de ellas y tus notas, además de tableros y textos fijados. Todo en tu iPhone, en un espacio que comparten la app y su teclado.</p></div>
+        <div class="tile reveal"><h3>Qué sale del iPhone</h3>
+          <ul>
+            <li>Con tu Mac emparejada, tus clips viajan a ella por tu red de Tailscale.</li>
+            <li>Con las vistas previas activadas, la app consulta los enlaces que copias en el sitio de cada uno; omite direcciones locales y enlaces de inicio de sesión o bancos.</li>
+            <li>Si tocas buscar el enlace de YouTube, manda a YouTube un título leído de tu captura.</li>
+          </ul>
+        </div>
+        <div class="tile reveal"><h3>Permisos que pide</h3>
+          <ul>
+            <li>Acceso total del teclado, opcional: solo para Pegar último y para leer el historial en el teclado.</li>
+            <li>Fotos, solo si activas Copiar y Guardar.</li>
+            <li>Red local, para hablar con tu Mac.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footnote">No hay cuenta, servidor de AppsMike ni analíticas, y puedes usar la app sin conectar nada. Si respaldas tu iPhone, el respaldo de Apple puede incluir los datos de las apps.</p>
+    </div>
+  </section>
+
+  <!-- 11 · FAQ -->
+  <section id="faq">
+    <div class="wrap faq">
+      <h2 class="h2 reveal">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué es MikeClipboard?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>MikeClipboard es una app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio. Tiene historial con búsqueda, tableros, textos fijados y sincronización opcional con tu Mac.</p>
+      </details>
+      <details>
+        <summary>¿Necesito una cuenta?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>No. MikeClipboard no pide cuenta ni registro.</p>
+      </details>
+      <details>
+        <summary>¿Cómo activo el teclado?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>En Ajustes de iOS, entra a General, Teclado, Teclados, toca Agregar nuevo teclado y elige MikeClipboard. Para cambiar a él, mantén presionado el globo del teclado.</p>
+      </details>
+      <details>
+        <summary>¿Tengo que dar Acceso total al teclado?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>No es obligatorio. Sin Acceso total, el teclado de MikeClipboard pega tus textos fijados; con él, además, puede pegar lo último que copiaste y leer tu historial.</p>
+      </details>
+      <details>
+        <summary>¿Necesito una Mac?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>No. MikeClipboard funciona solo en tu iPhone. Si usas MikeClipboard en tu Mac, puedes emparejarla para mandar clips entre las dos por Tailscale.</p>
+      </details>
+      <details>
+        <summary>¿Qué sale de mi iPhone?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Por defecto, solo las vistas previas de enlaces, que consultan el sitio de cada enlace que copias y puedes apagar. Si emparejas una Mac, tus clips también viajan a ella por tu red de Tailscale.</p>
+      </details>
+      <details>
+        <summary>¿Tiene que ver con Maccy?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>La versión para Mac de MikeClipboard está basada en Maccy, un administrador de portapapeles de código abierto con licencia MIT. MikeClipboard no usa su nombre ni su logo como marca.</p>
+      </details>
+      <details>
+        <summary>¿Está para Android o iPad?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>MikeClipboard es una app para iPhone con iOS 17 o posterior; por ahora no hay versión para Android.</p>
+      </details>
+      <p class="actualizado">Actualizado el <time datetime="2026-12-11">11 de diciembre de 2026</time></p>
+    </div>
+  </section>
+
+  <!-- 12 · CIERRE -->
+  <section class="closing">
+    <div class="wrap reveal">
+      <img class="app" src="assets/img/icon-192.png" alt="Ícono de MikeClipboard: un clip metálico sobre fondo verde" width="72" height="72">
+      <h2 class="h2">Lo que copias, <span class="grad">siempre a la mano.</span></h2>
+      <div class="actions">
+        <a class="btn btn-lg" data-cta role="link" aria-disabled="true" tabindex="0">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
+        </a>
+        <p class="cta-note">Para iPhone · iOS 17 o posterior</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p>Los datos de las demos son de ejemplo.</p>
+    <nav aria-label="Legal y soporte">
+      <a href="/privacidad/">Privacidad</a>
+      <span>Términos · pendiente</span>
+      <a href="/soporte/">Soporte</a>
+    </nav>
+    <p class="licencia">Basada en Maccy, de código abierto (licencia MIT).</p>
+  </div>
+</footer>
+
+<section class="mas-apps" aria-labelledby="mas-apps">
+  <div class="wrap">
+    <div class="mas-head">
+      <h2 id="mas-apps">Más apps de AppsMike</h2>
+      <a href="/#apps">Ver todas</a>
+    </div>
+    <p class="origen-estudio" style="margin:4px 0 20px;max-width:62ch;font-size:15px;line-height:1.5;opacity:.78">Cada app de AppsMike nace de algo que necesitábamos. Somos sus primeros usuarios: las usamos y las seguimos mejorando.</p>
+    <div class="mas-grid cinco">
+      <a class="mas-app" href="/mikecash/"><img src="assets/img/apps/mikecash.png" alt="" width="44" height="44"><span><b>MikeCash</b><span>Tus tarjetas de crédito, en orden.</span></span></a>
+      <a class="mas-app" href="/mikevoice/"><img src="assets/img/apps/mikevoice.png" alt="" width="44" height="44"><span><b>MikeVoice</b><span>Dicta notas y escucha tus textos.</span></span></a>
+      <a class="mas-app" href="/mikepack/"><img src="assets/img/apps/mikepack.png" alt="" width="44" height="44"><span><b>MikePack</b><span>Audio por capítulos, con notas.</span></span></a>
+      <a class="mas-app" href="/eka/"><img src="assets/img/apps/eka.png" alt="" width="44" height="44"><span><b>EKA</b><span>Cartas para niños de 3 a 8 años.</span></span></a>
+      <a class="mas-app" href="/mikefecha/"><img src="assets/img/apps/mikefecha.png" alt="" width="44" height="44"><span><b>MikeFecha</b><span>Calcula de cabeza qué día cayó.</span></span></a>
+    </div>
+    <p class="copy">© 2026 AppsMike · <a href="/">apps.mikeruiz.com.mx</a></p>
+  </div>
+</section>
+</body>
+</html>
