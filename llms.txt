@@ -19,6 +19,7 @@
   Sin cuenta, sin internet, progreso solo en el iPhone. En desarrollo: aún no está en el App Store.
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de cabeza, con un método y pistas para recordar, qué día de la semana cae una fecha.
 - [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio con textos fijados y tableros; sincroniza con tu Mac por Tailscale si quieres. Sin cuenta. En desarrollo: aún no está en el App Store.
+  Origen: nació de vivir pasando información entre dispositivos y apps, donde un solo copiar y pegar pierde lo anterior; luego vinieron el OCR para sacar el texto de las capturas y un teclado propio para pegar lo copiado antes.
 
 ## Ayuda
 - [Privacidad](https://apps.mikeruiz.com.mx/privacidad/): qué puede salir del iPhone, app por app.
