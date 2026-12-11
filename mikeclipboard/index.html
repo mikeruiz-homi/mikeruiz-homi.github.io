@@ -30,7 +30,9 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/avisame.css">
   <script src="js/site.js" defer></script>
+  <script src="js/avisame.js" defer></script>
 
   <script type="application/ld+json">
 {
@@ -196,6 +198,7 @@
             <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
           </a>
           <p class="cta-note">Para iPhone · iOS 17 o posterior</p>
+          <!-- avisame:enlace --><a class="av-link" href="#avisame">Avísame cuando salga</a><!-- /avisame:enlace -->
         </div>
       </div>
       <div class="col-visual">
@@ -477,6 +480,32 @@
       <p class="footnote">No hay cuenta, servidor de AppsMike ni analíticas, y puedes usar la app sin conectar nada. Si respaldas tu iPhone, el respaldo de Apple puede incluir los datos de las apps.</p>
     </div>
   </section>
+
+  <!-- avisame:inicio (generado por appsmike.com/tools/avisame/insertar.py) -->
+  <section class="avisame" id="avisame" aria-labelledby="avisame-h">
+    <div class="wrap">
+      <div class="av-caja">
+        <div class="av-texto">
+          <span class="eyebrow">Aún no está en el App Store</span>
+          <h2 class="h2" id="avisame-h">Te avisamos cuando salga.</h2>
+          <p>Déjanos tu nombre y tu correo. El día que MikeClipboard esté en el App Store, te escribimos.</p>
+        </div>
+        <form class="av-form" data-avisame data-app="mikeclipboard" novalidate>
+          <div class="av-campos">
+            <div class="av-grupo"><label for="av-nombre">Tu nombre</label><input id="av-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="80" required aria-invalid="false" aria-describedby="av-nombre-err"><span class="av-err" id="av-nombre-err" data-av-err="nombre"></span></div>
+            <div class="av-grupo"><label for="av-correo">Tu correo</label><input id="av-correo" name="correo" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="nombre@ejemplo.com" required aria-invalid="false" aria-describedby="av-correo-err"><span class="av-err" id="av-correo-err" data-av-err="correo"></span></div>
+          </div>
+          <label class="av-check"><input type="checkbox" name="aviso" required aria-describedby="av-aviso-err"><span>Quiero que me avisen por correo cuando MikeClipboard esté publicada. Acepto el <a href="/privacidad/#lista-de-aviso">aviso de privacidad</a>.</span></label>
+          <span class="av-err" id="av-aviso-err" data-av-err="aviso"></span>
+          <label class="av-check"><input type="checkbox" name="mailing"><span>También quiero recibir por correo novedades de AppsMike y de sus otras apps. Es opcional y puedo darme de baja cuando quiera.</span></label>
+          <div class="av-hp" aria-hidden="true"><label>No llenes este campo <input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn av-enviar" type="submit" data-av-enviar><span>Avísame</span></button>
+          <p class="av-estado" role="status" aria-live="polite" data-av-estado></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- avisame:fin -->
 
   <!-- 11 · FAQ -->
   <section id="faq">

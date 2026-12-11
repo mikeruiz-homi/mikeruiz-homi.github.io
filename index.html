@@ -25,6 +25,7 @@
 <link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/avisame.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -276,6 +277,31 @@
     </a>
   </section>
 
+  <!-- avisame:inicio (generado por appsmike.com/tools/avisame/insertar.py) -->
+  <section class="avisame sec" id="avisame" aria-labelledby="avisame-h">
+    <div class="av-caja">
+        <div class="av-texto">
+          <span class="eyebrow">Aún no están en el App Store</span>
+          <h2 class="h2" id="avisame-h">Te avisamos cuando salgan.</h2>
+          <p>Elige las apps que te interesan y déjanos tu nombre y tu correo. El día que cada una esté en el App Store, te escribimos.</p>
+        </div>
+        <form class="av-form" data-avisame novalidate>
+          <fieldset aria-describedby="av-apps-err"><legend>¿Qué apps te interesan?</legend><div class="av-apps"><label><input type="checkbox" name="apps" value="mikecash">MikeCash</label><label><input type="checkbox" name="apps" value="mikevoice">MikeVoice</label><label><input type="checkbox" name="apps" value="mikepack">MikePack</label><label><input type="checkbox" name="apps" value="eka">EKA</label><label><input type="checkbox" name="apps" value="mikefecha">MikeFecha</label><label><input type="checkbox" name="apps" value="mikeclipboard">MikeClipboard</label></div><span class="av-err" id="av-apps-err" data-av-err="apps"></span></fieldset>
+          <div class="av-campos">
+            <div class="av-grupo"><label for="av-nombre">Tu nombre</label><input id="av-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="80" required aria-invalid="false" aria-describedby="av-nombre-err"><span class="av-err" id="av-nombre-err" data-av-err="nombre"></span></div>
+            <div class="av-grupo"><label for="av-correo">Tu correo</label><input id="av-correo" name="correo" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="nombre@ejemplo.com" required aria-invalid="false" aria-describedby="av-correo-err"><span class="av-err" id="av-correo-err" data-av-err="correo"></span></div>
+          </div>
+          <label class="av-check"><input type="checkbox" name="aviso" required aria-describedby="av-aviso-err"><span>Quiero que me avisen por correo cuando las apps que elegí estén publicadas. Acepto el <a href="/privacidad/#lista-de-aviso">aviso de privacidad</a>.</span></label>
+          <span class="av-err" id="av-aviso-err" data-av-err="aviso"></span>
+          <label class="av-check"><input type="checkbox" name="mailing"><span>También quiero recibir por correo novedades de AppsMike y de sus otras apps. Es opcional y puedo darme de baja cuando quiera.</span></label>
+          <div class="av-hp" aria-hidden="true"><label>No llenes este campo <input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-p av-enviar" type="submit" data-av-enviar><span>Avísame</span></button>
+          <p class="av-estado" role="status" aria-live="polite" data-av-estado></p>
+        </form>
+      </div>
+  </section>
+  <!-- avisame:fin -->
+
   <section class="sec" id="preguntas" aria-labelledby="faq-tit">
     <div class="sec-head">
       <span class="eyebrow">Preguntas</span>
@@ -344,5 +370,6 @@
   </div>
 </footer>
 <script src="js/site.js" defer></script>
+<script src="js/avisame.js" defer></script>
 </body>
 </html>
