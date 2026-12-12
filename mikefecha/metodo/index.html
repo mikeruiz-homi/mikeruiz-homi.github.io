@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Método para saber qué día cayó una fecha</title>
+  <meta name="description" content="El método de tres sumas de MikeFecha: código del mes, día y código del año, con pistas, ejemplos y sus límites de 2000 a 2099.">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikefecha/metodo/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070B16">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Método para saber qué día cayó una fecha">
+  <meta property="og:description" content="El método de tres sumas de MikeFecha: código del mes, día y código del año, con pistas, ejemplos y sus límites de 2000 a 2099.">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikefecha/metodo/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikefecha/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Método para saber qué día cayó una fecha">
+  <meta name="twitter:description" content="El método de tres sumas de MikeFecha: código del mes, día y código del año, con pistas, ejemplos y sus límites de 2000 a 2099.">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikefecha/assets/og.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://apps.mikeruiz.com.mx/mikefecha/metodo/#pagina",
+   "url": "https://apps.mikeruiz.com.mx/mikefecha/metodo/",
+   "name": "Método para saber qué día cayó una fecha",
+   "description": "El método de tres sumas de MikeFecha: código del mes, día y código del año, con pistas, ejemplos y sus límites de 2000 a 2099.",
+   "inLanguage": "es-MX",
+   "dateModified": "2026-12-12",
+   "about": {
+    "@id": "https://apps.mikeruiz.com.mx/mikefecha/#app"
+   },
+   "publisher": {
+    "@id": "https://apps.mikeruiz.com.mx/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AppsMike",
+     "item": "https://apps.mikeruiz.com.mx/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MikeFecha",
+     "item": "https://apps.mikeruiz.com.mx/mikefecha/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "El método",
+     "item": "https://apps.mikeruiz.com.mx/mikefecha/metodo/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://apps.mikeruiz.com.mx/mikefecha/metodo/#faq",
+   "inLanguage": "es-MX",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Cómo funciona el método?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sumas el código del mes, el día y el código del año, y te quedas con el residuo entre 7: 1 es lunes y así hasta 6, sábado; 0 es domingo. Por ejemplo, 19 de enero de 2007: 6 + 19 + 1 = 26, residuo 5, viernes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo se saca el código del año?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Toma las dos últimas cifras, súmales su cuarta parte sin decimales y quédate con lo que sobra al dividir entre 7. Para 2061: 61 + 15 = 76, sobra 6."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo me aprendo los códigos de los meses?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cada mes trae una pista, por ejemplo Candelaria, 2 de febrero, o VIVA, 4 letras, para septiembre. Además hay meses gemelos que comparten código: enero y octubre, febrero y marzo, abril y julio, septiembre y diciembre."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué fechas cubre?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Del 1 de enero de 2000 al 31 de diciembre de 2099, salvo enero y febrero de los años bisiestos, que esta versión todavía no practica. Son 35,025 fechas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Por qué no enero y febrero de año bisiesto?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En esos dos meses la suma de tres códigos se pasa por un día y hace falta un ajuste que esta versión no enseña. La app no pregunta esas fechas, para no darte un día equivocado."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="strip"><div class="wrap"><a class="strip-home" href="/"><svg class="strip-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>AppsMike</a><span class="strip-note">Una app de AppsMike</span></div></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="MikeFecha, ir a la portada"><img src="../assets/img/icon-192.png" alt="" width="34" height="34"><span>MikeFecha</span></a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="../metodo/" aria-current="page">Método</a>
+      <a href="../practicar/">Practicar</a>
+      <a href="../calculadora/">Calculadora</a>
+      <a href="../precios/">Precios</a>
+      <a href="../preguntas/">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="wrap page">
+    <span class="eyebrow">Cálculo mental</span>
+    <h1>Cómo calcular de cabeza qué día cayó</h1>
+    <p class="lead">Suma el código del mes, el día y el código del año. Lo que sobra al dividir entre 7 es el día de la semana.</p>
+    <section class="bloque">
+      <h2>1. El día de la semana es un número</h2>
+      <p>Lunes 1, martes 2, miércoles 3, jueves 4, viernes 5, sábado 6 y domingo 0.</p>
+    </section>
+    <section class="bloque">
+      <h2>2. Cada mes tiene un código</h2>
+      <div class="tabla-scroll">
+        <table>
+          <caption class="sr-only">Código y pista de cada mes</caption>
+          <thead><tr><th scope="col">Mes</th><th scope="col">Código</th><th scope="col">Pista</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Enero</th><td>6</td><td>Reyes, 6 de enero</td></tr>
+          <tr><th scope="row">Febrero</th><td>2</td><td>Candelaria, 2 de febrero</td></tr>
+          <tr><th scope="row">Marzo</th><td>2</td><td>gemelo de febrero</td></tr>
+          <tr><th scope="row">Abril</th><td>5</td><td>ABRIL tiene 5 letras</td></tr>
+          <tr><th scope="row">Mayo</th><td>0</td><td>sin mayonesa, may-0</td></tr>
+          <tr><th scope="row">Junio</th><td>3</td><td>SOL, 3 letras, entra el verano</td></tr>
+          <tr><th scope="row">Julio</th><td>5</td><td>JULIO tiene 5 letras, gemelo de abril</td></tr>
+          <tr><th scope="row">Agosto</th><td>1</td><td>empieza con A, la primera letra</td></tr>
+          <tr><th scope="row">Septiembre</th><td>4</td><td>VIVA, 4 letras</td></tr>
+          <tr><th scope="row">Octubre</th><td>6</td><td>TERROR, 6 letras, gemelo de enero</td></tr>
+          <tr><th scope="row">Noviembre</th><td>2</td><td>Día de Muertos, 2 de noviembre</td></tr>
+          <tr><th scope="row">Diciembre</th><td>4</td><td>PINO / NOEL, 4 letras, gemelo de septiembre</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="bloque">
+      <h2>3. El código del año</h2>
+      <p>Toma las dos últimas cifras del año (x), súmale x ÷ 4 sin decimales y quédate con el residuo entre 7.</p>
+      <div class="tabla-scroll">
+        <table>
+          <caption class="sr-only">Ejemplos de código de año</caption>
+          <thead><tr><th scope="col">Año</th><th scope="col">Cuenta</th><th scope="col">Código</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">2007</th><td>7 + 1 = 8</td><td>1</td></tr>
+          <tr><th scope="row">2026</th><td>26 + 6 = 32</td><td>4</td></tr>
+          <tr><th scope="row">2061</th><td>61 + 15 = 76</td><td>6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="bloque">
+      <h2>4. La suma final</h2>
+      <p><strong>19 de enero de 2007:</strong> mes 6 + día 19 + año 1 = 26 → residuo 5 → viernes.</p>
+      <p><strong>16 de septiembre de 2010:</strong> mes 4 + día 16 + año 5 = 25 → residuo 4 → jueves.</p>
+      <p><a href="../calculadora/">Calcula tu fecha paso a paso</a>.</p>
+    </section>
+    <section class="bloque" id="limites">
+      <h2>Hasta dónde llega</h2>
+      <p>De 2000 a 2099. Quedan fuera enero y febrero de los años bisiestos (2000, 2004, 2008 y así cada cuatro años hasta 2096): necesitan un ajuste que esta versión no enseña.</p>
+    </section>
+    <section class="bloque faq">
+      <h2>Preguntas sobre este tema</h2>
+      <details><summary>¿Cómo funciona el método?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Sumas el código del mes, el día y el código del año, y te quedas con el residuo entre 7: 1 es lunes y así hasta 6, sábado; 0 es domingo. Por ejemplo, 19 de enero de 2007: 6 + 19 + 1 = 26, residuo 5, viernes.</p>
+      </details>
+      <details><summary>¿Cómo se saca el código del año?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Toma las dos últimas cifras, súmales su cuarta parte sin decimales y quédate con lo que sobra al dividir entre 7. Para 2061: 61 + 15 = 76, sobra 6.</p>
+      </details>
+      <details><summary>¿Cómo me aprendo los códigos de los meses?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Cada mes trae una pista, por ejemplo Candelaria, 2 de febrero, o VIVA, 4 letras, para septiembre. Además hay meses gemelos que comparten código: enero y octubre, febrero y marzo, abril y julio, septiembre y diciembre.</p>
+      </details>
+      <details><summary>¿Qué fechas cubre?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Del 1 de enero de 2000 al 31 de diciembre de 2099, salvo enero y febrero de los años bisiestos, que esta versión todavía no practica. Son 35,025 fechas.</p>
+      </details>
+      <details><summary>¿Por qué no enero y febrero de año bisiesto?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>En esos dos meses la suma de tres códigos se pasa por un día y hace falta un ajuste que esta versión no enseña. La app no pregunta esas fechas, para no darte un día equivocado.</p>
+      </details>
+    </section>
+    <p class="relacionadas">Sigue con: <a href="../practicar/">Practicar</a> · <a href="../calculadora/">Calculadora</a> · <a href="../precios/">Precios</a> · <a href="../preguntas/">Preguntas</a></p>
+    <p class="nota">MikeFecha todavía no está en el App Store. Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time>.</p>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <nav aria-label="Legal y soporte">
+      <a href="../privacidad/">Privacidad</a>
+      <a href="../terminos/">Términos de uso</a>
+      <a href="/soporte/">Soporte</a>
+      <a href="/">AppsMike</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

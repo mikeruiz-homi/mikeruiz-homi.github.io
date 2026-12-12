@@ -67,10 +67,15 @@
 
   Precio (MXN): gratis la primera lección y 5 fechas al día; método completo con desbloqueo único de $99.
 
-  Sin cuenta, sin internet, progreso solo en el iPhone. En desarrollo: aún no está en el App Store.
+  Sin cuenta; el progreso vive en el iPhone y solo sale lo que compartes o envías como opinión opcional. En desarrollo: aún no está en el App Store.
 
   - [Privacidad de MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/privacidad/)
   - [Términos de uso de MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/terminos/)
+  - [Método](https://apps.mikeruiz.com.mx/mikefecha/metodo/)
+  - [Practicar](https://apps.mikeruiz.com.mx/mikefecha/practicar/)
+  - [Precios](https://apps.mikeruiz.com.mx/mikefecha/precios/)
+  - [Calculadora](https://apps.mikeruiz.com.mx/mikefecha/calculadora/)
+  - [Preguntas](https://apps.mikeruiz.com.mx/mikefecha/preguntas/)
 
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de cabeza, con un método y pistas para recordar, qué día de la semana cae una fecha.
 

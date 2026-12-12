@@ -85,24 +85,6 @@ const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "
     pinta(null);
   }
 
-  // --- Capturas: si existe el archivo en assets/img/, reemplaza el aviso «Captura pendiente» ---
-  document.querySelectorAll("[data-captura]").forEach((fig) => {
-    const src = fig.dataset.captura;
-    const probe = new Image();
-    probe.onload = () => {
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = fig.dataset.alt || "";
-      img.width = 1179;
-      img.height = 2556;
-      img.loading = "lazy";
-      const ph = fig.querySelector(".pendiente");
-      if (ph) ph.replaceWith(img); else fig.prepend(img);
-      fig.classList.add("lista");
-    };
-    probe.src = src;
-  });
-
   // --- Entrada al hacer scroll (respeta prefers-reduced-motion vía CSS) ---
   const els = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
