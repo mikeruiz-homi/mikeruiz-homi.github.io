@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora: días de financiamiento sin intereses · MikeCash</title>
+<meta name="description" content="Calcula cuántos días de financiamiento sin intereses te da tu tarjeta según tu fecha de corte y fecha límite de pago.">
+<link rel="canonical" href="https://apps.mikeruiz.com.mx/mikecash/calculadora/"></head><body>
+<h1>¿Cuántos días de financiamiento te da tu tarjeta?</h1>
+<p>El secreto está en la fecha de corte: si compras justo después del corte, esa compra entra al siguiente periodo y la pagas hasta la fecha límite del siguiente estado de cuenta, hasta unos 50 días sin intereses.</p>
+<label>Día de corte (1 al 31) <input id="corte" type="number" min="1" max="31" value="10"></label><br>
+<label>Día límite de pago (1 al 31) <input id="pago" type="number" min="1" max="31" value="30"></label><br>
+<label>Día de compra (1 al 31) <input id="compra" type="number" min="1" max="31" value="11"></label><br>
+<button onclick="calc()">Calcular</button>
+<p id="res" aria-live="polite"></p>
+<p>Importante: siempre paga el monto para no generar intereses de tu estado de cuenta antes de la fecha límite. MikeCash no presta dinero ni da asesoría financiera; organiza tus finanzas.</p>
+<p><a href="/mikecash/">Ver MikeCash</a> · <a href="/mikecash/preguntas/">Preguntas frecuentes</a></p>
+<script>
+function calc(){
+ var corte=+document.getElementById("corte").value, pago=+document.getElementById("pago").value, compra=+document.getElementById("compra").value;
+ var hoy=new Date(); var y=hoy.getFullYear(), m=hoy.getMonth();
+ function fecha(dia,mes){ return new Date(y,mes,Math.min(dia,new Date(y,mes+1,0).getDate())); }
+ var fCompra=fecha(compra,m);
+ var fCorte=fecha(corte,m); if(fCompra>fCorte) fCorte=fecha(corte,m+1);
+ var fPago=fecha(pago,fCorte.getMonth()); if(fPago<=fCorte) fPago=fecha(pago,fCorte.getMonth()+1);
+ var dias=Math.round((fPago-fCompra)/86400000);
+ document.getElementById("res").textContent="Comprando el día "+compra+", tu corte es el "+fCorte.toLocaleDateString("es-MX")+" y pagas hasta el "+fPago.toLocaleDateString("es-MX")+": unos "+dias+" días de financiamiento sin intereses.";
+}
+calc();
+</script></body></html>
