@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de tiempo ahorrado al escuchar · MikePack</title>
+  <meta name="description" content="Calcula cuánto dura un audio a 1×–2×, cuánto te falta y cuánto ahorras frente al video original. Funciona en tu navegador.">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikepack/calculadora/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#05070C">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Calculadora de tiempo ahorrado al escuchar · MikePack">
+  <meta property="og:description" content="Calcula cuánto dura un audio a 1×–2×, cuánto te falta y cuánto ahorras frente al video original. Funciona en tu navegador.">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikepack/calculadora/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikepack/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de tiempo ahorrado al escuchar · MikePack">
+  <meta name="twitter:description" content="Calcula cuánto dura un audio a 1×–2×, cuánto te falta y cuánto ahorras frente al video original. Funciona en tu navegador.">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikepack/assets/og.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://apps.mikeruiz.com.mx/mikepack/calculadora/#pagina",
+   "url": "https://apps.mikeruiz.com.mx/mikepack/calculadora/",
+   "name": "Calculadora de tiempo ahorrado al escuchar · MikePack",
+   "description": "Calcula cuánto dura un audio a 1×–2×, cuánto te falta y cuánto ahorras frente al video original. Funciona en tu navegador.",
+   "inLanguage": "es-MX",
+   "dateModified": "2026-12-12",
+   "about": {
+    "@id": "https://apps.mikeruiz.com.mx/mikepack/#app"
+   },
+   "publisher": {
+    "@id": "https://apps.mikeruiz.com.mx/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AppsMike",
+     "item": "https://apps.mikeruiz.com.mx/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MikePack",
+     "item": "https://apps.mikeruiz.com.mx/mikepack/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Calculadora de tiempo ahorrado",
+     "item": "https://apps.mikeruiz.com.mx/mikepack/calculadora/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body class="sub-page">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="am-strip"><div class="wrap"><a class="am-home" href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>AppsMike</a><span class="am-tag">Una app de AppsMike</span></div></div>
+<header class="subnav">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../assets/img/icon-192.png" alt="" width="32" height="32"><span>MikePack</span></a>
+    <nav aria-label="Secciones de MikePack">
+      <a href="../que-es-un-pack/">Qué es un pack</a>
+      <a href="../escuchar/">Escuchar</a>
+      <a href="../notas-y-busqueda/">Notas y búsqueda</a>
+      <a href="../precios/">Precios</a>
+      <a href="../calculadora/" aria-current="page">Calculadora</a>
+      <a href="../preguntas/">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="wrap page">
+    <div class="page-head">
+      <span class="eyebrow">Herramienta gratis</span>
+      <h1>Calculadora de tiempo ahorrado</h1>
+      <p class="lead">Escribe cuánto dura tu audio o pack y ve cuánto tardas, cuánto te falta y cuánto ahorras frente al original. No se envía ni se guarda nada.</p>
+    </div>
+    <section class="bloque">
+      <h2>Calcula</h2>
+      <form class="calc" data-calc="tiempo" novalidate>
+        <div class="campos">
+          <div><label for="c-original">Original (min, opcional)</label><input id="c-original" name="original" inputmode="decimal" value="90"></div>
+          <div><label for="c-pack">Tu pack o audio (min)</label><input id="c-pack" name="pack" inputmode="decimal" value="18"></div>
+          <div><label for="c-escuchado">Ya escuchado (min)</label><input id="c-escuchado" name="escuchado" inputmode="decimal" value="6"></div>
+          <div><label for="c-vel">Velocidad</label><select id="c-vel" name="velocidad"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5" selected>1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></div>
+        </div>
+        <p class="salida" data-out role="status" aria-live="polite">Ejemplo: un pack de 18 minutos a 1.5× toma 12 minutos; si ya escuchaste 6, faltan 8. Frente a un original de 90 minutos son 1 h 18 min menos.</p>
+      </form>
+    </section>
+    <section class="bloque">
+      <h2>Cómo se calcula</h2>
+      <p>Tiempo de escucha = duración ÷ velocidad. Lo que falta = (duración − lo escuchado) ÷ velocidad. El ahorro compara con ver el original completo a 1×.</p>
+    </section>
+    <section class="bloque">
+      <h2>Duración de un pack de 18 minutos</h2>
+      <div class="tabla-scroll">
+        <table>
+          <caption class="sr-only">Duración de 18 minutos de audio según la velocidad</caption>
+          <thead><tr><th scope="col">Velocidad</th><th scope="col">Tiempo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1×</th><td>18 min</td></tr>
+            <tr><th scope="row">1.25×</th><td>14 min 24 s</td></tr>
+            <tr><th scope="row">1.5×</th><td>12 min</td></tr>
+            <tr><th scope="row">2×</th><td>9 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">El ahorro depende de cuánto resuma el pack, no de la app: un pack más corto puede dejar fuera cosas del original. En MikePack, cambiar la velocidad es de Pro.</p>
+    </section>
+    <p class="relacionadas">Sigue con: <a href="../que-es-un-pack/">Qué es un pack</a> · <a href="../escuchar/">Escuchar</a> · <a href="../notas-y-busqueda/">Notas y búsqueda</a> · <a href="../precios/">Precios</a> · <a href="../preguntas/">Preguntas</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../assets/img/icon-192.png" alt="" width="32" height="32"><span>MikePack</span></a>
+    <nav class="links" aria-label="Legal y soporte">
+      <a href="../privacidad/">Aviso de privacidad</a>
+      <a href="../terminos/">Términos de uso</a>
+      <a href="/soporte/">Soporte</a>
+      <a href="/">AppsMike</a>
+    </nav>
+    <p>MikePack todavía no está en el App Store y no incluye ni crea packs.</p>
+    <p>© 2026 AppsMike · Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></p>
+  </div>
+</footer>
+<script src="../js/calc.js" defer></script>
+</body>
+</html>

@@ -48,10 +48,16 @@
 
   Origen: nació de perder ideas dictadas sin internet en el coche o caminando, y de los mensajes que no se pueden leer en el momento y conviene escuchar en su idioma.
 
-- [MikePack](https://apps.mikeruiz.com.mx/mikepack/): app para iPhone que reproduce packs de audio por capítulos (archivos ZIP en formato MikePack que tú importas): retoma donde ibas, ajusta la velocidad y guarda el minuto exacto con notas. Sin cuenta.
+- [MikePack](https://apps.mikeruiz.com.mx/mikepack/): app para iPhone que reproduce packs de audio por capítulos (archivos ZIP en formato MikePack que tú importas) y guarda el minuto exacto con notas; con Pro retoma donde ibas y ajusta la velocidad. No incluye ni crea packs. Sin cuenta.
 
   No incluye ni crea packs. Aún no está en el App Store.
 
+  - [Qué es un pack de MikePack y cómo importarlo](https://apps.mikeruiz.com.mx/mikepack/que-es-un-pack/)
+  - [Escuchar por capítulos: qué es Gratis y qué es Pro](https://apps.mikeruiz.com.mx/mikepack/escuchar/)
+  - [Notas en el minuto exacto y búsqueda](https://apps.mikeruiz.com.mx/mikepack/notas-y-busqueda/)
+  - [Precio y límites de MikePack](https://apps.mikeruiz.com.mx/mikepack/precios/)
+  - [Calculadora de tiempo ahorrado](https://apps.mikeruiz.com.mx/mikepack/calculadora/)
+  - [Preguntas frecuentes de MikePack](https://apps.mikeruiz.com.mx/mikepack/preguntas/)
   - [Privacidad de MikePack](https://apps.mikeruiz.com.mx/mikepack/privacidad/)
   - [Términos de uso de MikePack](https://apps.mikeruiz.com.mx/mikepack/terminos/)
 
