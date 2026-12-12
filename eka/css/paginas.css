@@ -1,0 +1,82 @@
+/* Guías, preguntas, privacidad y selector. Usa los tokens de site.css: aquí no se definen colores. */
+body.guia { background: var(--papel); color: var(--tinta); }
+body.guia .nav { background: var(--mesa); color: var(--text); }
+.guia-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.guia-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; font-size: 15px; font-weight: 700; text-decoration: none; border-bottom: 3px solid transparent; }
+.guia-nav a[aria-current="page"] { border-bottom-color: var(--icon); }
+.guia-cabeza { background: var(--mesa); color: var(--text); }
+.guia-cabeza .wrap { max-width: 920px; padding-top: 20px; padding-bottom: 44px; display: flex; flex-direction: column; gap: 14px; }
+.guia-cabeza h1 { font-size: 46px; }
+.migas { font-size: 14px; color: var(--text-muted); }
+.guia-cuerpo .wrap { max-width: 920px; padding-top: 36px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 34px; }
+.bloque { display: flex; flex-direction: column; gap: 14px; }
+.bloque h2 { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.15; }
+.bloque p, .bloque li { line-height: 1.65; }
+.bloque ul { padding-left: 22px; }
+.guia-cuerpo a:not(.btn) { color: var(--tinta); font-weight: 800; }
+.guia-cuerpo a:not(.btn):hover { color: var(--icon-papel); }
+.guia-cuerpo :focus-visible { outline-color: var(--icon-papel); }
+
+.rejilla { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ficha { border: 2px solid var(--borde-papel); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; min-width: 0; }
+.ficha h3 { font-size: 19px; font-weight: 800; }
+.ficha p { font-size: 15.5px; }
+
+.tabla { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--borde-papel); border-radius: 18px; background: #FFFFFF; font-size: 15.5px; }
+.tabla thead th:first-child { border-top-left-radius: 16px; }
+.tabla thead th:last-child { border-top-right-radius: 16px; }
+.tabla caption { caption-side: bottom; text-align: left; padding-top: 10px; font-size: 14px; color: var(--tinta-suave); }
+.tabla th, .tabla td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--borde-papel); }
+.tabla thead th { background: var(--papel-azul); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.tabla tbody tr:last-child > * { border-bottom: 0; }
+.punto { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+.p-rosa { background: var(--j-rosa); } .p-amarillo { background: var(--j-amarillo); } .p-verde { background: var(--j-verde); }
+.p-morado { background: var(--j-morado); } .p-azul { background: var(--j-azul); } .p-rojo { background: var(--j-rojo); } .p-tinta { background: var(--tinta); }
+
+.acordeon { display: flex; flex-direction: column; gap: 10px; }
+.acordeon details { border: 2px solid var(--borde-papel); border-radius: 16px; background: #FFFFFF; }
+.acordeon summary { list-style: none; cursor: pointer; min-height: 52px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; font-weight: 800; }
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon summary::after { content: "+"; font-size: 22px; color: var(--icon-papel); }
+.acordeon details[open] summary::after { content: "−"; }
+.acordeon details > p { padding: 0 18px 16px; color: var(--tinta-suave); }
+.acordeon details > ul { padding: 0 18px 16px 38px; }
+
+.indice, .siguiente { display: flex; flex-wrap: wrap; gap: 10px; }
+.indice a, .siguiente a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--papel-azul); text-decoration: none; font-size: 15px; }
+.precio-unico { border: 2px solid var(--icon-papel); border-radius: 22px; padding: 22px 24px; background: #FFFFFF; max-width: 460px; }
+.cifra { font-size: 52px; font-weight: 800; line-height: 1.1; }
+.cifra small { font-size: 16px; color: var(--tinta-suave); }
+.aviso { background: var(--aviso); border-radius: 14px; padding: 12px 16px; font-size: 14px; }
+.corto { background: var(--papel-azul); border-radius: 18px; padding: 20px 22px; font-size: 18px; }
+.meta, .actualizado { font-size: 14px; color: var(--tinta-suave); }
+.btn.volver { align-self: flex-start; box-shadow: none; }
+body.guia .mas-apps .wrap { max-width: 920px; padding-top: 22px; padding-bottom: 28px; }
+
+form.selector { flex-wrap: wrap; gap: 14px; }
+.js form.selector.js-only { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.selector label { display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 15px; }
+.selector select { font: inherit; font-size: 16px; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--borde-papel); background: #FFFFFF; color: var(--tinta); width: 100%; }
+.resumen { font-weight: 800; }
+
+/* Inicio: tarjetas de guías */
+.guias-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
+.guias-grid a { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 18px; background: var(--papel); color: var(--tinta); text-decoration: none; }
+.guias-grid a:hover { color: var(--tinta); box-shadow: 0 6px 0 var(--sombra-demo); }
+.guias-grid b { font-size: 18px; }
+.guias-grid span { font-size: 15px; color: var(--tinta-suave); }
+.plans.precio-solo { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-left: auto; margin-right: auto; }
+
+@media (max-width: 860px) {
+  .guia-cabeza h1 { font-size: 34px; }
+  .guias-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .tabla thead { position: absolute; left: -9999px; }
+  .tabla, .tabla tbody, .tabla tr, .tabla th, .tabla td, .tabla caption { display: block; width: 100%; }
+  .tabla tbody tr { border-bottom: 2px solid var(--borde-papel); padding: 6px 0; }
+  .tabla tbody tr:last-child { border-bottom: 0; }
+  .tabla th, .tabla td { border-bottom: 0; padding: 4px 14px; }
+  .tabla td::before { content: attr(data-t); display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); }
+  .tabla caption { padding: 8px 14px 12px; }
+}

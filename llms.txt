@@ -1,16 +1,18 @@
 # AppsMike
 
-> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Cada app nace de una necesidad propia: quienes hacemos AppsMike somos sus primeros usuarios y las seguimos mejorando con el uso. EKA ya está en revisión en el App Store; las demás vienen en camino, una por una.
+> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Cada app nace de una necesidad propia: quienes hacemos AppsMike somos sus primeros usuarios y las seguimos mejorando con el uso. EKA está en proceso de publicación; las demás vienen en camino, una por una.
 
 ## Apps
 
 - [EKA](https://apps.mikeruiz.com.mx/eka/): juego de cartas para iPhone y iPad para niñas y niños de 3 a 8 años; en cada par de cartas hay exactamente un personaje repetido. 7 juegos, 5 mundos (Animales, Profesiones, Países, Estados de México, Verbos), 5 idiomas (es, en, pt-BR, fr, ru), todo en voz alta; iOS/iPadOS 16 o posterior.
 
-  Precio: $299 MXN, pago único. Sin suscripción y sin compras dentro de la app. En revisión en el App Store (diciembre de 2026); la liga a la tienda se publica en su página en cuanto Apple la apruebe.
+  Precio: $299 MXN, pago único. Sin suscripción y sin compras dentro de la app. En proceso de publicación (diciembre de 2026): aún no está disponible en el App Store; la liga se publicará en su página cuando se pueda comprar.
 
   Qué no hace: no se conecta a internet, no tiene cuenta, anuncios ni analítica, no recoge datos; sin Android ni Atajos de Siri.
 
   Origen: empezó como una baraja de cartas hecha en casa para el cumpleaños de una niña de la familia; al pasarla a digital se volvió un universo para todos, con animales, profesiones, países, estados de México y cinco idiomas.
+
+  Guías: [cómo se juega](https://apps.mikeruiz.com.mx/eka/como-se-juega/), [mundos e idiomas](https://apps.mikeruiz.com.mx/eka/mundos-e-idiomas/), [para familias](https://apps.mikeruiz.com.mx/eka/familias/), [precio y dispositivos](https://apps.mikeruiz.com.mx/eka/precio-y-dispositivos/), [elegir juego por edad](https://apps.mikeruiz.com.mx/eka/elegir-juego/) y [preguntas](https://apps.mikeruiz.com.mx/eka/preguntas/).
 
   - [Privacidad de EKA para familias](https://apps.mikeruiz.com.mx/eka/privacidad/)
 

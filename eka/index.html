@@ -33,6 +33,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/avisame.css">
+  <link rel="stylesheet" href="css/paginas.css">
   <script src="js/site.js" defer></script>
   <script src="js/avisame.js" defer></script>
   <script type="application/ld+json">
@@ -69,12 +70,7 @@
       "offers": {
         "@type": "Offer",
         "price": "299",
-        "priceCurrency": "MXN",
-        "availability": "https://schema.org/PreOrder"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Miguel Angel Ruiz Castillo"
+        "priceCurrency": "MXN"
       },
       "publisher": {
         "@id": "https://apps.mikeruiz.com.mx/#org"
@@ -189,7 +185,7 @@
           "name": "¿Cuánto cuesta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Puedes empezar gratis con el mundo Animales y 2 juegos. El juego completo cuesta $299 MXN una sola vez, sin suscripción ni renovaciones."
+            "text": "EKA cuesta $299 MXN en un solo pago al comprar la app. No tiene suscripción ni compras dentro de la app."
           }
         },
         {
@@ -244,6 +240,7 @@
       <a href="#familias">Para familias</a>
       <a href="#precio">Precio</a>
       <a href="#preguntas">Preguntas</a>
+      <a href="elegir-juego/">Elegir juego</a>
     </nav>
   </div>
 </header>
@@ -261,7 +258,7 @@
           <span class="btn" data-cta role="link" aria-disabled="true" aria-label="EKA en el App Store: muy pronto">
             <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
           </span>
-          <p class="note">Para iPhone y iPad · iOS 16 o posterior · <span class="nowrap">Actualizado: <time datetime="2026-12-10">10 de diciembre de 2026</time></span></p>
+          <p class="note">Para iPhone y iPad · iOS 16 o posterior · En proceso de publicación, aún no disponible · <span class="nowrap">Actualizado: <time datetime="2026-12-12">12 de diciembre de 2026</time></span></p>
           <!-- avisame:enlace --><a class="av-link" href="#avisame">Avísame cuando salga</a><!-- /avisame:enlace -->
         </div>
       </div>
@@ -475,6 +472,7 @@
         <p>La zona de <strong>Adultos</strong> se abre manteniendo presionado el candado 2 segundos. Ahí se agregan niños, se ve su progreso de los últimos 7 días y se apaga la voz o los patrones.</p>
         <a href="privacidad/">Leer privacidad para familias</a>
       </div>
+      <p class="note">Esto trata de la app. El formulario «Avísame» de esta página sí recoge el nombre y el correo del adulto que lo envía.</p>
       <p class="note">La app solo pide permiso a Fotos si decides guardar la imagen del Reto del día.</p>
     </div>
   </section>
@@ -484,33 +482,23 @@
     <div class="wrap">
       <div class="reveal" style="text-align:center">
         <span class="eyebrow">Precio</span>
-        <h2 class="h2">Empieza gratis. El juego completo, por $299.</h2>
+        <h2 class="h2">Un solo pago: $299.</h2>
       </div>
-      <div class="plans">
-        <article class="price-card plan reveal" data-plan="gratis">
-          <h3 class="plan-name">Gratis</h3>
-          <div class="price">$0</div>
-          <ul>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1 mundo: Animales</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>2 juegos: memorama y adivina quién</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta y sin internet</li>
-          </ul>
-          <span class="btn btn-secondary" data-cta data-cta-label="Empezar gratis" role="link" aria-disabled="true" aria-label="Empezar gratis · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></span>
-        </article>
+      <div class="plans precio-solo">
         <article class="price-card plan featured reveal" data-plan="completo">
-          <h3 class="plan-name">Completo</h3>
+          <h3 class="plan-name">EKA completa</h3>
           <div class="price">$299 <small>MXN</small></div>
-          <p class="commit">Pago único</p>
+          <p class="commit">Pago único al comprar la app</p>
           <ul>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Los 5 mundos</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Los 7 juegos</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>5 idiomas, para jugar y escuchar</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Para siempre, sin suscripción ni renovaciones</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin suscripción ni compras dentro de la app</li>
           </ul>
-          <span class="btn" data-cta data-cta-label="Comprar Completo" role="link" aria-disabled="true" aria-label="Comprar Completo · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></span>
+          <span class="btn" data-cta role="link" aria-disabled="true" aria-label="EKA en el App Store: muy pronto"><span>Muy pronto en el App Store</span></span>
         </article>
       </div>
-      <p class="fine" id="letra-chica">Precios en MXN. El juego completo se paga una sola vez, sin suscripción ni renovaciones. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+      <p class="fine" id="letra-chica">Precio en MXN. EKA está en proceso de publicación y aún no está disponible; el precio final y las condiciones se confirman en el App Store antes de pagar.</p>
     </div>
   </section>
 
@@ -587,12 +575,26 @@
         </details>
         <details>
           <summary>¿Cuánto cuesta?</summary>
-          <p>Puedes empezar gratis con el mundo Animales y 2 juegos. El juego completo cuesta $299 MXN una sola vez, sin suscripción ni renovaciones.</p>
+          <p>EKA cuesta $299 MXN en un solo pago al comprar la app. No tiene suscripción ni compras dentro de la app.</p>
         </details>
         <details>
           <summary>¿Hay versión para Android?</summary>
           <p>No. EKA es solo para iPhone y iPad.</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight-top" id="guias" aria-labelledby="guias-h">
+    <div class="wrap">
+      <h2 class="h2" id="guias-h">Guías para decidir en familia</h2>
+      <div class="guias-grid">
+        <a href="como-se-juega/"><b>Cómo se juega</b><span>7 juegos, niveles y edades.</span></a>
+        <a href="mundos-e-idiomas/"><b>Mundos e idiomas</b><span>5 mundos y 5 idiomas, con sus listas.</span></a>
+        <a href="familias/"><b>Para familias</b><span>Privacidad, pantalla y accesibilidad.</span></a>
+        <a href="precio-y-dispositivos/"><b>Precio y dispositivos</b><span>Un solo pago, iPhone y iPad.</span></a>
+        <a href="elegir-juego/"><b>Elegir juego</b><span>Por edad, mundo, idioma y objetivo.</span></a>
+        <a href="preguntas/"><b>Preguntas</b><span>Respuestas cortas por tema.</span></a>
       </div>
     </div>
   </section>
@@ -626,7 +628,7 @@
       <li><a href="/mikeclipboard/"><img src="assets/img/apps/mikeclipboard.png" alt="" width="44" height="44"><span><b>MikeClipboard</b><small>Guarda lo que copias y pégalo desde su teclado.</small></span></a></li>
     </ul>
     <footer class="pie">
-      <span>© 2026 AppsMike · EKA es una app para iPhone y iPad · Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      <span>© 2026 AppsMike · EKA es una app para iPhone y iPad · Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></span>
       <nav aria-label="Legal y soporte">
         <a href="privacidad/">Privacidad para familias</a>
         <a href="/privacidad/">Privacidad de AppsMike</a>
