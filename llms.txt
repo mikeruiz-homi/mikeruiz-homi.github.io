@@ -41,6 +41,8 @@
 
 - [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099 con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos.
 
+  Precio (MXN): gratis la primera lección y 5 fechas al día; método completo con desbloqueo único de $99.
+
   Sin cuenta, sin internet, progreso solo en el iPhone. En desarrollo: aún no está en el App Store.
 
   - [Privacidad de MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/privacidad/)
@@ -55,15 +57,20 @@
 
   Origen: nació de vivir pasando información entre dispositivos y apps, donde un solo copiar y pegar pierde lo anterior; luego vinieron el OCR para sacar el texto de las capturas y un teclado propio para pegar lo copiado antes.
 
+- [MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/): app para iPhone (iOS 17+) que saca cuadros de un video cada cierto intervalo; en cada cuadro anotas qué cambiar y exportas la lista con el tiempo exacto. No edita el video ni detecta sola qué está mal.
+
+  Precio (MXN): gratis 1 proyecto de hasta 30 cuadros y PDF de hasta 10 con marca; desbloqueo único de $299.
+
+  Sin cuenta y sin nube. En desarrollo: aún no está en el App Store.
+
+  - [Privacidad de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/privacidad/)
+  - [Términos de uso de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/terminos/)
+
 ## Ayuda
 
 - [Privacidad](https://apps.mikeruiz.com.mx/privacidad/): qué puede salir del iPhone, app por app.
 
 - [Soporte](https://apps.mikeruiz.com.mx/soporte/): contacto por correo.
-
-- [Privacidad de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/privacidad/): qué guarda MikeFrames y dónde; su landing aún no se publica.
-
-- [Términos de uso de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/terminos/): términos de MikeFrames; su landing aún no se publica.
 
 - Preguntas frecuentes: https://apps.mikeruiz.com.mx/preguntas/
 

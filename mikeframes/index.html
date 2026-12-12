@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MikeFrames: anota qué cambiar en cada cuadro de un video</title>
+  <meta name="description" content="De un video sacas los cuadros y en cada uno anotas qué cambiar. App para iPhone en desarrollo, sin cuenta y sin nube.">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikeframes/">
+  <meta name="theme-color" content="#0B0B10">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:title" content="MikeFrames · De un video, sacas los cuadros.">
+  <meta property="og:description" content="De un video sacas los cuadros y en cada uno anotas qué cambiar. App para iPhone en desarrollo, sin cuenta y sin nube.">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikeframes/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikeframes/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ícono de MikeFrames, una M y un triángulo de reproducir de papel sobre fondo negro, junto al título «De un video, sacas los cuadros.»">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikeFrames · De un video, sacas los cuadros.">
+  <meta name="twitter:description" content="De un video sacas los cuadros y en cada uno anotas qué cambiar. App para iPhone en desarrollo, sin cuenta y sin nube.">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikeframes/assets/og.png">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/landing.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://apps.mikeruiz.com.mx/mikeframes/#app",
+      "name": "MikeFrames",
+      "url": "https://apps.mikeruiz.com.mx/mikeframes/",
+      "description": "De un video sacas los cuadros y en cada uno anotas qué cambiar. App para iPhone en desarrollo, sin cuenta y sin nube.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "iOS 17 o posterior",
+      "inLanguage": "es-MX",
+      "image": "https://apps.mikeruiz.com.mx/mikeframes/assets/img/icon-512.png",
+      "dateModified": "2026-12-12",
+      "publisher": {
+        "@id": "https://apps.mikeruiz.com.mx/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AppsMike",
+          "item": "https://apps.mikeruiz.com.mx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MikeFrames",
+          "item": "https://apps.mikeruiz.com.mx/mikeframes/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Necesito una cuenta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MikeFrames no pide cuenta ni registro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El video, los cuadros y tus notas se quedan y se procesan en tu iPhone. Solo usa internet el envío opcional de «Tu opinión», si tú lo mandas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gratis cuesta $0: 1 proyecto de hasta 30 cuadros y PDF de hasta 10 cuadros con la marca «Hecho con MikeFrames». Completo cuesta $299 MXN en un solo pago, sin suscripción."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<!-- Franja AppsMike -->
+<div class="strip">
+  <div class="wrap">
+    <a class="strip-home" href="/">
+      <svg class="strip-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1E1E25"/><polygon points="12,50 12,14 21,14 21,50" fill="#F4F2EE"/><polygon points="21,14 32,31 32,45 21,28" fill="#A9A49A"/><polygon points="32,31 43,14 43,28 32,45" fill="#D9D4CA"/><polygon points="43,14 52,14 52,50 43,50" fill="#F4F2EE"/><polygon points="43,14 52,14 52,19 43,19" fill="#E8A54B"/></svg>
+      AppsMike
+    </a>
+    <span class="strip-note">Una app de AppsMike</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MikeFrames, ir al inicio">
+      <img src="assets/img/icon-192.png" alt="" width="34" height="34">
+      <span>MikeFrames</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#para-quien">Para quién</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#precio">Precio</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="hero" id="inicio">
+    <div class="wrap fila">
+      <div class="col-texto">
+        <span class="estado">En desarrollo</span>
+        <span class="eyebrow">Revisión de video para iPhone</span>
+        <h1>De un video, sacas los cuadros; <span class="grad">en cada cuadro anotas qué cambiar.</span></h1>
+        <p class="sub">MikeFrames es una app para iPhone que saca cuadros de tu video cada cierto número de segundos y te deja anotar en cada uno lo que hay que corregir.</p>
+        <p class="cta-note">Para iPhone · iOS 17 o posterior · Aún no está en el App Store</p>
+      </div>
+      <div class="col-visual">
+        <div class="card flujo-card" role="group" aria-label="Cómo se usa MikeFrames en cinco pasos">
+          <span class="card-label">Cómo se usa</span>
+          <ol class="flujo">
+            <li><span><b>Importas</b> un video desde Fotos o Archivos. No se sube a ninguna nube.</span></li>
+            <li><span>Eliges cada cuánto sacar un cuadro: <b>2 s</b> de entrada, o 1, 5, 10 o 25 s. Antes de extraer ves cuántos cuadros saldrán.</span></li>
+            <li><span>Ves los cuadros en cuadrícula, cada uno con su <b>minuto y segundo</b> en grande.</span></li>
+            <li><span>En cada cuadro <b>comentas</b> y marcas Por cambiar, OK o Duda. Desde ahí saltas a ese segundo del video.</span></li>
+            <li><span><b>Exportas</b> la lista en orden: PDF, texto, Markdown o «Copiar como prompt para Claude».</span></li>
+          </ol>
+          <span class="flujo-pie">El intervalo a tu medida y la exportación en texto, Markdown y prompt son del desbloqueo completo.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="origen origen-banda" id="para-quien" aria-labelledby="para-h">
+    <div class="wrap">
+      <span class="eyebrow">Para quién es</span>
+      <h2 class="h2" id="para-h">Y ahora está pensada para…</h2>
+      <p class="para">Para quien revisa un video y ya no quiere verlo 10 veces para acordarse qué estaba mal en cada segundo: sacas los cuadros, ves lo que está mal de un vistazo, y en cada cuadro dejas el comentario de qué cambiar.</p>
+    </div>
+  </section>
+
+  <section id="limites">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Sin sorpresas</span>
+        <h2 class="h2">Lo que <span class="grad">no hace.</span></h2>
+      </div>
+      <div class="bento">
+        <div class="tile reveal"><h3>No edita el video</h3><p>Te ayuda a revisarlo y a decir qué cambiar; la edición la haces en tu editor.</p></div>
+        <div class="tile reveal"><h3>No detecta sola qué está mal</h3><p>Tú miras los cuadros y decides qué corregir.</p></div>
+        <div class="tile reveal"><h3>Sin nube y sin cuenta</h3><p>Todo se queda en tu iPhone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacidad">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Privacidad</span>
+        <h2 class="h2">Tus videos <span class="grad">se quedan en tu iPhone.</span></h2>
+      </div>
+      <div class="priv tres">
+        <div class="tile reveal"><h3>Qué guarda</h3><p>Tus proyectos: los videos que importas, los cuadros, tus marcas, comentarios y notas de voz.</p></div>
+        <div class="tile reveal"><h3>Qué sale del iPhone</h3><p>Solo lo que tú exportes y el mensaje opcional de «Tu opinión», si lo envías.</p></div>
+        <div class="tile reveal"><h3>Permisos que pide</h3><p>Fotos y archivos para importar tus videos; micrófono y reconocimiento de voz solo si dictas.</p></div>
+      </div>
+      <p class="footnote">No hay cuenta, publicidad ni rastreo. <a href="privacidad/">Aviso de privacidad completo</a>. Si respaldas tu iPhone, el respaldo de Apple puede incluir los datos de las apps.</p>
+    </div>
+  </section>
+
+  <section id="precio">
+    <div class="wrap">
+      <div class="reveal" style="text-align:center">
+        <span class="eyebrow">Precio</span>
+        <h2 class="h2">Empieza gratis. <span class="grad">Desbloquea con un solo pago.</span></h2>
+      </div>
+      <div class="plans dos">
+        <article class="price-card plan reveal" data-plan="gratis">
+          <h3 class="plan-name">Gratis</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1 proyecto de hasta 30 cuadros</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Intervalos de 1, 2, 5, 10 y 25 s</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Anota con texto, estados y dibujo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>PDF de hasta 10 cuadros con la marca discreta «Hecho con MikeFrames»</li>
+          </ul>
+        </article>
+        <article class="price-card plan featured reveal" data-plan="completo">
+          <h3 class="plan-name">Completo</h3>
+          <div class="price">$299 <small>MXN · pago único</small></div>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Proyectos y cuadros sin tope</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Secuencia completa sin marca: PDF, ZIP, Markdown y texto</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>«Copiar como prompt para Claude»</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Nota de voz por cuadro</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Intervalo a tu medida y comparar antes y después</li>
+          </ul>
+        </article>
+      </div>
+      <p class="fine">Precios en MXN. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <h2 class="h2 reveal">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Necesito una cuenta?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>No. MikeFrames no pide cuenta ni registro.</p>
+      </details>
+      <details>
+        <summary>¿Necesito internet?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>No. El video, los cuadros y tus notas se quedan y se procesan en tu iPhone. Solo usa internet el envío opcional de «Tu opinión», si tú lo mandas.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cuesta?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Gratis cuesta $0: 1 proyecto de hasta 30 cuadros y PDF de hasta 10 cuadros con la marca «Hecho con MikeFrames». Completo cuesta $299 MXN en un solo pago, sin suscripción.</p>
+      </details>
+      <p class="actualizado">Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap reveal">
+      <img class="app" src="assets/img/icon-192.png" alt="Ícono de MikeFrames: una M y un triángulo de reproducir de papel sobre fondo negro" width="72" height="72">
+      <h2 class="h2">De un video, <span class="grad">sacas los cuadros.</span></h2>
+      <p class="cta-note">En desarrollo · Aún no está en el App Store</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p>MikeFrames está en desarrollo.</p>
+    <nav aria-label="Legal y soporte">
+      <a href="privacidad/">Privacidad</a>
+      <a href="terminos/">Términos de uso</a>
+      <a href="/soporte/">Soporte</a>
+    </nav>
+  </div>
+</footer>
+
+<section class="mas-apps" aria-labelledby="mas-apps">
+  <div class="wrap">
+    <div class="mas-head">
+      <h2 id="mas-apps">Más apps de AppsMike</h2>
+      <a href="/#apps">Ver todas</a>
+    </div>
+    <div class="mas-grid tres">
+      <a class="mas-app" href="/mikecash/"><img src="assets/img/apps/mikecash.png" alt="" width="44" height="44"><span><b>MikeCash</b><span>Tus tarjetas de crédito, en orden.</span></span></a>
+      <a class="mas-app" href="/mikevoice/"><img src="assets/img/apps/mikevoice.png" alt="" width="44" height="44"><span><b>MikeVoice</b><span>Dicta notas y escucha tus textos.</span></span></a>
+      <a class="mas-app" href="/mikepack/"><img src="assets/img/apps/mikepack.png" alt="" width="44" height="44"><span><b>MikePack</b><span>Audio por capítulos, con notas.</span></span></a>
+      <a class="mas-app" href="/eka/"><img src="assets/img/apps/eka.png" alt="" width="44" height="44"><span><b>EKA</b><span>Cartas para niños de 3 a 8 años.</span></span></a>
+      <a class="mas-app" href="/mikefecha/"><img src="assets/img/apps/mikefecha.png" alt="" width="44" height="44"><span><b>MikeFecha</b><span>Calcula de cabeza qué día cayó.</span></span></a>
+      <a class="mas-app" href="/mikeclipboard/"><img src="assets/img/apps/mikeclipboard.png" alt="" width="44" height="44"><span><b>MikeClipboard</b><span>Lo que copias, siempre a la mano.</span></span></a>
+    </div>
+    <p class="copy">© 2026 AppsMike · <a href="/">apps.mikeruiz.com.mx</a></p>
+  </div>
+</section>
+</body>
+</html>
