@@ -66,6 +66,16 @@
         "https://apps.mikeruiz.com.mx/eka/assets/img/inicio.jpg",
         "https://apps.mikeruiz.com.mx/eka/assets/img/detective.jpg"
       ],
+      "offers": {
+        "@type": "Offer",
+        "price": "299",
+        "priceCurrency": "MXN",
+        "availability": "https://schema.org/PreOrder"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Miguel Angel Ruiz Castillo"
+      },
       "publisher": {
         "@id": "https://apps.mikeruiz.com.mx/#org"
       }
@@ -179,7 +189,7 @@
           "name": "¿Cuánto cuesta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "EKA todavía no está en el App Store. El precio se confirmará ahí cuando se publique."
+            "text": "Puedes empezar gratis con el mundo Animales y 2 juegos. El juego completo cuesta $299 MXN una sola vez, sin suscripción ni renovaciones."
           }
         },
         {
@@ -201,6 +211,7 @@
 
 <!-- Íconos (trazo en --icon; nunca el color de los botones) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
   <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.4a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M3 3l18 18"/></symbol>
   <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6M3 3l18 18"/></symbol>
   <symbol id="i-voz" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
@@ -231,6 +242,7 @@
       <a href="#como">Cómo se juega</a>
       <a href="#mundos">Mundos e idiomas</a>
       <a href="#familias">Para familias</a>
+      <a href="#precio">Precio</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
   </div>
@@ -467,6 +479,41 @@
     </div>
   </section>
 
+  <!-- 9 · PRECIO -->
+  <section id="precio" class="block">
+    <div class="wrap">
+      <div class="reveal" style="text-align:center">
+        <span class="eyebrow">Precio</span>
+        <h2 class="h2">Empieza gratis. El juego completo, por $299.</h2>
+      </div>
+      <div class="plans">
+        <article class="price-card plan reveal" data-plan="gratis">
+          <h3 class="plan-name">Gratis</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1 mundo: Animales</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>2 juegos: memorama y adivina quién</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta y sin internet</li>
+          </ul>
+          <span class="btn btn-secondary" data-cta data-cta-label="Empezar gratis" role="link" aria-disabled="true" aria-label="Empezar gratis · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></span>
+        </article>
+        <article class="price-card plan featured reveal" data-plan="completo">
+          <h3 class="plan-name">Completo</h3>
+          <div class="price">$299 <small>MXN</small></div>
+          <p class="commit">Pago único</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Los 5 mundos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Los 7 juegos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>5 idiomas, para jugar y escuchar</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Para siempre, sin suscripción ni renovaciones</li>
+          </ul>
+          <span class="btn" data-cta data-cta-label="Comprar Completo" role="link" aria-disabled="true" aria-label="Comprar Completo · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></span>
+        </article>
+      </div>
+      <p class="fine" id="letra-chica">Precios en MXN. El juego completo se paga una sola vez, sin suscripción ni renovaciones. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+    </div>
+  </section>
+
   <!-- avisame:inicio (generado por appsmike.com/tools/avisame/insertar.py) -->
   <section class="avisame block" id="avisame" aria-labelledby="avisame-h">
     <div class="wrap">
@@ -493,7 +540,7 @@
   </section>
   <!-- avisame:fin -->
 
-  <!-- 9 · PREGUNTAS (idénticas al FAQPage del JSON-LD; tests/run.mjs lo comprueba) -->
+  <!-- 10 · PREGUNTAS (idénticas al FAQPage del JSON-LD; tests/run.mjs lo comprueba) -->
   <section class="faq block" id="preguntas">
     <div class="wrap">
       <h2 class="h2">Preguntas frecuentes</h2>
@@ -540,7 +587,7 @@
         </details>
         <details>
           <summary>¿Cuánto cuesta?</summary>
-          <p>EKA todavía no está en el App Store. El precio se confirmará ahí cuando se publique.</p>
+          <p>Puedes empezar gratis con el mundo Animales y 2 juegos. El juego completo cuesta $299 MXN una sola vez, sin suscripción ni renovaciones.</p>
         </details>
         <details>
           <summary>¿Hay versión para Android?</summary>
@@ -550,7 +597,7 @@
     </div>
   </section>
 
-  <!-- 10 · CIERRE -->
+  <!-- 11 · CIERRE -->
   <section class="closing hondo block" id="cierre">
     <div class="wrap reveal">
       <img src="assets/img/icono-192.png" alt="" width="88" height="88">

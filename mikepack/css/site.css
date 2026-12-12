@@ -315,7 +315,7 @@ section { padding: 72px 0; }
 
 /* ---------- Precio ---------- */
 .plans { display: grid; gap: 16px; margin-top: 40px; align-items: stretch; }
-@media (min-width: 900px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 780px; margin-left: auto; margin-right: auto; } }
+@media (min-width: 900px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
 .price-card {
   display: flex; flex-direction: column; min-width: 0;
   background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 28px 22px;
