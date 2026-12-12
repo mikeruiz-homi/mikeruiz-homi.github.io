@@ -1,5 +1,5 @@
 /* «Avísame cuando esté publicada»: formulario de lista de aviso.
-   Fuente única: appsmike.com/tools/avisame/avisame.css. insertar.py lo copia a cada sitio; no lo edites en las copias.
+   Fuente única: tools/avisame/avisame.css del hub. insertar.py lo copia a cada sitio; no lo edites en las copias.
    Usa los tokens de cada sitio (--action, --text, --surface…) con respaldo para los que no los tienen. */
 .avisame .av-caja {
   display: grid; gap: 28px; align-items: start;
@@ -32,6 +32,9 @@
   border: 1px solid var(--border, var(--line, rgba(255, 255, 255, 0.18))); border-radius: 999px; padding: 8px 14px; min-height: 40px; box-sizing: border-box;
 }
 .avisame .av-apps label:has(input:checked) { border-color: var(--action, #fff); }
+.avisame .av-apps label.av-todas { font-weight: 600; border-style: dashed; }
+.avisame .av-apps label.av-todas:has(input:checked) { border-style: solid; }
+.avisame .av-texto .av-nota { font-size: 14px; }
 .avisame .av-check { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-weight: 400; font-size: 15px; line-height: 1.5; color: var(--text-muted, inherit); cursor: pointer; }
 .avisame input[type="checkbox"] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--action, auto); cursor: pointer; }
 .avisame .av-check a { color: var(--text, inherit); text-decoration: underline; text-underline-offset: 2px; }

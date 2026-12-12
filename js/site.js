@@ -1,8 +1,8 @@
-/* appsmike.com · sitio paraguas. Sin trackers, sin dependencias. */
+/* AppsMike · sitio paraguas. Sin trackers, sin dependencias. */
 
 /* ===== CONFIGURACIÓN: lo único que hay que llenar antes de publicar ===== */
-// TODO(correo): crear el buzón en el dominio. Si cambia, basta con cambiar esta línea.
-const SOPORTE_EMAIL = "soporte@appsmike.com";
+// Buzón oficial. Si cambia: esta línea, los mailto de soporte/index.html y los pies.
+const SOPORTE_EMAIL = "soporte@mikeruiz.com.mx";
 /* ======================================================================= */
 
 (function () {

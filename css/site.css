@@ -1,4 +1,4 @@
-/* appsmike.com · sitio paraguas. Valores copiados del diseño aprobado (Sistema.dc.html).
+/* AppsMike · sitio paraguas. Valores copiados del diseño aprobado (Sistema.dc.html).
    Sin frameworks ni fuentes de terceros: Inter y Space Grotesk se usan solo si están instaladas;
    si no, la fuente del sistema. Los tokens los verifica tests/run.mjs. */
 :root {
@@ -219,8 +219,6 @@ html:not(.js) .js-only { display: none !important; }
 .pie-tit { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .pie nav a { color: var(--text-soft); font-size: 15px; text-decoration: none; min-height: 28px; display: flex; align-items: center; }
 .pie nav a:hover { color: #FFFFFF; }
-.pie .pendiente { font-size: 15px; color: var(--text-faint); min-height: 28px; display: flex; align-items: center; gap: 8px; }
-.pie .pendiente .chip { font-size: 11px; padding: 2px 8px; align-self: auto; }
 .pie-legal { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--raised); display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.55; color: var(--text-faint); }
 @media (max-width: 760px) { .pie-wrap { padding: 40px 20px 32px; } }
 

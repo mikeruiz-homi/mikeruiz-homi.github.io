@@ -27,7 +27,7 @@
 
   <!-- TODO(App Store): poner solo cuando exista el ID de App Store
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
-  <!-- llms.txt vive solo en el paraguas (appsmike.com/llms.txt); la entrada de EKA está en README.md. -->
+  <!-- llms.txt vive solo en el paraguas (apps.mikeruiz.com.mx/llms.txt); la entrada de EKA está en README.md. -->
 
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -502,18 +502,19 @@
     </div>
   </section>
 
-  <!-- avisame:inicio (generado por appsmike.com/tools/avisame/insertar.py) -->
+  <!-- avisame:inicio (generado por tools/avisame/insertar.py del hub) -->
   <section class="avisame block" id="avisame" aria-labelledby="avisame-h">
     <div class="wrap">
       <div class="av-caja">
         <div class="av-texto">
           <span class="eyebrow">Aún no está en el App Store</span>
           <h2 class="h2" id="avisame-h">Te avisamos cuando salga.</h2>
-          <p>Déjanos tu nombre y tu correo. El día que EKA esté en el App Store, te escribimos.</p>
+          <p>Déjanos tu correo; tu nombre solo si quieres. El día que EKA esté en el App Store, te escribimos.</p>
+          <p class="av-nota">El correo que dejas aquí es para esta lista de la web y es independiente de las apps. EKA no recopila datos ni pide correo.</p>
         </div>
         <form class="av-form" data-avisame data-app="eka" novalidate>
           <div class="av-campos">
-            <div class="av-grupo"><label for="av-nombre">Tu nombre</label><input id="av-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="80" required aria-invalid="false" aria-describedby="av-nombre-err"><span class="av-err" id="av-nombre-err" data-av-err="nombre"></span></div>
+            <div class="av-grupo"><label for="av-nombre">Tu nombre (opcional)</label><input id="av-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="80" aria-invalid="false" aria-describedby="av-nombre-err"><span class="av-err" id="av-nombre-err" data-av-err="nombre"></span></div>
             <div class="av-grupo"><label for="av-correo">Tu correo</label><input id="av-correo" name="correo" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="nombre@ejemplo.com" required aria-invalid="false" aria-describedby="av-correo-err"><span class="av-err" id="av-correo-err" data-av-err="correo"></span></div>
           </div>
           <label class="av-check"><input type="checkbox" name="aviso" required aria-describedby="av-aviso-err"><span>Quiero que me avisen por correo cuando EKA esté publicada. Acepto el <a href="/privacidad/#lista-de-aviso">aviso de privacidad</a>.</span></label>
@@ -633,8 +634,9 @@
         <a href="privacidad/">Privacidad para familias</a>
         <a href="/privacidad/">Privacidad de AppsMike</a>
         <a href="/soporte/">Soporte</a>
-        <span>Términos (pendiente)</span>
+        <a href="/terminos/">Términos de uso</a>
       </nav>
+      <p class="pie-oficial" style="margin-top:8px">Soporte: <a href="mailto:soporte@mikeruiz.com.mx">soporte@mikeruiz.com.mx</a><br>iPhone, iPad y App Store son marcas registradas de Apple Inc.</p>
     </footer>
   </div>
 </section>

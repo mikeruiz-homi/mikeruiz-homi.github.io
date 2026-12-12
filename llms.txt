@@ -107,6 +107,8 @@
 
 - [Privacidad](https://apps.mikeruiz.com.mx/privacidad/): qué puede salir del iPhone, app por app.
 
-- [Soporte](https://apps.mikeruiz.com.mx/soporte/): contacto por correo.
+- [Términos de uso](https://apps.mikeruiz.com.mx/terminos/): enlace a los términos de cada app.
+
+- [Soporte](https://apps.mikeruiz.com.mx/soporte/): contacto por correo, soporte@mikeruiz.com.mx.
 
 - Preguntas frecuentes: https://apps.mikeruiz.com.mx/preguntas/

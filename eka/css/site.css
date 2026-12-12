@@ -261,6 +261,7 @@ img.rota { aspect-ratio: 414 / 900; background: var(--papel); color: var(--tinta
 footer.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--estudio-suave); border-top: 1px solid var(--estudio-borde); padding-top: 16px; }
 footer.pie nav { display: flex; gap: 16px; flex-wrap: wrap; }
 footer.pie a { color: var(--estudio-link); }
+footer.pie .pie-oficial { flex-basis: 100%; margin: 0; }
 
 /* ---------- Página de privacidad ---------- */
 .legal-bar { background: var(--mesa); color: var(--papel); }

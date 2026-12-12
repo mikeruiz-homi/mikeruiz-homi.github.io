@@ -1,10 +1,12 @@
 /* «Avísame cuando esté publicada»: valida y manda nombre, correo y consentimientos al Apps Script (Google Sheet).
-   Fuente única: appsmike.com/tools/avisame/avisame.js. insertar.py lo copia a cada sitio y pone la URL en ENDPOINT. */
+   Fuente única: tools/avisame/avisame.js del hub. insertar.py lo copia a cada sitio y pone la URL en ENDPOINT. */
 (function () {
   "use strict";
   const ENDPOINT = "https://script.google.com/macros/s/AKfycby8jNkHAFO1ImfmI9fNLq2DiYGPGAG69XZ5lfFWOLUdL-OiQVya5VeJJi914DTFksYEAA/exec";
-  const VERSION_TEXTO = "2026-12-11"; // versión del texto de consentimiento; cámbiala si cambias esos textos
+  const VERSION_TEXTO = "2026-12-12"; // versión del texto de consentimiento; cámbiala si cambias esos textos
   const CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // El nombre es opcional. El Apps Script desplegado rechaza menos de 2 letras, así que se manda este marcador.
+  const SIN_NOMBRE = "(sin nombre)";
 
   document.querySelectorAll("form[data-avisame]").forEach(iniciar);
 
@@ -19,9 +21,23 @@
     };
     const decir = (msg, mal) => { estado.textContent = msg; estado.classList.toggle("av-mal", !!mal); };
 
+    // «Todas las apps» marca de verdad cada casilla: se envían los valores de las apps, no un valor «todas».
+    const todas = form.querySelector("[data-av-todas]");
+    const casillas = [...form.querySelectorAll('input[name="apps"]')];
+    if (todas) {
+      const reflejar = () => {
+        const n = casillas.filter((c) => c.checked).length;
+        todas.checked = n === casillas.length;
+        todas.indeterminate = n > 0 && n < casillas.length;
+      };
+      todas.addEventListener("change", () => casillas.forEach((c) => { c.checked = todas.checked; }));
+      casillas.forEach((c) => c.addEventListener("change", reflejar));
+      reflejar(); // por si el navegador restaura casillas al volver atrás
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      ["nombre", "correo", "apps", "aviso"].forEach((k) => err(k, ""));
+      ["correo", "apps", "aviso"].forEach((k) => err(k, ""));
       decir("");
 
       const nombre = form.elements.nombre.value.trim();
@@ -30,7 +46,6 @@
         ? [form.dataset.app]
         : [...form.querySelectorAll('input[name="apps"]:checked')].map((c) => c.value);
       const fallas = [];
-      if (nombre.length < 2) fallas.push(["nombre", "Escribe tu nombre."]);
       if (!CORREO_OK.test(correo)) fallas.push(["correo", correo ? "Revisa tu correo; parece incompleto." : "Escribe tu correo."]);
       if (!apps.length) fallas.push(["apps", "Elige al menos una app."]);
       if (!form.elements.aviso.checked) fallas.push(["aviso", "Marca esta casilla para que podamos avisarte."]);
@@ -53,7 +68,7 @@
       boton.disabled = true;
       decir("Enviando…");
       const datos = new URLSearchParams({
-        nombre: nombre,
+        nombre: nombre.length >= 2 ? nombre : SIN_NOMBRE,
         correo: correo,
         apps: apps.join(","),
         aviso: "si",
@@ -79,7 +94,7 @@
     caja.setAttribute("role", "status");
     caja.tabIndex = -1;
     const t = document.createElement("strong");
-    t.textContent = "Listo, " + nombre.split(/\s+/)[0] + ".";
+    t.textContent = nombre ? "Listo, " + nombre.split(/\s+/)[0] + "." : "Listo.";
     const p = document.createElement("p");
     p.textContent = "Te escribimos en cuanto esté en el App Store.";
     caja.append(t, p);
