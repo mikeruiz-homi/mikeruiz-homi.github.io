@@ -324,3 +324,16 @@ html:not(.js) .js-only { display: none !important; }
 .origen li { border-left: 2px solid var(--raised); padding-left: 16px; }
 .origen a { color: var(--text); }
 @media (max-width: 760px) { .origen { grid-template-columns: 1fr; gap: 18px; } }
+
+/* Privacidad en móvil: la tabla «app por app» pasa a tarjetas, sin deslizar de lado. */
+@media (max-width: 760px) {
+  .priv .tabla-wrap { overflow: visible; }
+  .priv .t-wide, .priv .t-wide tbody, .priv .t-wide tr, .priv .t-wide th, .priv .t-wide td { display: block; width: auto !important; min-width: 0; }
+  .priv .t-wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .priv .t-wide tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .priv .t-wide th, .priv .t-wide td { border: 0; padding: 3px 16px; }
+  .priv .t-wide td::before { display: block; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+  .priv .t-wide td:nth-of-type(1)::before { content: "Dónde viven tus datos"; }
+  .priv .t-wide td:nth-of-type(2)::before { content: "Qué puede salir de tu iPhone"; }
+  .priv .t-wide td:nth-of-type(3)::before { content: "Aviso completo"; }
+}

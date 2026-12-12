@@ -1,36 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://apps.mikeruiz.com.mx/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://apps.mikeruiz.com.mx/mikecash/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://apps.mikeruiz.com.mx/mikecash/privacidad/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://apps.mikeruiz.com.mx/mikecash/terminos/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/privacidad/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/terminos/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikevoice/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikepack/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/eka/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/eka/privacidad/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://apps.mikeruiz.com.mx/mikefecha/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikefecha/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikeclipboard/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikeframes/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://apps.mikeruiz.com.mx/privacidad/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/privacidad/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/soporte/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikevoice/privacidad/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikevoice/terminos/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikepack/privacidad/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikepack/terminos/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikefecha/privacidad/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://apps.mikeruiz.com.mx/mikefecha/terminos/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikefecha/terminos/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikeclipboard/privacidad/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikeclipboard/terminos/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://apps.mikeruiz.com.mx/mikeframes/privacidad/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://apps.mikeruiz.com.mx/mikeframes/terminos/</loc><lastmod>2026-12-12</lastmod></url>
-<url><loc>https://apps.mikeruiz.com.mx/preguntas/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/mikecash/preguntas/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/mikevoice/preguntas/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/mikepack/preguntas/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/eka/preguntas/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/mikefecha/preguntas/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/mikeclipboard/preguntas/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/mikeframes/preguntas/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/mikecash/comparativa/</loc></url>
-<url><loc>https://apps.mikeruiz.com.mx/mikecash/calculadora/</loc></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikeframes/terminos/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/preguntas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/preguntas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikevoice/preguntas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikepack/preguntas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/eka/preguntas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikefecha/preguntas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikeclipboard/preguntas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikeframes/preguntas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/comparativa/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/calculadora/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/tarjetas/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/pagos-e-intereses/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/mejor-tarjeta-hoy/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/meses-sin-intereses/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/seguridad-y-privacidad/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/precios-y-funciones/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/calculadora/pago-sin-intereses/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/calculadora/simulador-msi/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/calculadora/credito-disponible/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://apps.mikeruiz.com.mx/mikecash/calculadora/costo-de-atraso/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>

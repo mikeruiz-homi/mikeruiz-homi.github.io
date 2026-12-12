@@ -51,7 +51,7 @@
         "inLanguage": "es-MX",
         "image": "https://apps.mikeruiz.com.mx/mikecash/assets/img/icon-512.png",
         "screenshot": "https://apps.mikeruiz.com.mx/mikecash/assets/img/hero-norte-platino.jpg",
-        "dateModified": "2026-12-10",
+        "dateModified": "2026-12-12",
         "publisher": {
           "@id": "https://apps.mikeruiz.com.mx/#org"
         }
@@ -84,7 +84,7 @@
             "name": "¿Qué es MikeCash?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Funciona sin cuenta, sin servidor y sin pedirte tu banca."
+              "text": "MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Funciona sin cuenta y sin conectar tu banca."
             }
           },
           {
@@ -153,14 +153,6 @@
           },
           {
             "@type": "Question",
-            "name": "¿Hay precio para estudiantes?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. MikeCash Pro Estudiante cuesta $579 MXN al año, pagado por adelantado, con todo lo de Pro. Es para estudiantes y basta con tu declaración."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "¿Me garantiza no pagar intereses?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -219,10 +211,12 @@
     <nav class="nav-links" aria-label="Secciones">
       <a href="#origen">Historia</a>
       <a href="#funciones">Funciones</a>
+      <a href="calculadora/">Calculadoras</a>
       <a href="#precio">Precio</a>
       <a href="#privacidad">Privacidad</a>
       <a href="#faq">Preguntas</a>
     </nav>
+    <details class="menu-m"><summary>Menú</summary><nav aria-label="Secciones (móvil)"><a href="tarjetas/">Varias tarjetas</a><a href="pagos-e-intereses/">Pagos e intereses</a><a href="mejor-tarjeta-hoy/">Qué tarjeta usar hoy</a><a href="meses-sin-intereses/">Meses sin intereses</a><a href="calculadora/">Calculadoras</a><a href="comparativa/">Comparativa</a><a href="#precio">Precio</a><a href="preguntas/">50 preguntas</a></nav></details>
     <a class="btn" data-cta role="link" aria-disabled="true" tabindex="0"><span>Muy pronto<span class="hide-sm"> en el App Store</span></span></a>
   </div>
 </header>
@@ -235,7 +229,7 @@
       <div>
         <span class="eyebrow">Para tus tarjetas de crédito en México</span>
         <h1>Sabe cuánto pagar, cuándo pagarlo y <span class="grad">qué tarjeta usar hoy.</span></h1>
-        <p class="sub">MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Sin cuenta, sin servidor y sin dar tu banca.</p>
+        <p class="sub">MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Sin cuenta y sin conectar tu banca.</p>
         <div class="actions" id="app-store">
           <a class="btn btn-lg" data-cta role="link" aria-disabled="true" tabindex="0">
             <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
@@ -424,7 +418,7 @@
         <h2 class="h2">Carga tu estado de cuenta <span class="grad">y listo.</span></h2>
         <ol class="steps">
           <li><div><h3>Importa el PDF de tu banco</h3><p class="muted">El mismo que ya te llega cada mes.</p></div></li>
-          <li><div><h3>Se lee en tu iPhone</h3><p class="muted">Fechas, pago para no generar intereses, mínimo, MSI y movimientos. Nada sale del teléfono.</p></div></li>
+          <li><div><h3>Se lee en tu iPhone</h3><p class="muted">Fechas, pago para no generar intereses, mínimo, MSI y movimientos. El PDF no se sube a ningún servidor.</p></div></li>
           <li><div><h3>Confirma y cuadra</h3><p class="muted">Cada movimiento se compara con lo que ya registraste: mismo monto (<span class="nowrap">±$0.01</span>) y fecha cercana (<span class="nowrap">±2 días</span>). Lo que no cuadra queda «por revisar»; MikeCash no lo inventa.</p></div></li>
         </ol>
       </div>
@@ -526,19 +520,24 @@
     <div class="wrap split reverse">
       <div class="reveal">
         <span class="eyebrow">Privacidad</span>
-        <h2 class="h2">Tus finanzas no salen <span class="grad">de tu iPhone.</span></h2>
+        <h2 class="h2">Tus finanzas se quedan <span class="grad">en tu iPhone.</span></h2>
         <ul class="plist">
           <li><svg class="ico" aria-hidden="true"><use href="#i-user-off"/></svg><div><strong>Sin cuenta ni correo</strong><span>Abres la app y empiezas. No hay registro.</span></div></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-cloud-off"/></svg><div><strong>Sin servidor</strong><span>MikeCash no tiene servidores ni nube propia. Tus datos no se envían a ningún lado.</span></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-cloud-off"/></svg><div><strong>No se suben a servidores de AppsMike</strong><span>Tus datos financieros se guardan y procesan en tu iPhone. Solo sale lo que tú decidas exportar o enviar como comentario.</span></div></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-bank-off"/></svg><div><strong>Sin usuario ni contraseña de tu banco</strong><span>No se conecta a tu banca en línea. Tú importas tu PDF o capturas tus datos.</span></div></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg><div><strong>Sin anuncios ni rastreo</strong><span>Sin analíticas ni SDKs de terceros.</span></div></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><div><strong>Hasta tu voz se procesa en el iPhone</strong><span>El dictado de gastos se reconoce en el teléfono.</span></div></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><div><strong>Respaldo solo si tú quieres</strong><span>Tú eliges si guardas una copia en Archivos o en tu iCloud Drive.</span></div></li>
         </ul>
       </div>
-      <div class="phone reveal">
-        <img src="assets/img/privacidad.jpg" width="660" height="1434" loading="lazy"
-             alt="Pantalla Acerca de y Privacidad de MikeCash: sin recolección de datos, sin servidor, sin analíticas y sin cuenta.">
+      <div class="ui reveal">
+        <div class="ui-head"><span class="ui-title">¿Qué sale de tu iPhone?</span></div>
+        <div class="row"><span>Tarjetas, saldos y MSI</span><span class="chip">Se quedan</span></div>
+        <div class="row"><span>PDF de tu estado de cuenta</span><span class="chip">Se queda</span></div>
+        <div class="row"><span>Respaldo que exportas</span><span class="status rev">Si tú quieres</span></div>
+        <div class="row"><span>Comentario en «Tu opinión»</span><span class="status rev">Si lo envías</span></div>
+        <div class="row"><span>Compras de Pro</span><span class="status rev">Las cobra Apple</span></div>
+        <p class="footnote">La copia de seguridad de iOS, si la tienes activada, puede incluir los datos de la app. <a href="privacidad/">Aviso de privacidad</a> · <a href="seguridad-y-privacidad/">Guía de seguridad</a></p>
       </div>
     </div>
   </section>
@@ -558,12 +557,11 @@
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1 tarjeta de crédito</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Todos sus recordatorios de corte y pago</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>El aviso que insiste hasta que marcas tu pago</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta y sin servidor</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta y sin conectar tu banca</li>
           </ul>
           <a class="btn btn-secondary" data-cta data-cta-label="Empezar gratis" role="link" aria-disabled="true" tabindex="0" aria-label="Empezar gratis · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
         </article>
         <article class="price-card plan featured reveal" data-plan="pro">
-          <div class="badges"><span class="badge">30 días de prueba gratis</span></div>
           <h3 class="plan-name">Pro</h3>
           <div class="price">$69 <small>MXN/mes</small></div>
           <p class="commit">Con compromiso de 12 meses · $828 MXN en total · Se cobra cada mes</p>
@@ -573,11 +571,10 @@
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Mejor tarjeta hoy</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Proyección de meses sin intereses</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>¿Me alcanza? Tu ingreso contra tus pagos</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tus compras con Apple Pay se registran solas con Atajos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Registra tus compras de Apple Pay con un Atajo que configuras una vez</li>
           </ul>
-          <a class="btn" data-cta data-cta-label="Probar Pro 1 mes" role="link" aria-disabled="true" tabindex="0" aria-label="Probar Pro 1 mes · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
-          <p class="alt-prices">O <span class="nowrap">$799 MXN/año</span> por adelantado · <span class="nowrap">$99 MXN/mes</span> sin compromiso</p>
-          <p class="alt-prices student">¿Estudias? <strong class="nowrap">Pro Estudiante: $579 MXN/año</strong> por adelantado</p>
+          <a class="btn" data-cta data-cta-label="Elegir Pro" role="link" aria-disabled="true" tabindex="0" aria-label="Elegir Pro · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
+          <p class="alt-prices">O <span class="nowrap">$799 MXN/año</span> por adelantado, con 30 días de prueba gratis solo en ese plan · <span class="nowrap">$99 MXN/mes</span> sin compromiso</p>
         </article>
         <article class="price-card plan reveal" data-plan="lifetime">
           <h3 class="plan-name">Lifetime</h3>
@@ -604,7 +601,7 @@
         <p class="fine">Ejemplo con comisión de $400 + IVA por evento. La comisión varía por banco y tarjeta; revisa tu estado de cuenta. MikeCash no garantiza evitar cargos.</p>
       </div>
 
-      <p class="fine" id="letra-chica">Precios en MXN. La suscripción se cobra a través de Apple y se renueva automáticamente salvo que canceles la renovación. El plan de $69 MXN/mes tiene compromiso de 12 meses ($828 MXN en total) y, si no cancelas la renovación, se renueva por otros 12 meses; el pago mensual con compromiso requiere iOS 26.4 o posterior. Pro Estudiante ($579 MXN/año) se paga por adelantado y es para estudiantes, por declaración propia. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+      <p class="fine" id="letra-chica">Precios en MXN. La suscripción se cobra a través de Apple y se renueva automáticamente salvo que canceles la renovación. El plan de $69 MXN/mes tiene compromiso de 12 meses ($828 MXN en total) y, si no cancelas la renovación, se renueva por otros 12 meses; el pago mensual con compromiso requiere iOS 26.4 o posterior. Si cancelas, los pagos pendientes del compromiso se completan. Antes de confirmar, Apple muestra las formas de pago disponibles, incluido el pago único por el año. La prueba gratis de 30 días es solo del plan anual. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
     </div>
   </section>
 
@@ -634,13 +631,32 @@
   </section>
   <!-- avisame:fin -->
 
+  <!-- GUÍAS Y CALCULADORAS -->
+  <section id="guias" aria-labelledby="guias-h">
+    <div class="wrap">
+      <span class="eyebrow">Guías y calculadoras</span>
+      <h2 class="h2" id="guias-h">Resuelve tu duda <span class="grad">antes de pagar.</span></h2>
+      <p class="lead" style="margin-bottom:28px">Explicaciones con pesos y fechas, y calculadoras que funcionan en tu navegador sin pedirte datos personales.</p>
+      <div class="tarjetas-h">
+        <a href="tarjetas/"><b>Varias tarjetas de crédito</b><span>Cuánto pagar en cada una y cuál sigue.</span></a>
+        <a href="pagos-e-intereses/"><b>Pagos, mínimo e intereses</b><span>Fecha de corte, fecha límite y qué pasa si no alcanza.</span></a>
+        <a href="mejor-tarjeta-hoy/"><b>Qué tarjeta usar hoy</b><span>Calculadora de días para pagar.</span></a>
+        <a href="meses-sin-intereses/"><b>Meses sin intereses</b><span>Simulador y crédito disponible.</span></a>
+        <a href="calculadora/"><b>Las 5 calculadoras</b><span>Días, intereses, MSI, línea y atraso.</span></a>
+        <a href="comparativa/"><b>Comparativa de apps</b><span>Cuándo conviene MikeCash y cuándo otra.</span></a>
+        <a href="seguridad-y-privacidad/"><b>Seguridad y privacidad</b><span>Qué se guarda y qué sale del teléfono.</span></a>
+        <a href="precios-y-funciones/"><b>Precio y funciones</b><span>Gratis frente a Pro, y bancos probados.</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- 11 · FAQ -->
   <section id="faq">
     <div class="wrap faq">
       <h2 class="h2 reveal" style="margin-bottom:28px">Preguntas</h2>
       <details>
         <summary>¿Qué es MikeCash?</summary>
-        <p>MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Funciona sin cuenta, sin servidor y sin pedirte tu banca.</p>
+        <p>MikeCash es una app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy. Funciona sin cuenta y sin conectar tu banca.</p>
       </details>
       <details>
         <summary>¿Ya está disponible?</summary>
@@ -673,10 +689,6 @@
       <details>
         <summary>¿Qué pasa si cancelo Pro?</summary>
         <p>Tus datos no se borran. Conservas tus tarjetas en MikeCash y sus recordatorios siguen sonando; solo ya no puedes agregar más tarjetas ni usar las funciones Pro.</p>
-      </details>
-      <details>
-        <summary>¿Hay precio para estudiantes?</summary>
-        <p>Sí. MikeCash Pro Estudiante cuesta $579 MXN al año, pagado por adelantado, con todo lo de Pro. Es para estudiantes y basta con tu declaración.</p>
       </details>
       <details>
         <summary>¿Me garantiza no pagar intereses?</summary>
@@ -725,13 +737,14 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="#inicio"><img src="assets/img/icon-192.png" alt="" width="32" height="32"><span>MikeCash</span></a>
+    <nav class="links" aria-label="Guías"><a href="tarjetas/">Varias tarjetas</a><a href="pagos-e-intereses/">Pagos e intereses</a><a href="mejor-tarjeta-hoy/">Qué tarjeta usar</a><a href="meses-sin-intereses/">Meses sin intereses</a><a href="calculadora/">Calculadoras</a><a href="comparativa/">Comparativa</a><a href="preguntas/">50 preguntas</a></nav>
     <nav class="links" aria-label="Legal y soporte">
       <a href="privacidad/">Aviso de privacidad</a>
       <a href="terminos/">Términos de uso</a>
       <a href="/soporte/">Soporte</a>
     </nav>
     <p>MikeCash no es un banco ni da asesoría financiera. Las tarjetas, bancos, comercios y cifras de esta página son ejemplos ilustrativos.</p>
-    <p style="margin-top:8px">Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time>.</p>
+    <p style="margin-top:8px">Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time>.</p>
     <p style="margin-top:8px">© 2026 AppsMike · <a href="/">apps.mikeruiz.com.mx</a></p>
   </div>
 </footer>
