@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anotar correcciones de video por cuadro · MikeFrames</title>
+  <meta name="description" content="Comenta, marca y dibuja sobre cada cuadro de un video, dicta notas de voz y pasa lo pendiente a la versión v2 en el mismo segundo.">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikeframes/anotar-y-versiones/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B0B10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Anotar correcciones de video por cuadro · MikeFrames">
+  <meta property="og:description" content="Comenta, marca y dibuja sobre cada cuadro de un video, dicta notas de voz y pasa lo pendiente a la versión v2 en el mismo segundo.">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikeframes/anotar-y-versiones/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikeframes/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anotar correcciones de video por cuadro · MikeFrames">
+  <meta name="twitter:description" content="Comenta, marca y dibuja sobre cada cuadro de un video, dicta notas de voz y pasa lo pendiente a la versión v2 en el mismo segundo.">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikeframes/assets/og.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/landing.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://apps.mikeruiz.com.mx/mikeframes/anotar-y-versiones/#pagina",
+   "url": "https://apps.mikeruiz.com.mx/mikeframes/anotar-y-versiones/",
+   "name": "Anotar correcciones de video por cuadro · MikeFrames",
+   "description": "Comenta, marca y dibuja sobre cada cuadro de un video, dicta notas de voz y pasa lo pendiente a la versión v2 en el mismo segundo.",
+   "inLanguage": "es-MX",
+   "dateModified": "2026-12-12",
+   "about": {
+    "@id": "https://apps.mikeruiz.com.mx/mikeframes/#app"
+   },
+   "publisher": {
+    "@id": "https://apps.mikeruiz.com.mx/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AppsMike",
+     "item": "https://apps.mikeruiz.com.mx/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MikeFrames",
+     "item": "https://apps.mikeruiz.com.mx/mikeframes/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Anota qué cambiar y sigue las versiones",
+     "item": "https://apps.mikeruiz.com.mx/mikeframes/anotar-y-versiones/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://apps.mikeruiz.com.mx/mikeframes/anotar-y-versiones/#faq",
+   "inLanguage": "es-MX",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Cómo anoto qué cambiar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En cada cuadro escribes un comentario, lo marcas como Por cambiar, OK o Duda y puedes dibujar encima. Las notas de voz son del desbloqueo completo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Las notas de voz necesitan internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Se transcriben en el propio equipo y el audio se guarda. Si el equipo no puede transcribir sin internet, queda el audio. Grabarlas es del desbloqueo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué pasa cuando llega la versión corregida?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Importas el video nuevo en la misma revisión y las correcciones pendientes pasan al mismo segundo o al más cercano. Los dibujos no se copian; comparar antes y después es del desbloqueo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Las correcciones resueltas salen al exportar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, salvo que actives «Incluir resueltas». El prompt para Claude lleva solo las pendientes."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="strip"><div class="wrap"><a class="strip-home" href="/"><svg class="strip-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>AppsMike</a><span class="strip-note">Una app de AppsMike</span></div></div>
+<header class="subnav">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../assets/img/icon-192.png" alt="" width="34" height="34"><span>MikeFrames</span></a>
+    <nav aria-label="Secciones de MikeFrames">
+      <a href="../sacar-cuadros/">Sacar cuadros</a>
+      <a href="../anotar-y-versiones/" aria-current="page">Anotar y versiones</a>
+      <a href="../exportar/">Exportar</a>
+      <a href="../precios/">Precios</a>
+      <a href="../calculadora/">Calculadora</a>
+      <a href="../preguntas/">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="wrap page">
+    <span class="eyebrow">Revisión</span>
+    <h1>Anota qué cambiar y sigue las versiones</h1>
+    <p class="lead">Cada cuadro guarda su comentario y su estado. Cuando llega el video corregido, lo pendiente pasa a la versión nueva.</p>
+    <section class="bloque">
+      <h2>En cada cuadro</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><h3>Comentario y estado</h3><p>Escribe qué cambiar y marca Por cambiar, OK o Duda.</p></article>
+        <article class="tarjeta"><h3>Dibujo encima</h3><p>Círculos o flechas en rojo, amarillo o blanco.</p></article>
+        <article class="tarjeta"><h3>Nota de voz <span class="pro">Desbloqueo</span></h3><p>Se transcribe en el equipo y el audio se guarda.</p></article>
+        <article class="tarjeta"><h3>Resuelto</h3><p>Marca lo que ya quedó; puedes deshacerlo.</p></article>
+      </div>
+    </section>
+    <section class="bloque">
+      <h2>Versiones v2, v3…</h2>
+      <ol class="pasos">
+        <li>En la revisión toca «Nueva versión del video» y elige el video nuevo.</li>
+        <li>La app saca los cuadros con el mismo intervalo y copia comentario, estado y nota de voz de lo pendiente.</li>
+        <li>Se empareja por tiempo: el mismo segundo o el más cercano, a no más de 1 segundo; si no hay, agrega un cuadro.</li>
+      </ol>
+      <p class="nota">Los dibujos no se copian porque estaban sobre la imagen anterior. Las versiones viejas no se borran. En Gratis cada versión llega hasta 30 cuadros y comparar antes y después es del desbloqueo.</p>
+    </section>
+    <section class="bloque faq">
+      <h2>Preguntas sobre este tema</h2>
+      <details><summary>¿Cómo anoto qué cambiar?</summary><p>En cada cuadro escribes un comentario, lo marcas como Por cambiar, OK o Duda y puedes dibujar encima. Las notas de voz son del desbloqueo completo.</p></details>
+      <details><summary>¿Las notas de voz necesitan internet?</summary><p>No. Se transcriben en el propio equipo y el audio se guarda. Si el equipo no puede transcribir sin internet, queda el audio. Grabarlas es del desbloqueo.</p></details>
+      <details><summary>¿Qué pasa cuando llega la versión corregida?</summary><p>Importas el video nuevo en la misma revisión y las correcciones pendientes pasan al mismo segundo o al más cercano. Los dibujos no se copian; comparar antes y después es del desbloqueo.</p></details>
+      <details><summary>¿Las correcciones resueltas salen al exportar?</summary><p>No, salvo que actives «Incluir resueltas». El prompt para Claude lleva solo las pendientes.</p></details>
+    </section>
+    <p class="relacionadas">Sigue con: <a href="../sacar-cuadros/">Sacar cuadros</a> · <a href="../exportar/">Exportar</a> · <a href="../precios/">Precios</a> · <a href="../calculadora/">Calculadora</a> · <a href="../preguntas/">Preguntas</a></p>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p>MikeFrames todavía no está en el App Store. Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time>.</p>
+    <nav aria-label="Legal y soporte">
+      <a href="../privacidad/">Privacidad</a>
+      <a href="../terminos/">Términos de uso</a>
+      <a href="/soporte/">Soporte</a>
+      <a href="/">AppsMike</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

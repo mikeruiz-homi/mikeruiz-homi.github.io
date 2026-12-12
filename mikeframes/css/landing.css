@@ -61,7 +61,7 @@ p { margin: 0; }
 .nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 14px; padding-bottom: 14px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 19px; }
 .logo img { width: 34px; height: 34px; border-radius: 8px; }
-.nav-links { display: flex; gap: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 0 14px; }
 .nav-links a { color: var(--text-2); text-decoration: none; font-size: 15px; padding: 10px 4px; }
 .nav-links a:hover { color: var(--text); }
 @media (min-width: 900px) { .nav-links { gap: 28px; } }
@@ -348,3 +348,53 @@ section { padding: 48px 0; }
 .plans .price-card li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
 .plans .price-card li svg { width: 18px; height: 18px; flex: none; margin-top: 3px; fill: none; stroke: var(--icon); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .fine { max-width: 780px; margin: 20px auto 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); text-align: center; }
+
+/* ---------- Encabezado de subpáginas, pilares, calculadora y legales ---------- */
+.subnav { border-bottom: 1px solid var(--border); }
+.subnav .wrap, .nav .wrap { flex-wrap: wrap; }
+.subnav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 4px 20px; padding-top: 10px; padding-bottom: 10px; }
+.subnav nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.subnav nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--text-muted); text-decoration: none; }
+.subnav nav a[aria-current="page"] { color: var(--text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--icon); }
+.page { max-width: 900px; padding-top: 44px; padding-bottom: 64px; }
+.page h1 { font-family: var(--font-display); font-size: clamp(32px, 6vw, 50px); line-height: 1.1; margin: 8px 0 14px; }
+.lead { font-size: 19px; color: var(--text-2); }
+.bloque { padding: 40px 0 0; }
+.bloque h2 { font-family: var(--font-display); font-size: clamp(22px, 3.4vw, 28px); margin-bottom: 16px; }
+.bloque p + p, .bloque .tabla-scroll + p { margin-top: 12px; }
+.nota { color: var(--text-muted); font-size: 15px; }
+.tarjetas { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.tarjeta { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+.tarjeta h3 { font-size: 17px; margin-bottom: 6px; }
+.tarjeta p { color: var(--text-muted); font-size: 15px; }
+.pro { font-size: 11px; font-weight: 800; border: 1px solid var(--icon); color: var(--icon); border-radius: 999px; padding: 1px 8px; vertical-align: 2px; white-space: nowrap; }
+.tabla-scroll { overflow-x: auto; }
+.tabla-scroll table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabla-scroll th, .tabla-scroll td { border-bottom: 1px solid var(--border); padding: 11px 10px; text-align: left; vertical-align: top; }
+.tabla-scroll thead th { color: var(--text-muted); font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.pasos { padding-left: 22px; margin: 0; }
+.pasos li { margin-bottom: 8px; }
+.calc { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+.campos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.campos label { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 6px; }
+.campos input, .campos select { width: 100%; min-height: 46px; font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+.salida { margin-top: 18px; font-size: 20px; font-weight: 700; line-height: 1.45; }
+.indice { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.indice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; font-size: 15px; }
+.relacionadas { margin-top: 44px; color: var(--text-muted); font-size: 15px; }
+.relacionadas a { display: inline-block; padding: 4px 0; }
+.pantallas { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+@media (min-width: 900px) { .pantallas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pantallas figure { margin: 0; }
+.pantallas img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 26px; }
+.pantallas figcaption { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+.legal .wrap { max-width: 860px; padding-top: 44px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 26px; }
+.legal h1 { font-family: var(--font-display); font-size: 44px; }
+.legal h2 { font-size: 23px; margin-bottom: 8px; }
+.legal section { padding: 0; }
+.legal ul { padding-left: 22px; margin: 8px 0; }
+.legal .meta { color: var(--text-muted); font-size: 15px; margin-top: 8px; }
+.legal .corto { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
+.legal .btn.volver { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 700; text-decoration: none; }
+@media (max-width: 640px) { .legal h1 { font-size: 34px; } }
