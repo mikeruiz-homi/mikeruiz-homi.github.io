@@ -1,0 +1,22 @@
+/* MikePack Originals: espaciado acotado (pedido Mike 2026-12-12).
+   Solo aplica a paginas con body.originals; no toca el resto del hub. */
+body.originals main p { line-height: 1.75; margin: 0 0 18px; }
+body.originals .lead { line-height: 1.7; }
+body.originals .actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 28px 0 20px; }
+body.originals .tile p:last-child { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+body.originals .cards { gap: 20px; }
+body.originals .tile h3 { line-height: 1.35; margin: 14px 0 10px; }
+body.originals .tile p { line-height: 1.65; }
+body.originals .bloque { padding-top: 52px; }
+body.originals .bloque h2 { margin-bottom: 22px; line-height: 1.25; }
+body.originals main li { line-height: 1.7; margin-bottom: 14px; }
+body.originals main ul, body.originals main ol { padding-left: 22px; margin: 0 0 22px; }
+body.originals .faq h3 { margin: 30px 0 10px; line-height: 1.35; }
+body.originals .faq h3:first-of-type { margin-top: 6px; }
+body.originals .faq p { line-height: 1.75; margin-bottom: 8px; }
+body.originals .cta-note { line-height: 1.7; margin-top: 16px; }
+body.originals .callout { line-height: 1.7; }
+@media (max-width: 640px) {
+  body.originals .actions { gap: 14px; }
+  body.originals .actions .btn { flex: 1 1 auto; justify-content: center; }
+}
