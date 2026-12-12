@@ -64,3 +64,5 @@
 - [Privacidad de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/privacidad/): qué guarda MikeFrames y dónde; su landing aún no se publica.
 
 - [Términos de uso de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/terminos/): términos de MikeFrames; su landing aún no se publica.
+
+- Preguntas frecuentes: https://apps.mikeruiz.com.mx/preguntas/
