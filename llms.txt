@@ -57,6 +57,13 @@
   - [Notas en el minuto exacto y búsqueda](https://apps.mikeruiz.com.mx/mikepack/notas-y-busqueda/)
   - [Precio y límites de MikePack](https://apps.mikeruiz.com.mx/mikepack/precios/)
   - [Calculadora de tiempo ahorrado](https://apps.mikeruiz.com.mx/mikepack/calculadora/)
+  - [MikePack Originals · Semana 0](https://apps.mikeruiz.com.mx/mikepack/originals/): seis packs originales de curaduría en audio, 48 minutos, gratis para descargar e importar.
+  - [yo-consumo-todo](https://apps.mikeruiz.com.mx/mikepack/originals/yo-consumo-todo/)
+  - [tu-primer-empleado-de-ia](https://apps.mikeruiz.com.mx/mikepack/originals/tu-primer-empleado-de-ia/)
+  - [fecha-de-corte-y-fecha-de-pago](https://apps.mikeruiz.com.mx/mikepack/originals/fecha-de-corte-y-fecha-de-pago/)
+  - [ideas-de-negocio-obvias](https://apps.mikeruiz.com.mx/mikepack/originals/ideas-de-negocio-obvias/)
+  - [pantallas-sin-guerra](https://apps.mikeruiz.com.mx/mikepack/originals/pantallas-sin-guerra/)
+  - [radar-5-trucos](https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos/)
   - [Preguntas frecuentes de MikePack](https://apps.mikeruiz.com.mx/mikepack/preguntas/)
   - [Privacidad de MikePack](https://apps.mikeruiz.com.mx/mikepack/privacidad/)
   - [Términos de uso de MikePack](https://apps.mikeruiz.com.mx/mikepack/terminos/)
