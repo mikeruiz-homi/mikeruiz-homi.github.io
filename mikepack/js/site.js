@@ -59,14 +59,14 @@ document.documentElement.classList.add("js");
     }
   });
 
-  // --- Demo de velocidad: capítulo de ejemplo de 30 minutos ---
+  // --- Demo de velocidad: capítulo de ejemplo de 20 minutos ---
   const result = document.querySelector("[data-result]");
   const rates = document.querySelectorAll(".rate");
   rates.forEach((btn) => {
     btn.addEventListener("click", () => {
       const r = Number(btn.dataset.rate);
       rates.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      result.innerHTML = `<div class="total"><b>${Math.round(30 / r)} min</b></div><p class="muted">para un capítulo de 30 minutos a ${btn.dataset.rate}×</p>`;
+      result.innerHTML = `<div class="total"><b>${Math.round(20 / r)} min</b></div><p class="muted">para un capítulo de 20 minutos a ${btn.dataset.rate}×</p>`;
     });
   });
 

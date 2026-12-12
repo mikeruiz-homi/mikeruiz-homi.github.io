@@ -61,7 +61,7 @@
   - [Privacidad de MikePack](https://apps.mikeruiz.com.mx/mikepack/privacidad/)
   - [Términos de uso de MikePack](https://apps.mikeruiz.com.mx/mikepack/terminos/)
 
-  Origen: nació de escuchar más de diez horas a la semana de podcasts y videos largos de negocios, inteligencia artificial y desarrollo personal, y de perder el punto exacto al manejar.
+  Origen: nació de escuchar más de diez horas a la semana de videos largos de negocios, inteligencia artificial y desarrollo personal, y de perder el punto exacto al manejar.
 
 - [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099 con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos.
 
@@ -79,7 +79,7 @@
 
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de cabeza, con un método y pistas para recordar, qué día de la semana cae una fecha.
 
-- [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone (iOS 17+) que guarda lo que copias, lee el texto de tus capturas y, con Pro, te deja pegarlo desde un teclado propio y mandarlo entre tu iPhone y tu Mac por Tailscale. Sin cuenta. En desarrollo: aún no está en el App Store.
+- [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone (iOS 17+) que guarda lo que copias, lee el texto de tus capturas y, con Pro, te deja pegarlo desde un teclado propio y sincronizar con tu Mac de forma privada. Sin cuenta. En desarrollo: aún no está en el App Store.
 
   Precio (MXN): Gratis, los últimos 10 copiados, OCR, 3 tableros y 10 textos fijados dentro de la app, sin teclado. Pro $39 al mes con compromiso de 12 meses ($468 en total), $349 al año con 1 mes de prueba, $49 al mes sin compromiso, o $799 de por vida.
 
