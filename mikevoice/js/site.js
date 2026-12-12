@@ -5,10 +5,9 @@
 // Mientras esté vacía, los botones dicen «Muy pronto en el App Store» y no llevan a ningún lado.
 const APP_STORE_URL = "";
 
-// Privacidad y soporte viven en el paraguas (rutas fijas en el HTML). Términos: vacío = «Términos (próximamente)».
-// TODO(legal): URL publicada de los términos.
+// Privacidad y términos viven en esta landing (privacidad/ y terminos/, rutas fijas en el HTML).
 const LINKS = {
-  terms: "",
+  terms: "terminos/",
 };
 /* ======================================================================= */
 

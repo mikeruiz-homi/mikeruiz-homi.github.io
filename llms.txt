@@ -25,11 +25,17 @@
 
 - [MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/): app para iPhone que transcribe notas de voz en el teléfono, las resume con pendientes y lee en voz alta textos, PDF y ePub. Sin cuenta y sin subir el audio. iOS 17 o posterior. Todavía no está publicada en el App Store.
 
+  - [Privacidad de MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/privacidad/)
+  - [Términos de uso de MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/terminos/)
+
   Origen: nació de perder ideas dictadas sin internet en el coche o caminando, y de los mensajes que no se pueden leer en el momento y conviene escuchar en su idioma.
 
 - [MikePack](https://apps.mikeruiz.com.mx/mikepack/): app para iPhone que reproduce packs de audio por capítulos (archivos ZIP en formato MikePack que tú importas): retoma donde ibas, ajusta la velocidad y guarda el minuto exacto con notas. Sin cuenta.
 
   No incluye ni crea packs. Aún no está en el App Store.
+
+  - [Privacidad de MikePack](https://apps.mikeruiz.com.mx/mikepack/privacidad/)
+  - [Términos de uso de MikePack](https://apps.mikeruiz.com.mx/mikepack/terminos/)
 
   Origen: nació de escuchar más de diez horas a la semana de podcasts y videos largos de negocios, inteligencia artificial y desarrollo personal, y de perder el punto exacto al manejar.
 
@@ -37,9 +43,15 @@
 
   Sin cuenta, sin internet, progreso solo en el iPhone. En desarrollo: aún no está en el App Store.
 
+  - [Privacidad de MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/privacidad/)
+  - [Términos de uso de MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/terminos/)
+
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de cabeza, con un método y pistas para recordar, qué día de la semana cae una fecha.
 
 - [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio con textos fijados y tableros; sincroniza con tu Mac por Tailscale si quieres. Sin cuenta. En desarrollo: aún no está en el App Store.
+
+  - [Privacidad de MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/privacidad/)
+  - [Términos de uso de MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/terminos/)
 
   Origen: nació de vivir pasando información entre dispositivos y apps, donde un solo copiar y pegar pierde lo anterior; luego vinieron el OCR para sacar el texto de las capturas y un teclado propio para pegar lo copiado antes.
 
@@ -48,3 +60,7 @@
 - [Privacidad](https://apps.mikeruiz.com.mx/privacidad/): qué puede salir del iPhone, app por app.
 
 - [Soporte](https://apps.mikeruiz.com.mx/soporte/): contacto por correo.
+
+- [Privacidad de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/privacidad/): qué guarda MikeFrames y dónde; su landing aún no se publica.
+
+- [Términos de uso de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/terminos/): términos de MikeFrames; su landing aún no se publica.

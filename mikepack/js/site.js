@@ -5,11 +5,10 @@
 // Mientras esté vacía, los botones dicen «Muy pronto en el App Store» y no llevan a ningún lado.
 const APP_STORE_URL = "";
 
-// TODO(legal): URL publicada de términos. Vacía = «Términos (próximamente)», sin link.
-// Privacidad y soporte viven en el paraguas (appsmike.com) y ya van con su href en el HTML.
+// Privacidad y términos viven en esta landing (privacidad/ y terminos/); soporte en el paraguas.
 const LINKS = {
-  privacy: "/privacidad/",
-  terms: "",
+  privacy: "privacidad/",
+  terms: "terminos/",
   support: "/soporte/",
 };
 /* ======================================================================= */
