@@ -33,7 +33,15 @@
 
   Origen: nació de llevar más de cinco tarjetas de varios bancos, y sus meses sin intereses, en Excels y calendarios; con un pago olvidado que duela, basta.
 
-- [MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/): app para iPhone que transcribe notas de voz en el teléfono, las resume con pendientes y lee en voz alta textos, PDF y ePub. Sin cuenta y sin subir el audio. iOS 17 o posterior. Todavía no está publicada en el App Store.
+- [MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/): app para iPhone que transcribe notas de voz en el teléfono y lee textos en voz alta, en español o inglés. Sin cuenta y sin subir el audio. iOS 17 o posterior. Todavía no está publicada en el App Store.
+
+  Precio (MXN): Gratis, 10 notas de voz, 10 lecturas guardadas, 3 escuchas sin guardar al día y un idioma. Pro $499 al año con 1 mes de prueba, $49 al mes con compromiso de 12 meses ($588 en total), $69 al mes sin compromiso o $899 de por vida. Pro agrega resúmenes, búsqueda, PDF/ePub, vista palabra por palabra, compartir, respaldo y atajos de Siri.
+
+  Qué no hace: no tiene widgets, nube ni sincronización; no transcribe archivos de audio importados ni lee PDF escaneados sin texto.
+
+  Guías: [transcribir sin internet](https://apps.mikeruiz.com.mx/mikevoice/transcribir/), [leer y escuchar](https://apps.mikeruiz.com.mx/mikevoice/leer-y-escuchar/), [buscar y organizar](https://apps.mikeruiz.com.mx/mikevoice/buscar-y-organizar/), [privacidad y respaldo](https://apps.mikeruiz.com.mx/mikevoice/privacidad-y-respaldo/), [precios y límites](https://apps.mikeruiz.com.mx/mikevoice/precios/) y [preguntas](https://apps.mikeruiz.com.mx/mikevoice/preguntas/).
+
+  Herramienta en el navegador: [calculadora de lectura, escucha y dictado](https://apps.mikeruiz.com.mx/mikevoice/calculadora/).
 
   - [Privacidad de MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/privacidad/)
   - [Términos de uso de MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/terminos/)

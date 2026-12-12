@@ -443,3 +443,44 @@ footer .soon { color: var(--text-muted); }
 .legal-page footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 12px; }
 .legal-page footer .links a { color: var(--text); text-decoration: none; font-weight: 600; }
 @media (max-width: 640px) { .legal h1 { font-size: 34px; } }
+
+/* ---------- Guías, preguntas y calculadora ---------- */
+.pro-note { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+.guias { padding: 40px 0; }
+.guias h2 { font-size: 24px; margin-bottom: 16px; }
+.guias nav, .indice { display: flex; flex-wrap: wrap; gap: 10px; }
+.guias a, .indice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 15px; font-weight: 600; }
+.subnav { border-bottom: 1px solid var(--border); background: var(--bg); }
+.subnav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding-top: 10px; padding-bottom: 10px; }
+.subnav nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.subnav nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--text-muted); text-decoration: none; }
+.subnav nav a[aria-current="page"] { color: var(--text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--icon); }
+.page { max-width: 900px; padding-top: 44px; padding-bottom: 64px; }
+.page h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; }
+.bloque { padding: 40px 0 0; }
+.bloque h2 { font-size: clamp(22px, 3.4vw, 28px); margin-bottom: 16px; }
+.bloque.faq { max-width: none; }
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card, .calc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.card h3 { font-size: 18px; margin-bottom: 8px; }
+.card p, .nota { color: var(--text-muted); font-size: 15px; }
+.nota { margin-top: 14px; }
+.pasos { margin: 0; padding-left: 22px; }
+.pasos li { margin-bottom: 10px; }
+.tabla-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.tabla-scroll table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabla-scroll th, .tabla-scroll td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.tabla-scroll tbody tr:last-child > * { border-bottom: 0; }
+.tabla-scroll thead th { color: var(--text-muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+.calc label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.calc input, .calc select, .calc textarea { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 16px; }
+.calc textarea { resize: vertical; margin-bottom: 14px; }
+.calc .campos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.salida { margin-top: 18px; color: var(--text-muted); }
+.salida .big { font-size: 32px; font-weight: 800; color: var(--text); }
+.relacionadas { margin-top: 44px; font-size: 15px; color: var(--text-muted); line-height: 2; }
+.sub-page footer, .legal-page footer { border-top: 1px solid var(--border); padding: 28px 0 40px; font-size: 14px; color: var(--text-muted); }
+.sub-page footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0; }
+.sub-page footer .links a { color: var(--text); text-decoration: none; font-weight: 600; }
+@media (max-width: 480px) { .tabla-scroll th, .tabla-scroll td { padding: 10px 8px; font-size: 14px; } }
+.indice { margin-top: 24px; }

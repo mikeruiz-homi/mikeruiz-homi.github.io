@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de tiempo de lectura y escucha · MikeVoice</title>
+  <meta name="description" content="Calcula cuánto tardas en leer o escuchar un texto a 1×–3× y cuántas palabras salen al dictar. Funciona en tu navegador; no envía tu texto.">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikevoice/calculadora/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B0709">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Calculadora de tiempo de lectura y escucha · MikeVoice">
+  <meta property="og:description" content="Calcula cuánto tardas en leer o escuchar un texto a 1×–3× y cuántas palabras salen al dictar. Funciona en tu navegador; no envía tu texto.">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikevoice/calculadora/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikevoice/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de tiempo de lectura y escucha · MikeVoice">
+  <meta name="twitter:description" content="Calcula cuánto tardas en leer o escuchar un texto a 1×–3× y cuántas palabras salen al dictar. Funciona en tu navegador; no envía tu texto.">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikevoice/assets/og.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://apps.mikeruiz.com.mx/mikevoice/calculadora/#pagina",
+   "url": "https://apps.mikeruiz.com.mx/mikevoice/calculadora/",
+   "name": "Calculadora de tiempo de lectura y escucha · MikeVoice",
+   "description": "Calcula cuánto tardas en leer o escuchar un texto a 1×–3× y cuántas palabras salen al dictar. Funciona en tu navegador; no envía tu texto.",
+   "inLanguage": "es-MX",
+   "dateModified": "2026-12-12",
+   "about": {
+    "@id": "https://apps.mikeruiz.com.mx/mikevoice/#app"
+   },
+   "publisher": {
+    "@id": "https://apps.mikeruiz.com.mx/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AppsMike",
+     "item": "https://apps.mikeruiz.com.mx/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MikeVoice",
+     "item": "https://apps.mikeruiz.com.mx/mikevoice/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Calculadora de lectura, escucha y dictado",
+     "item": "https://apps.mikeruiz.com.mx/mikevoice/calculadora/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body class="sub-page">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="umbrella"><div class="wrap"><a href="/">← AppsMike</a><span class="umbrella-note">Una app de AppsMike</span></div></div>
+<header class="subnav">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../assets/img/icon-192.png" alt="" width="32" height="32"><span>MikeVoice</span></a>
+    <nav aria-label="Secciones de MikeVoice">
+      <a href="../transcribir/">Transcribir</a>
+      <a href="../leer-y-escuchar/">Leer y escuchar</a>
+      <a href="../buscar-y-organizar/">Buscar</a>
+      <a href="../privacidad-y-respaldo/">Privacidad y respaldo</a>
+      <a href="../precios/">Precios</a>
+      <a href="../calculadora/" aria-current="page">Calculadora</a>
+      <a href="../preguntas/">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="wrap page">
+    <div class="page-head">
+      <span class="eyebrow">Herramienta gratis</span>
+      <h1>Calculadora de lectura, escucha y dictado</h1>
+      <p class="lead">Estima cuánto dura un texto escuchado o leído, y cuántas palabras salen al hablar unos minutos. Todo se calcula en tu navegador: no se envía ni se guarda nada.</p>
+    </div>
+    <section class="bloque">
+      <h2>Cuánto dura un texto</h2>
+      <form class="calc" data-calc="lectura" novalidate>
+        <label for="c-texto">Pega tu texto (opcional)</label>
+        <textarea id="c-texto" name="texto" rows="4" autocomplete="off"></textarea>
+        <div class="campos">
+          <div><label for="c-palabras">Palabras</label><input id="c-palabras" name="palabras" inputmode="numeric" value="1500"></div>
+          <div><label for="c-vel">Velocidad al escuchar</label><select id="c-vel" name="velocidad"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option><option value="3">3×</option></select></div>
+          <div><label for="c-ritmo">Voz a 1× (palabras/min)</label><input id="c-ritmo" name="ritmo" inputmode="numeric" value="150"></div>
+          <div><label for="c-leer">Tu lectura (palabras/min)</label><input id="c-leer" name="lectura" inputmode="numeric" value="200"></div>
+        </div>
+        <p class="salida" data-out role="status" aria-live="polite">Con JavaScript verás aquí el resultado. Ejemplo: 1,500 palabras a 1.5× son 6 min 40 s.</p>
+      </form>
+    </section>
+    <section class="bloque">
+      <h2>Cuántas palabras salen al dictar</h2>
+      <form class="calc" data-calc="transcripcion" novalidate>
+        <div class="campos">
+          <div><label for="c-min">Minutos hablando</label><input id="c-min" name="minutos" inputmode="decimal" value="5"></div>
+          <div><label for="c-habla">Tu ritmo (palabras/min)</label><input id="c-habla" name="habla" inputmode="numeric" value="130"></div>
+        </div>
+        <p class="salida" data-out role="status" aria-live="polite">Ejemplo: 5 minutos a 130 palabras por minuto son unas 650 palabras.</p>
+      </form>
+    </section>
+    <section class="bloque">
+      <h2>Ejemplo con 1,500 palabras</h2>
+      <div class="tabla-scroll">
+        <table>
+          <caption class="sr-only">Duración de 1,500 palabras a 150 palabras por minuto</caption>
+          <thead><tr><th scope="col">Velocidad</th><th scope="col">Duración</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1×</th><td>10 min</td></tr>
+            <tr><th scope="row">1.25×</th><td>8 min</td></tr>
+            <tr><th scope="row">1.5×</th><td>6 min 40 s</td></tr>
+            <tr><th scope="row">2×</th><td>5 min</td></tr>
+            <tr><th scope="row">3×</th><td>3 min 20 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Los ritmos de 150, 200 y 130 palabras por minuto son supuestos que puedes cambiar, no mediciones de la app. La duración real depende del texto, la voz, las pausas y el idioma. La cuenta de palabras separa por espacios.</p>
+    </section>
+    <p class="relacionadas">Sigue con: <a href="../transcribir/">Transcribir</a> · <a href="../leer-y-escuchar/">Leer y escuchar</a> · <a href="../buscar-y-organizar/">Buscar</a> · <a href="../privacidad-y-respaldo/">Privacidad y respaldo</a> · <a href="../precios/">Precios</a> · <a href="../preguntas/">Preguntas</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../assets/img/icon-192.png" alt="" width="32" height="32"><span>MikeVoice</span></a>
+    <nav class="links" aria-label="Legal y soporte">
+      <a href="../privacidad/">Aviso de privacidad</a>
+      <a href="../terminos/">Términos de uso</a>
+      <a href="/soporte/">Soporte</a>
+      <a href="/">AppsMike</a>
+    </nav>
+    <p>MikeVoice todavía no está en el App Store. Las transcripciones y los resúmenes pueden tener errores; revísalos antes de usarlos.</p>
+    <p>© 2026 AppsMike · Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></p>
+  </div>
+</footer>
+<script src="../js/calc.js" defer></script>
+</body>
+</html>
