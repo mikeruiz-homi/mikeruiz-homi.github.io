@@ -66,3 +66,7 @@
 - [Términos de uso de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/terminos/): términos de MikeFrames; su landing aún no se publica.
 
 - Preguntas frecuentes: https://apps.mikeruiz.com.mx/preguntas/
+
+- https://apps.mikeruiz.com.mx/mikecash/comparativa/
+- https://apps.mikeruiz.com.mx/mikecash/calculadora/
+- https://apps.mikeruiz.com.mx/mikecash/preguntas/
