@@ -20,3 +20,6 @@ body.originals .callout { line-height: 1.7; }
   body.originals .actions { gap: 14px; }
   body.originals .actions .btn { flex: 1 1 auto; justify-content: center; }
 }
+/* Distancia texto principal -> botones (captura Mike 2026-12-12). */
+body.originals .page-head .lead { margin-bottom: 30px; }
+body.originals .page-head .actions { margin-top: 40px; }
