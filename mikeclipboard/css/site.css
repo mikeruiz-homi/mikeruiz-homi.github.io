@@ -358,3 +358,9 @@ section { padding: 48px 0; }
 .legal-page footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 12px; }
 .legal-page footer .links a { color: var(--text); text-decoration: none; font-weight: 600; }
 @media (max-width: 640px) { .legal h1 { font-size: 34px; } }
+
+.pro-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--icon); color: var(--icon); vertical-align: middle; }
+
+/* El menú de cinco enlaces se desliza en pantallas angostas en vez de ensanchar la página. */
+@media (max-width: 720px) { .nav .wrap { flex-wrap: wrap; } .nav-links { max-width: 100%; min-width: 0; overflow-x: auto; white-space: nowrap; } }
+.price-card .btn { white-space: normal; text-align: center; height: auto; min-height: 48px; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; font-size: 15px; }

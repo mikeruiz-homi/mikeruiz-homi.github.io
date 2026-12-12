@@ -1,0 +1,29 @@
+/* Páginas de apoyo: usa los tokens de site.css. */
+.pagina { max-width: 860px; margin: 0 auto; padding-top: 40px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 34px; }
+.pagina h1 { font-size: clamp(32px, 7vw, 46px); line-height: 1.08; }
+.pagina h2 { font-size: 24px; margin-bottom: 12px; }
+.pagina p, .pagina li { line-height: 1.65; color: var(--text-2); }
+.pagina ul, .pagina ol { padding-left: 22px; display: grid; gap: 8px; }
+.pagina a { color: var(--action); }
+.pagina .lead { margin-top: 14px; font-size: 18px; }
+.menu { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.menu a { min-height: 44px; display: inline-flex; align-items: center; }
+.menu a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.tabla { overflow-x: auto; }
+.tabla table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabla th, .tabla td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+.pagina figure { margin: 0 auto; max-width: 280px; text-align: center; }
+.pagina figure img { width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--border); }
+.pagina figcaption { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+.herramienta { display: grid; gap: 14px; border: 1px solid var(--border); background: var(--surface); border-radius: 20px; padding: 20px; }
+.herramienta label { display: grid; gap: 6px; font-weight: 600; }
+.herramienta label.casilla { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.herramienta select, .herramienta input[type="number"] { font: inherit; min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 0 12px; width: 100%; }
+.herramienta output { display: block; border-top: 1px solid var(--border); padding-top: 14px; }
+.herramienta output strong { display: block; font-size: 24px; color: var(--success); }
+.herramienta output strong[data-ok="false"] { color: var(--danger); }
+.pagina details { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; }
+.pagina summary { cursor: pointer; padding: 14px 16px; font-weight: 600; min-height: 44px; }
+.pagina details p { padding: 0 16px 16px; }
+.pagina .pie-pagina { border-top: 1px solid var(--border); padding-top: 18px; font-size: 14px; }
+.pagina section { padding: 0; border: 0; }

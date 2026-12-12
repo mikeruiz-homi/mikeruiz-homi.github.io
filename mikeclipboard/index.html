@@ -48,7 +48,7 @@
       "operatingSystem": "iOS 17 o posterior",
       "inLanguage": "es-MX",
       "image": "https://apps.mikeruiz.com.mx/mikeclipboard/assets/img/icon-512.png",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-12",
       "publisher": {
         "@id": "https://apps.mikeruiz.com.mx/#org"
       }
@@ -78,7 +78,7 @@
           "name": "¿Qué es MikeClipboard?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MikeClipboard es una app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio. Tiene historial con búsqueda, tableros, textos fijados y sincronización opcional con tu Mac."
+            "text": "MikeClipboard es una app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio. El teclado y la sincronización con tu Mac son parte de Pro."
           }
         },
         {
@@ -91,10 +91,18 @@
         },
         {
           "@type": "Question",
+          "name": "¿Guarda lo que copio aunque no abra la app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. iOS no deja leer el portapapeles en segundo plano: MikeClipboard captura al abrir la app, con el botón Capturar o cuando aparece su teclado. El teclado es parte de Pro."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Cómo activo el teclado?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Ajustes de iOS, entra a General, Teclado, Teclados, toca Agregar nuevo teclado y elige MikeClipboard. Para cambiar a él, mantén presionado el globo del teclado."
+            "text": "Con Pro, en Ajustes de iOS entra a General, Teclado, Teclados, toca Añadir nuevo teclado y elige MikeClipboard. Para cambiar a él, mantén presionado el globo del teclado."
           }
         },
         {
@@ -102,15 +110,7 @@
           "name": "¿Tengo que dar Acceso total al teclado?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No es obligatorio. Sin Acceso total, el teclado de MikeClipboard pega tus textos fijados; con él, además, puede pegar lo último que copiaste y leer tu historial."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Necesito una Mac?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. MikeClipboard funciona solo en tu iPhone. Si usas MikeClipboard en tu Mac, puedes emparejarla para mandar clips entre las dos por Tailscale."
+            "text": "No es obligatorio. Sin Acceso total el teclado pega tus textos fijados; con él, además, muestra tu historial, pega lo último que copiaste y puede sincronizar."
           }
         },
         {
@@ -118,7 +118,15 @@
           "name": "¿Qué sale de mi iPhone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Por defecto, solo las vistas previas de enlaces, que consultan el sitio de cada enlace que copias y puedes apagar. Si emparejas una Mac, tus clips también viajan a ella por tu red de Tailscale."
+            "text": "Con Pro, las vistas previas consultan el sitio de cada enlace que copias y puedes apagarlas; si emparejas una Mac, tus clips viajan a ella por tu red de Tailscale. Además, el mensaje de «Tu opinión» llega a nuestro servicio solo si tú lo envías."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes empezar gratis: últimos 10 copiados, OCR, 3 tableros y 10 textos fijados dentro de la app, sin teclado. Pro cuesta $39 MXN/mes con compromiso de 12 meses ($468 MXN en total), $349 MXN/año con 1 mes de prueba o $49 MXN/mes sin compromiso. Lifetime cuesta $799 MXN en un solo pago."
           }
         },
         {
@@ -131,18 +139,10 @@
         },
         {
           "@type": "Question",
-          "name": "¿Está para Android o iPad?",
+          "name": "¿Está para Android?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MikeClipboard es una app para iPhone con iOS 17 o posterior; por ahora no hay versión para Android."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuánto cuesta?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Puedes empezar gratis en MikeClipboard con 30 días de historial, 3 tableros y el teclado con tus textos fijados. Pro cuesta $39 MXN/mes con compromiso de 12 meses ($468 MXN en total), $349 MXN/año por adelantado o $49 MXN/mes sin compromiso, y Lifetime cuesta $799 MXN una sola vez. Si cancelas, tu historial gratis ya guardado no se borra."
+            "text": "No. MikeClipboard es una app para iPhone con iOS 17 o posterior, y todavía no está en el App Store."
           }
         }
       ]
@@ -216,7 +216,7 @@
           <ol class="flujo">
             <li><span><b>Copias</b> algo en cualquier app: texto, un enlace o una imagen.</span></li>
             <li><span>Abres MikeClipboard o tocas <b>Capturar</b>, y queda en tu historial.</span></li>
-            <li><span>Lo <b>pegas</b> desde el teclado de MikeClipboard, en la app que estés usando.</span></li>
+            <li><span>Lo <b>vuelves a copiar</b> desde la app o, con Pro, lo pegas desde el teclado de MikeClipboard.</span></li>
           </ol>
           <span class="flujo-pie">iOS no deja que una app lea el portapapeles en segundo plano, por eso la captura ocurre al abrir la app, con el botón o desde el teclado.</span>
         </div>
@@ -231,7 +231,7 @@
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tu historial vive en tu iPhone</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin analíticas ni rastreo</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Teclado con tus textos fijados</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Teclado propio con Pro</li>
       </ul>
     </div>
   </section>
@@ -255,7 +255,7 @@
           <h3>Y ahora está pensada para…</h3>
           <p>Para quien vive saltando entre dispositivos y apps, copiando y pegando todo el día, tomando capturas para compartir errores o ideas y necesitando el texto al instante.</p>
           <p>Para quien no quiere perder nada entre el teléfono, la computadora y sus apps, y quiere tenerlo a la mano para mandarlo después. Lo que copias no se pierde y lo pegas sin salirte de donde estás. Tu historial vive en tu iPhone, sin cuenta.</p>
-          <p class="origen-nota"><strong>Un asterisco importante:</strong> en iPhone, Apple no deja que una app guarde lo que copias en segundo plano. Sin el teclado, copias y abres la app para que lo guarde; si no la abres, no se guarda. Con el teclado activo, basta con que aparezca para que lo que copiaste entre a tu historial. Es una regla de Apple, y el teclado es la forma de guardarlo al momento.</p>
+          <p class="origen-nota"><strong>Un asterisco importante:</strong> en iPhone, Apple no deja que una app guarde lo que copias en segundo plano. Sin el teclado, copias y abres la app para que lo guarde; si no la abres, no se guarda. Con el teclado activo (Pro, con Acceso total), basta con que aparezca para que lo que copiaste entre a tu historial. Es una regla de Apple, y el teclado es la forma de guardarlo al momento.</p>
         </div>
       </div>
       <p class="origen-cierre">Si te identificaste con estas líneas, probablemente MikeClipboard está hecha para ti. No es una app para todos: es para quien vive esto.</p>
@@ -269,7 +269,8 @@
         <span class="eyebrow">Historial</span>
         <h2 class="h2">Todo lo que copias, <span class="grad">en un solo lugar.</span></h2>
         <p class="lead">Texto, enlaces e imágenes quedan guardados con su fecha. Busca por texto, por el texto leído de una imagen, por app o por dirección, y filtra por tipo y por día. Marca tus favoritos para encontrarlos rápido.</p>
-        <p class="lead">La app captura el portapapeles al abrirse (viene activado y lo apagas en Ajustes) o cuando tocas Capturar.</p>
+        <p class="lead">La app captura el portapapeles al abrirse (viene activado y lo apagas en Ajustes) o cuando tocas Capturar. Gratis muestra los últimos 10 copiados.</p>
+        <p class="lead"><a href="historial-y-ocr/">Cómo funcionan el historial y el OCR</a> · <a href="que-se-guarda/">¿Se guarda lo que copié?</a></p>
       </div>
       <div class="col-visual reveal">
         <div class="demo">
@@ -329,10 +330,11 @@
   <section id="teclado">
     <div class="wrap fila">
       <div class="col-texto reveal">
-        <span class="eyebrow">Teclado</span>
+        <span class="eyebrow">Teclado <span class="pro-tag">Pro</span></span>
         <h2 class="h2">Pega lo tuyo <span class="grad">sin salir de la app.</span></h2>
         <p class="lead">El teclado de MikeClipboard trae cuatro pestañas: Historial, Tableros, Fijados y Atajos. Un toque inserta el texto donde tengas el cursor; con Deshacer y Rehacer corriges si te equivocas.</p>
-        <p class="lead">Tus textos fijados son frases que escribes una vez, hasta 10,000 caracteres cada una, y las ordenas como quieras. Atajos lanza uno de tu app Atajos por su nombre. Y si lo prefieres, cada texto se pega con un Enter al final.</p>
+        <p class="lead">Tus textos fijados son frases que escribes una vez, hasta 10,000 caracteres cada una, y las ordenas como quieras. Atajos lanza uno de tu app Atajos por su nombre. La lupa busca en la pestaña abierta, y cada texto puede pegarse con un Enter al final.</p>
+        <p class="lead"><a href="teclado/">Guía del teclado</a></p>
       </div>
       <div class="col-visual reveal">
         <div class="demo">
@@ -395,10 +397,11 @@
   <section id="mac">
     <div class="wrap fila">
       <div class="col-texto reveal">
-        <span class="eyebrow">Con tu Mac, opcional</span>
+        <span class="eyebrow">Con tu Mac, opcional <span class="pro-tag">Pro</span></span>
         <h2 class="h2">Tu iPhone y tu Mac, <span class="grad">de un clip a otro.</span></h2>
         <p class="lead">Si usas MikeClipboard en tu Mac, los empareja con un enlace y se mandan clips por tu red de Tailscale: texto, imágenes y una cola de envío para cuando no hay conexión. Las imágenes se descargan al abrirlas, si lo dejas así.</p>
-        <p class="lead">Necesitas Tailscale en los dos aparatos; es una app aparte. Sin Mac, el historial, los tableros y el teclado funcionan igual en tu iPhone.</p>
+        <p class="lead">Necesitas Tailscale en los dos aparatos; es una app aparte. Sin Mac, el historial, los tableros y el teclado funcionan en tu iPhone.</p>
+        <p class="lead"><a href="sincronizar-mac/">Guía para conectar tu Mac</a></p>
       </div>
       <div class="col-visual reveal">
         <div class="card mac-card" role="group" aria-label="Cómo se conectan el iPhone y la Mac">
@@ -419,43 +422,46 @@
     <div class="wrap">
       <h2 class="h2 reveal" id="mas">Y además</h2>
       <div class="bento">
-        <article class="tile reveal"><h3>Vista previa de enlaces</h3><p>Al copiar un enlace, la app muestra su título y su imagen. Viene activada y la apagas en Ajustes.</p></article>
-        <article class="tile reveal"><h3>Capturas a Fotos, con nombre</h3><p>Si activas Copiar y Guardar, tus capturas van a un álbum de Fotos con un nombre que sale de su texto, empezando por la fecha.</p></article>
-        <article class="tile reveal"><h3>Enlace de YouTube con el minuto</h3><p>De una captura de un video, la app lee el minuto y te ayuda a encontrar el enlace con ese tiempo.</p></article>
+        <article class="tile reveal"><h3>Vista previa de enlaces <span class="pro-tag">Pro</span></h3><p>Al copiar un enlace, la app muestra su título y su imagen. Viene activada y la apagas en Ajustes.</p></article>
+        <article class="tile reveal"><h3>Capturas a Fotos, con nombre <span class="pro-tag">Pro</span></h3><p>Si activas Copiar y Guardar, tus capturas van a un álbum de Fotos con un nombre que sale de su texto, empezando por la fecha.</p></article>
+        <article class="tile reveal"><h3>Enlace de YouTube con el minuto <span class="pro-tag">Pro</span></h3><p>De una captura de un video, la app lee el minuto y te ayuda a encontrar el enlace con ese tiempo.</p></article>
         <article class="tile reveal"><h3>Notas y favoritos</h3><p>Agrega una nota a cualquier clip, corrige su texto leído y márcalo como favorito.</p></article>
         <article class="tile reveal"><h3>Respaldo de textos fijados</h3><p>Exporta tus textos fijados a un archivo y vuelve a importarlos. El respaldo no incluye tu historial.</p></article>
         <article class="tile reveal"><h3>Compartir y copiar</h3><p>Copia de nuevo un clip al portapapeles, comparte su texto, su texto leído o su enlace, o elimínalo desde su menú.</p></article>
+        <article class="tile reveal"><h3>Atajos de Siri <span class="pro-tag">Pro</span></h3><p>Guardar un texto, obtener el último o buscar en tu historial. No hay widgets.</p></article>
+        <article class="tile reveal"><h3>Acciones de teléfono <span class="pro-tag">Pro</span></h3><p>Si un clip trae un número, puedes marcarlo, guardarlo en contactos o abrir un chat.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- 9 · CAPTURAS (pendientes: al copiar las imágenes reales con estos nombres a assets/img/, la página las toma sola) -->
+  <!-- 9 · CAPTURAS reales del simulador, con datos ficticios -->
   <section id="capturas" aria-labelledby="capturas-h">
     <div class="wrap">
       <h2 class="h2 reveal" id="capturas-h">Así se ve <span class="grad">en tu iPhone.</span></h2>
+      <p class="footnote">Capturas de la app con datos ficticios y Pro activado.</p>
       <div class="galeria">
-        <figure class="captura" data-captura="assets/img/historial.jpg" data-alt="Historial de MikeClipboard con la búsqueda, los filtros por tipo y varios clips de texto, enlaces e imágenes.">
-          <div class="pendiente" role="img" aria-label="Captura pendiente: historial"><b>Captura pendiente</b><code>historial.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+        <figure class="captura">
+          <img src="assets/img/historial.jpg" alt="Historial de MikeClipboard con la búsqueda, los filtros por tipo y varios clips de texto, enlaces e imágenes." width="1179" height="2556" loading="lazy">
           <figcaption>Historial</figcaption>
         </figure>
-        <figure class="captura" data-captura="assets/img/detalle-ocr.jpg" data-alt="Detalle de una imagen en MikeClipboard con el texto leído de la captura, editable, y el campo de nota.">
-          <div class="pendiente" role="img" aria-label="Captura pendiente: detalle con OCR"><b>Captura pendiente</b><code>detalle-ocr.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+        <figure class="captura">
+          <img src="assets/img/detalle-ocr.jpg" alt="Detalle de una imagen en MikeClipboard con el texto leído de la captura, editable, y el campo de nota." width="1179" height="2556" loading="lazy">
           <figcaption>Texto de una captura</figcaption>
         </figure>
-        <figure class="captura" data-captura="assets/img/teclado.jpg" data-alt="Teclado de MikeClipboard abierto en una conversación, con las pestañas Historial, Tableros, Fijados y Atajos.">
-          <div class="pendiente" role="img" aria-label="Captura pendiente: teclado"><b>Captura pendiente</b><code>teclado.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+        <figure class="captura">
+          <img src="assets/img/teclado.jpg" alt="Teclado de MikeClipboard con la pestaña Fijados y tres textos de ejemplo." width="1179" height="2556" loading="lazy">
           <figcaption>Teclado</figcaption>
         </figure>
-        <figure class="captura" data-captura="assets/img/tableros.jpg" data-alt="Pantalla Tableros de MikeClipboard con dos tableros de ejemplo, cada uno con su ícono y su número de elementos.">
-          <div class="pendiente" role="img" aria-label="Captura pendiente: tableros"><b>Captura pendiente</b><code>tableros.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+        <figure class="captura">
+          <img src="assets/img/tableros.jpg" alt="Pantalla Tableros de MikeClipboard con dos tableros de ejemplo, cada uno con su ícono y su número de elementos." width="1179" height="2556" loading="lazy">
           <figcaption>Tableros</figcaption>
         </figure>
-        <figure class="captura" data-captura="assets/img/textos-fijados.jpg" data-alt="Lista de textos fijados de MikeClipboard, ordenables, con el botón para crear un texto nuevo.">
-          <div class="pendiente" role="img" aria-label="Captura pendiente: textos fijados"><b>Captura pendiente</b><code>textos-fijados.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+        <figure class="captura">
+          <img src="assets/img/textos-fijados.jpg" alt="Lista de textos fijados de MikeClipboard, ordenables, con el botón para crear un texto nuevo." width="1179" height="2556" loading="lazy">
           <figcaption>Textos fijados</figcaption>
         </figure>
-        <figure class="captura" data-captura="assets/img/ajustes.jpg" data-alt="Ajustes de MikeClipboard con la captura al abrir, las vistas previas de enlaces y la sincronización con la Mac.">
-          <div class="pendiente" role="img" aria-label="Captura pendiente: ajustes"><b>Captura pendiente</b><code>ajustes.jpg</code><span>1179 × 2556</span><span>iPhone 390 pt</span></div>
+        <figure class="captura">
+          <img src="assets/img/ajustes.jpg" alt="Ajustes de MikeClipboard con la sincronización por Tailscale y un equipo de ejemplo." width="1179" height="2556" loading="lazy">
           <figcaption>Ajustes</figcaption>
         </figure>
       </div>
@@ -474,7 +480,7 @@
         <div class="tile reveal"><h3>Qué sale del iPhone</h3>
           <ul>
             <li>Con tu Mac emparejada, tus clips viajan a ella por tu red de Tailscale.</li>
-            <li>Con las vistas previas activadas, la app consulta los enlaces que copias en el sitio de cada uno; omite direcciones locales y enlaces de inicio de sesión o bancos.</li>
+            <li>Con Pro y las vistas previas activadas, la app consulta los enlaces que copias en el sitio de cada uno; omite direcciones locales y enlaces de inicio de sesión o bancos.</li>
             <li>Si tocas buscar el enlace de YouTube, manda a YouTube un título leído de tu captura.</li>
           </ul>
         </div>
@@ -483,6 +489,7 @@
             <li>Acceso total del teclado, opcional: solo para Pegar último y para leer el historial en el teclado.</li>
             <li>Fotos, solo si activas Copiar y Guardar.</li>
             <li>Red local, para hablar con tu Mac.</li>
+            <li>Contactos, solo si guardas un teléfono; micrófono, solo si grabas un mensaje en «Tu opinión».</li>
           </ul>
         </div>
       </div>
@@ -502,24 +509,25 @@
           <h3 class="plan-name">Gratis</h3>
           <div class="price">$0</div>
           <ul>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Historial de 30 días</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>3 tableros</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Teclado con tus textos fijados</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Últimos 10 copiados</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Texto de tus imágenes (OCR)</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>3 tableros y 10 textos fijados en la app</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sin teclado ni sincronización</span></li>
           </ul>
           <a class="btn btn-secondary" data-cta data-cta-label="Empezar gratis" role="link" aria-disabled="true" tabindex="0" aria-label="Empezar gratis · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
         </article>
         <article class="price-card plan featured reveal" data-plan="pro">
-          <div class="badges"><span class="badge">30 días de prueba gratis</span></div>
+          <div class="badges"><span class="badge">Plan anual: 1 mes de prueba</span></div>
           <h3 class="plan-name">Pro</h3>
           <div class="price">$39 <small>MXN/mes</small></div>
           <p class="commit">Con compromiso de 12 meses · $468 MXN en total · Se cobra cada mes</p>
           <ul>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Historial sin límite de días</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tableros ilimitados</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Todo lo de Gratis</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Teclado en cualquier app</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sincronización con tu Mac</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Historial, tableros y fijados ilimitados</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Atajos de Siri, enlaces, imágenes y más</span></li>
           </ul>
-          <a class="btn" data-cta data-cta-label="Probar Pro 30 días" role="link" aria-disabled="true" tabindex="0" aria-label="Probar Pro 30 días · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
+          <a class="btn" data-cta data-cta-label="Empezar con Pro" role="link" aria-disabled="true" tabindex="0" aria-label="Empezar con Pro · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
           <p class="alt-prices">O <span class="nowrap">$349 MXN/año</span> por adelantado · <span class="nowrap">$49 MXN/mes</span> sin compromiso</p>
         </article>
         <article class="price-card plan reveal" data-plan="lifetime">
@@ -533,7 +541,7 @@
           <a class="btn btn-secondary" data-cta data-cta-label="Comprar Lifetime" role="link" aria-disabled="true" tabindex="0" aria-label="Comprar Lifetime · Muy pronto en el App Store"><span>Muy pronto en el App Store</span></a>
         </article>
       </div>
-      <p class="fine" id="letra-chica">Precios en MXN. La suscripción se cobra a través de Apple y se renueva automáticamente salvo que canceles la renovación. El plan de $39 MXN/mes tiene compromiso de 12 meses ($468 MXN en total) y, si no cancelas la renovación, se renueva por otros 12 meses. La prueba gratis de 30 días es solo en el plan anual. El precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+      <p class="fine" id="letra-chica">Precios en MXN. La suscripción se cobra a través de Apple y se renueva automáticamente salvo que canceles la renovación. El plan de $39 MXN/mes tiene compromiso de 12 meses ($468 MXN en total) y, si no cancelas la renovación, se renueva por otros 12 meses. La prueba de 1 mes es solo en el plan anual, para quien Apple considere elegible. El precio final y las condiciones se confirman en el App Store antes de pagar. <a href="precios/">Comparación completa</a>.</p>
     </div>
   </section>
 
@@ -568,42 +576,43 @@
     <div class="wrap faq">
       <h2 class="h2 reveal">Preguntas frecuentes</h2>
       <details>
-        <summary>¿Qué es MikeClipboard?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>MikeClipboard es una app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio. Tiene historial con búsqueda, tableros, textos fijados y sincronización opcional con tu Mac.</p>
+        <summary>¿Qué es MikeClipboard?</summary>
+        <p>MikeClipboard es una app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio. El teclado y la sincronización con tu Mac son parte de Pro.</p>
       </details>
       <details>
-        <summary>¿Necesito una cuenta?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <summary>¿Necesito una cuenta?</summary>
         <p>No. MikeClipboard no pide cuenta ni registro.</p>
       </details>
       <details>
-        <summary>¿Cómo activo el teclado?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>En Ajustes de iOS, entra a General, Teclado, Teclados, toca Agregar nuevo teclado y elige MikeClipboard. Para cambiar a él, mantén presionado el globo del teclado.</p>
+        <summary>¿Guarda lo que copio aunque no abra la app?</summary>
+        <p>No. iOS no deja leer el portapapeles en segundo plano: MikeClipboard captura al abrir la app, con el botón Capturar o cuando aparece su teclado. El teclado es parte de Pro.</p>
       </details>
       <details>
-        <summary>¿Tengo que dar Acceso total al teclado?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>No es obligatorio. Sin Acceso total, el teclado de MikeClipboard pega tus textos fijados; con él, además, puede pegar lo último que copiaste y leer tu historial.</p>
+        <summary>¿Cómo activo el teclado?</summary>
+        <p>Con Pro, en Ajustes de iOS entra a General, Teclado, Teclados, toca Añadir nuevo teclado y elige MikeClipboard. Para cambiar a él, mantén presionado el globo del teclado.</p>
       </details>
       <details>
-        <summary>¿Necesito una Mac?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>No. MikeClipboard funciona solo en tu iPhone. Si usas MikeClipboard en tu Mac, puedes emparejarla para mandar clips entre las dos por Tailscale.</p>
+        <summary>¿Tengo que dar Acceso total al teclado?</summary>
+        <p>No es obligatorio. Sin Acceso total el teclado pega tus textos fijados; con él, además, muestra tu historial, pega lo último que copiaste y puede sincronizar.</p>
       </details>
       <details>
-        <summary>¿Qué sale de mi iPhone?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Por defecto, solo las vistas previas de enlaces, que consultan el sitio de cada enlace que copias y puedes apagar. Si emparejas una Mac, tus clips también viajan a ella por tu red de Tailscale.</p>
+        <summary>¿Qué sale de mi iPhone?</summary>
+        <p>Con Pro, las vistas previas consultan el sitio de cada enlace que copias y puedes apagarlas; si emparejas una Mac, tus clips viajan a ella por tu red de Tailscale. Además, el mensaje de «Tu opinión» llega a nuestro servicio solo si tú lo envías.</p>
       </details>
       <details>
-        <summary>¿Tiene que ver con Maccy?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <summary>¿Cuánto cuesta?</summary>
+        <p>Puedes empezar gratis: últimos 10 copiados, OCR, 3 tableros y 10 textos fijados dentro de la app, sin teclado. Pro cuesta $39 MXN/mes con compromiso de 12 meses ($468 MXN en total), $349 MXN/año con 1 mes de prueba o $49 MXN/mes sin compromiso. Lifetime cuesta $799 MXN en un solo pago.</p>
+      </details>
+      <details>
+        <summary>¿Tiene que ver con Maccy?</summary>
         <p>La versión para Mac de MikeClipboard está basada en Maccy, un administrador de portapapeles de código abierto con licencia MIT. MikeClipboard no usa su nombre ni su logo como marca.</p>
       </details>
       <details>
-        <summary>¿Está para Android o iPad?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>MikeClipboard es una app para iPhone con iOS 17 o posterior; por ahora no hay versión para Android.</p>
+        <summary>¿Está para Android?</summary>
+        <p>No. MikeClipboard es una app para iPhone con iOS 17 o posterior, y todavía no está en el App Store.</p>
       </details>
-      <details>
-        <summary>¿Cuánto cuesta?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Puedes empezar gratis en MikeClipboard con 30 días de historial, 3 tableros y el teclado con tus textos fijados. Pro cuesta $39 MXN/mes con compromiso de 12 meses ($468 MXN en total), $349 MXN/año por adelantado o $49 MXN/mes sin compromiso, y Lifetime cuesta $799 MXN una sola vez. Si cancelas, tu historial gratis ya guardado no se borra.</p>
-      </details>
-      <p class="actualizado">Actualizado el <time datetime="2026-12-11">11 de diciembre de 2026</time></p>
+      <p><a href="preguntas/">Todas las preguntas</a></p>
+      <p class="actualizado">Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></p>
     </div>
   </section>
 

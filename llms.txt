@@ -68,7 +68,13 @@
 
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de cabeza, con un método y pistas para recordar, qué día de la semana cae una fecha.
 
-- [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone que guarda lo que copias, lee el texto de tus capturas y te deja pegarlo desde un teclado propio con textos fijados y tableros; sincroniza con tu Mac por Tailscale si quieres. Sin cuenta. En desarrollo: aún no está en el App Store.
+- [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone (iOS 17+) que guarda lo que copias, lee el texto de tus capturas y, con Pro, te deja pegarlo desde un teclado propio y mandarlo entre tu iPhone y tu Mac por Tailscale. Sin cuenta. En desarrollo: aún no está en el App Store.
+
+  Precio (MXN): Gratis, los últimos 10 copiados, OCR, 3 tableros y 10 textos fijados dentro de la app, sin teclado. Pro $39 al mes con compromiso de 12 meses ($468 en total), $349 al año con 1 mes de prueba, $49 al mes sin compromiso, o $799 de por vida.
+
+  Qué no hace: no captura el portapapeles en segundo plano (solo al abrir la app, con Capturar, al aparecer su teclado o con un atajo), no tiene widgets ni sincronización por iCloud.
+
+  Guías: [historial y OCR](https://apps.mikeruiz.com.mx/mikeclipboard/historial-y-ocr/), [teclado](https://apps.mikeruiz.com.mx/mikeclipboard/teclado/), [conectar tu Mac](https://apps.mikeruiz.com.mx/mikeclipboard/sincronizar-mac/), [precios](https://apps.mikeruiz.com.mx/mikeclipboard/precios/) y [preguntas](https://apps.mikeruiz.com.mx/mikeclipboard/preguntas/). Herramienta en el navegador: [¿se guarda y lo puedo pegar?](https://apps.mikeruiz.com.mx/mikeclipboard/que-se-guarda/).
 
   - [Privacidad de MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/privacidad/)
   - [Términos de uso de MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/terminos/)
