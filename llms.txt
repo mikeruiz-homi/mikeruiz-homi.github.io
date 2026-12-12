@@ -16,7 +16,10 @@
 
 - [MikeCash](https://apps.mikeruiz.com.mx/mikecash/): app para iPhone que ordena tus tarjetas de crédito de México: cuánto pagar para no generar intereses, cuándo vence cada una y cuál usar hoy.
 
-  Sin cuenta, sin servidor y sin pedir tu banca; importa el PDF de tu estado de cuenta en el iPhone. Aún no está en el App Store.
+  Sin cuenta y sin pedir tu banca; tus datos financieros viven en el iPhone e importa el PDF de tu estado de cuenta en el dispositivo. Solo sale lo que tú mandes en «Tu opinión» (opcional). Aún no está en el App Store.
+
+  - [Privacidad de MikeCash](https://apps.mikeruiz.com.mx/mikecash/privacidad/)
+  - [Términos de uso de MikeCash](https://apps.mikeruiz.com.mx/mikecash/terminos/)
 
   Origen: nació de llevar más de cinco tarjetas de varios bancos, y sus meses sin intereses, en Excels y calendarios; con un pago olvidado que duela, basta.
 
