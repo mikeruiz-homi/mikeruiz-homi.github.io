@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Mesón de Chucho el Roto — Bilingual Menu</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#fff8ec;--ink:#2b1a12;--mut:#7a5c4a;--acc:#a63d1f;--card:#fff;--line:#ecd9c3}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:28px 18px 14px;text-align:center;background:linear-gradient(160deg,#7a2410,#a63d1f);color:#fff}
+header small{letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+h1{margin:6px 0 4px;font-family:Georgia,serif;font-size:30px;line-height:1.15}
+header p{margin:4px 0;opacity:.92;font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.tip{background:#fff3d6;border:1px solid #ecd9a3;border-radius:12px;padding:12px 14px;font-size:14px}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;margin:12px 0;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+h2{font-family:Georgia,serif;color:var(--acc);margin:22px 0 10px;font-size:21px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:9px 0;display:flex;justify-content:space-between;gap:14px}
+.es{font-weight:700;font-size:16px}.en{font-size:15px;margin-top:2px}.desc{color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.4}
+.price{font-weight:800;color:var(--acc);white-space:nowrap}.price small{display:block;color:var(--mut);font-weight:500;font-size:11px;text-align:right}
+.star{color:#c98a00;font-size:12px;font-weight:700;letter-spacing:.04em}
+.phrase{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.phrase b{display:block;margin:8px 0 1px}.phrase span{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:24px 16px 40px;line-height:1.5}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;display:none}
+</style></head><body>
+<header><small>Querétaro, México · Plaza de Armas</small>
+<h1>El Mesón de Chucho el Roto</h1>
+<p>Bilingual Menu / Menú Bilingüe · Culinary Guide / Guía Culinaria</p>
+<p>Av. Luis Pasteur Sur 16, Centro · Open daily 8:00–23:00</p></header>
+<div class="wrap">
+<div class="tip"><b>Ordering tip:</b> each card shows the original <b>Spanish name on top</b> — just point to it or read it to your server. The English translation is right below. Prices in Mexican pesos (MXN), VAT included.</div>
+<input id="q" type="search" placeholder='Search: chicken, steak, lengua, shrimp…'>
+<div class="chips" id="chips"></div>
+<div id="menu"></div>
+<div class="empty" id="empty">No dishes found.<br>Try “chicken”, “steak”, “lengua” or “shrimp”.<br><br><button class="chip" onclick="reset()">Show Full Menu</button></div>
+
+<h2>Useful phrases / Frases útiles</h2>
+<div class="phrase">
+<b>Quisiera esto, por favor.</b><span>I would like this, please. (point at the dish)</span>
+<b>¿Qué me recomienda?</b><span>What do you recommend?</span>
+<b>Sin picante, por favor.</b><span>Not spicy, please.</span>
+<b>Soy alérgico a…</b><span>I am allergic to…</span>
+<b>La cuenta, por favor.</b><span>The check, please.</span>
+<b>¿Aceptan tarjeta?</b><span>Do you accept cards?</span>
+</div>
+
+<h2>Local Glossary / Glosario</h2>
+<div class="phrase">
+<b>Huitlacoche</b><span>Corn mushroom — earthy, smoky, a Mexican delicacy.</span>
+<b>Flor de calabaza</b><span>Squash blossom.</span>
+<b>Rajas</b><span>Roasted poblano pepper strips.</span>
+<b>Escamoles</b><span>Ant larvae, “Mexican caviar”.</span>
+<b>Chapulines</b><span>Toasted grasshoppers, crunchy and tangy.</span>
+<b>Chamorro</b><span>Pork shank, slow-cooked until tender.</span>
+<b>Cecina</b><span>Salted, air-dried beef, grilled thin.</span>
+<b>Lengua</b><span>Beef tongue, very tender.</span>
+<b>Molcajete</b><span>Volcanic-stone mortar; dishes served bubbling in it.</span>
+<b>Cochinita pibil</b><span>Yucatán slow-roasted pork in achiote and sour orange.</span>
+<b>Cabrito</b><span>Young goat, a northern specialty.</span>
+<b>Gorditas de migajas</b><span>Thick corn cakes with pork cracklings — a Querétaro classic.</span>
+</div>
+</div>
+<footer>El Mesón de Chucho el Roto · Los precios incluyen 16% de I.V.A. / Prices include 16% VAT (MXN).<br>
+Reference prices from published menu coverage (Aug 2025) — please confirm at the restaurant.<br>
+Bilingual digital menu guide • Querétaro, México</footer>
+<script>
+const D=[
+["Soups & Creams / Sopas y Cremas","Sopa de Fideos","Noodle Soup","Thin noodles in tomato broth. A gentle start.",95],
+["Soups & Creams / Sopas y Cremas","Sopa de Elote con Rajas","Corn Soup with Poblano Strips","Sweet corn kernels, roasted poblano and Manchego cheese.",110],
+["Soups & Creams / Sopas y Cremas","Crema de Flor de Calabaza","Squash Blossom Cream Soup","Silky cream soup with squash blossom.",125],
+["Soups & Creams / Sopas y Cremas","Sopa de Champiñones","Mushroom Soup","",125],
+["Soups & Creams / Sopas y Cremas","Sopa “Chucho el Roto”","House Soup “Chucho el Roto”","The house recipe: tortilla strips, pork rind, cheese, pasilla chile, avocado and cream.",125,1],
+["Soups & Creams / Sopas y Cremas","Jugo de Carne","Beef Broth","Rich, restorative beef broth.",165],
+["Starters / Para un buen comienzo","Tostada de Camarón","Shrimp Tostada","Crisp tortilla topped with shrimp.",95],
+["Starters / Para un buen comienzo","Molcajete de Guacamole","Guacamole in a Stone Mortar","Made fresh, served in the molcajete.",195],
+["Starters / Para un buen comienzo","Panuchos de Cochinita Pibil (4)","Yucatán Pork Panuchos (4)","Fried tortillas with black beans and cochinita pork, red onion and habanero.",165],
+["Starters / Para un buen comienzo","Tacos del Mesón (4)","House Tacos (4)","",248],
+["Starters / Para un buen comienzo","Tacos Placeros","Market-Style Tacos","",220],
+["Starters / Para un buen comienzo","Tacos de Lechón","Roast Suckling Pig Tacos","",295],
+["Starters / Para un buen comienzo","Tacos de Cabrito al Vapor (4)","Steamed Goat Tacos (4)","",290],
+["Starters / Para un buen comienzo","Chapulines Arrieros","Toasted Grasshoppers","Crunchy, tangy, with guacamole. Adventurous but classic.",235],
+["Starters / Para un buen comienzo","Escamoles Dorados (100 g)","Golden Ant Larvae (100 g)","“Mexican caviar”, sautéed. A rare delicacy.",485],
+["Starters / Para un buen comienzo","Carpaccio de Salmón","Salmon Carpaccio","",260],
+["Starters / Para un buen comienzo","Chicharrón de Rib Eye","Crispy Rib Eye Bites","",450],
+["Salads / Ensaladas","Ensalada Carambada","Carambada Salad","Fine lettuces, Roquefort, apple, candied walnut, balsamic dressing.",195],
+["Salads / Ensaladas","Ensalada del Chef","Chef's Salad","Lettuce, ham, panela and Manchego cheese, bacon, chicken, Thousand Island.",198],
+["Salads / Ensaladas","Ensalada de Espinacas","Spinach Salad","With bacon and chopped walnut.",180],
+["Salads / Ensaladas","Ensalada César","Caesar Salad","Mustard vinaigrette and Parmesan flakes.",195],
+["Pastas","Fideo Seco","Dry Noodles","Toasted noodles in tomato sauce, Mexican style.",158],
+["Pastas","Espaguetti al Pesto con Camarones","Spaghetti Pesto with Shrimp","",258],
+["Pastas","Lasaña a la Boloñesa","Beef Lasagna","",245],
+["Specialties / Especialidades","Enchiladas Queretanas (4)","Querétaro Enchiladas (4)","Corn tortillas dipped in chile sauce, filled with chicken or fresh cheese, with potatoes, rajas, chorizo and cream. The local classic.",255,1],
+["Specialties / Especialidades","Tostadas de “La Chata” (3)","“La Chata” Tostadas (3)","",145],
+["Specialties / Especialidades","Chamorro en su Jugo","Pork Shank in its Juices","Slow-cooked, fall-off-the-bone.",330,1],
+["Specialties / Especialidades","Crepas de Huitlacoche (3)","Corn Mushroom Crêpes (3)","With cream and fresh cheese.",260],
+["Specialties / Especialidades","Enfrijoladas (4)","Black Bean Enchiladas (4)","Tortillas in black bean sauce with cheese and cream.",195],
+["Specialties / Especialidades","Lengua al Gusto","Beef Tongue, Your Way","Very tender; ask for it in green sauce.",460],
+["Specialties / Especialidades","Costilla de Cerdo en Salsa de Guayaba","Pork Rib in Guava Sauce","Sweet and savory.",345],
+["Specialties / Especialidades","Sábana Charra","Charra-Style Beef Sheet","Thin beef with beans, cheese, cream and pork rind in three-chile sauce.",428],
+["The Grill / La Parrilla","Cabrería (400 g)","Cabrería Steak (400 g)","Imported-quality cut, with French fries.",640],
+["The Grill / La Parrilla","Carne Vacío Sterling Silver (400 g)","Sterling Silver Flank Steak (400 g)","With French fries.",690],
+["The Grill / La Parrilla","Picaña (600 g)","Picanha (600 g)","Brazilian-style sirloin cap, great to share.",830],
+["The Grill / La Parrilla","Medallones “Plaza de Armas”","“Plaza de Armas” Medallions","Beef medallions, house style.",445],
+["The Grill / La Parrilla","Filete Carambada","Carambada Fillet","",460],
+["The Grill / La Parrilla","Cecina a la Sierra","Mountain-Style Cecina","Salted dried beef with grilled nopal cactus.",290],
+["Desserts / Postres","Postres de la casa","House Desserts","Ask your server for today's desserts.",115]
+];
+let cat="All";
+const cats=["All",...new Set(D.map(d=>d[0]))];
+const chips=document.getElementById('chips');
+function drawChips(){chips.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c.replace(/'/g,"\\'")}';drawChips();draw()">${c}</button>`).join('')}
+function reset(){cat="All";document.getElementById('q').value="";drawChips();draw()}
+function draw(){
+ const q=document.getElementById('q').value.toLowerCase().trim();
+ const rows=D.filter(d=>(cat==="All"||d[0]===cat)&&(!q||(d[1]+" "+d[2]+" "+d[3]).toLowerCase().includes(q)));
+ let html="",last="";
+ for(const d of rows){ if(d[0]!==last){html+=`<h2>${d[0]}</h2>`;last=d[0]}
+  html+=`<div class="card"><div>${d[5]?'<div class="star">★ HOUSE FAVORITE</div>':''}<div class="es">${d[1]}</div><div class="en">${d[2]}</div>${d[3]?`<div class="desc">${d[3]}</div>`:''}</div><div class="price">$${d[4]}<small>MXN</small></div></div>`}
+ document.getElementById('menu').innerHTML=html;
+ document.getElementById('empty').style.display=rows.length?"none":"block";
+}
+document.getElementById('q').addEventListener('input',draw);
+drawChips();draw();
+</script></body></html>
