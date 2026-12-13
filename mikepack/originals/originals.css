@@ -41,3 +41,7 @@ body.originals .av-listo-inline { margin-top: 14px; padding: 14px; border-radius
 /* Logo app presentadora junto a mención (Mike 2026-12-12). */
 body.originals .app-logo { width: 22px; height: 22px; border-radius: 6px; vertical-align: -5px; margin-right: 8px; object-fit: cover; flex: none; }
 body.originals .btn .app-logo { vertical-align: middle; }
+body.originals { overflow-x: hidden; }
+body.originals .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+body.originals .tile .btn, body.originals .aviso-inline button { height: auto; min-height: 52px; padding-top: 12px; padding-bottom: 12px; }
+body.originals main > .aviso-inline { width: min(680px, calc(100% - 40px)); margin: 40px auto; box-sizing: border-box; }
