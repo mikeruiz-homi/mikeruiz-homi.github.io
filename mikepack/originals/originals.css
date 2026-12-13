@@ -37,3 +37,7 @@ body.originals .aviso-inline button { box-sizing: border-box; width: 100%; max-w
 body.originals .aviso-inline .av-estado { margin: 0; font-size: .92rem; line-height: 1.5; }
 body.originals .aviso-inline .av-mal { color: #ff9d9d; }
 body.originals .av-listo-inline { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid rgba(163,230,53,.5); line-height: 1.55; }
+
+/* Logo app presentadora junto a mención (Mike 2026-12-12). */
+body.originals .app-logo { width: 22px; height: 22px; border-radius: 6px; vertical-align: -5px; margin-right: 8px; object-fit: cover; flex: none; }
+body.originals .btn .app-logo { vertical-align: middle; }
