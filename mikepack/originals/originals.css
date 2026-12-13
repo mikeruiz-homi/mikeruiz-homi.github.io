@@ -45,3 +45,6 @@ body.originals { overflow-x: hidden; }
 body.originals .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 body.originals .tile .btn, body.originals .aviso-inline button { height: auto; min-height: 52px; padding-top: 12px; padding-bottom: 12px; }
 body.originals main > .aviso-inline { width: min(680px, calc(100% - 40px)); margin: 40px auto; box-sizing: border-box; }
+body.originals .tile .eyebrow, body.originals .tile h3, body.originals .tile p { white-space: normal; overflow-wrap: break-word; max-width: 100%; }
+body.originals .eyebrow .app-logo { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+body.originals img { max-width: 100%; }
