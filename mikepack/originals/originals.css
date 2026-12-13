@@ -48,3 +48,5 @@ body.originals main > .aviso-inline { width: min(680px, calc(100% - 40px)); marg
 body.originals .tile .eyebrow, body.originals .tile h3, body.originals .tile p { white-space: normal; overflow-wrap: break-word; max-width: 100%; }
 body.originals .eyebrow .app-logo { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
 body.originals img { max-width: 100%; }
+body.originals .cards, body.originals .tile, body.originals .aviso-inline, body.originals .aviso-inline label, body.originals .aviso-inline input { min-width: 0; }
+@media (max-width: 640px) { body.originals .cards { grid-template-columns: minmax(0, 1fr); } }
