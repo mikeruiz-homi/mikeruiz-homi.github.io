@@ -96,7 +96,7 @@
     const t = document.createElement("strong");
     t.textContent = nombre ? "Listo, " + nombre.split(/\s+/)[0] + "." : "Listo.";
     const p = document.createElement("p");
-    p.textContent = "Te escribimos en cuanto esté en el App Store.";
+    p.textContent = "Te escribiremos con las novedades de MikeFecha.";
     caja.append(t, p);
     form.replaceWith(caja);
     caja.focus();

@@ -4,7 +4,7 @@ document.documentElement.classList.add("js");
 /* ===== CONFIGURACIÓN: lo único que hay que llenar antes de publicar ===== */
 // TODO(App Store): URL real de la ficha, p. ej. "https://apps.apple.com/mx/app/mikefecha/idXXXXXXXXXX".
 // Mientras esté vacía, los botones se quedan como vienen en el HTML: «Muy pronto en el App Store», sin link.
-const APP_STORE_URL = "";
+const APP_STORE_URL = "https://apps.apple.com/mx/app/mikefecha/id6845657174";
 const CTA_CON_LINK = "Descárgala en el App Store";
 /* ======================================================================= */
 

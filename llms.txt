@@ -1,6 +1,6 @@
 # AppsMike
 
-> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Cada app nace de una necesidad propia: quienes hacemos AppsMike somos sus primeros usuarios y las seguimos mejorando con el uso. MikeVoice ya está publicada en el App Store (desde el 13 de diciembre de 2026); EKA está en proceso de publicación y las demás vienen en camino, una por una.
+> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Cada app nace de una necesidad propia: quienes hacemos AppsMike somos sus primeros usuarios y las seguimos mejorando con el uso. MikeVoice, MikeFecha y MikeFrames ya están publicadas en el App Store (desde el 13 de diciembre de 2026); EKA está en proceso de publicación y las demás vienen en camino, una por una.
 
 ## Apps
 
@@ -70,7 +70,7 @@
 
   Origen: nació de escuchar más de diez horas a la semana de videos largos de negocios, inteligencia artificial y desarrollo personal, y de perder el punto exacto al manejar.
 
-- [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099 con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos.
+- [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099 con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos. Ya disponible en el App Store: https://apps.apple.com/mx/app/mikefecha/id6845657174 (gratis, con desbloqueo único de $99 MXN).
 
   Precio (MXN): gratis la primera lección y 5 fechas al día; método completo con desbloqueo único de $99.
 
@@ -99,7 +99,7 @@
 
   Origen: nació de vivir pasando información entre dispositivos y apps, donde un solo copiar y pegar pierde lo anterior; luego vinieron el OCR para sacar el texto de las capturas y un teclado propio para pegar lo copiado antes.
 
-- [MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/): app para iPhone y iPad (iOS/iPadOS 17+) que saca cuadros de un video cada cierto intervalo; en cada cuadro anotas qué cambiar y exportas la lista con el tiempo exacto. No edita el video ni detecta sola qué está mal. Importa videos de Fotos o Archivos, no desde un enlace.
+- [MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/): app para iPhone y iPad (iOS/iPadOS 17+) que saca cuadros de un video cada cierto intervalo; en cada cuadro anotas qué cambiar y exportas la lista con el tiempo exacto. No edita el video ni detecta sola qué está mal. Importa videos de Fotos o Archivos, no desde un enlace. Ya disponible en el App Store: https://apps.apple.com/mx/app/mikeframes/id6846445753 (gratis, con desbloqueo único de $299 MXN).
 
   Precio (MXN): Gratis, 1 revisión de hasta 30 cuadros y PDF de hasta 10 correcciones con marca. Desbloqueo completo, $299 en un solo pago: sin topes, ZIP, Markdown, texto, prompt para Claude, notas de voz y un atajo de Siri.
 
