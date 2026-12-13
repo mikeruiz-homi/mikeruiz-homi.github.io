@@ -1,9 +1,8 @@
 /* MikeVoice · página pública v1. Sin trackers, sin dependencias. */
 
 /* ===== CONFIGURACIÓN: lo único que hay que llenar antes de publicar ===== */
-// TODO(App Store): URL real de la ficha, p. ej. "https://apps.apple.com/mx/app/mikevoice/idXXXXXXXXXX".
-// Mientras esté vacía, los botones dicen «Muy pronto en el App Store» y no llevan a ningún lado.
-const APP_STORE_URL = "";
+// Ficha pública verificada el 2026-12-13 (MikeVoice 1.0, primera app publicada).
+const APP_STORE_URL = "https://apps.apple.com/mx/app/mikevoice/id6842021893";
 
 // Privacidad y términos viven en esta landing (privacidad/ y terminos/, rutas fijas en el HTML).
 const LINKS = {
@@ -17,8 +16,7 @@ document.documentElement.classList.add("js");
 
 (function () {
   // --- CTA ---
-  // El HTML ya trae el estado «sin link»: «Muy pronto en el App Store», sin href, aria-disabled,
-  // y la nota «Empieza gratis · Para iPhone · Estamos por publicarla». Así lo lee también quien no ejecuta JS.
+  // El HTML ya trae los enlaces reales a la ficha; este bloque los normaliza con sus etiquetas.
   // Con APP_STORE_URL, cada [data-cta] se vuelve link real:
   //   · en tarjetas de plan, con su data-cta-label («Empezar gratis», «Probar Pro 1 mes», «Comprar Lifetime»);
   //   · hero y cierre (con ícono de Apple): «Descargar MikeVoice»;

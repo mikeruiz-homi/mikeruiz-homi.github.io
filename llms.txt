@@ -1,6 +1,6 @@
 # AppsMike
 
-> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Cada app nace de una necesidad propia: quienes hacemos AppsMike somos sus primeros usuarios y las seguimos mejorando con el uso. EKA está en proceso de publicación; las demás vienen en camino, una por una.
+> AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Cada app nace de una necesidad propia: quienes hacemos AppsMike somos sus primeros usuarios y las seguimos mejorando con el uso. MikeVoice ya está publicada en el App Store (desde el 13 de diciembre de 2026); EKA está en proceso de publicación y las demás vienen en camino, una por una.
 
 ## Apps
 
@@ -33,7 +33,7 @@
 
   Origen: nació de llevar más de cinco tarjetas de varios bancos, y sus meses sin intereses, en Excels y calendarios; con un pago olvidado que duela, basta.
 
-- [MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/): app para iPhone que transcribe notas de voz en el teléfono y lee textos en voz alta, en español o inglés. Sin cuenta y sin subir el audio. iOS 17 o posterior. Todavía no está publicada en el App Store.
+- [MikeVoice](https://apps.mikeruiz.com.mx/mikevoice/): app para iPhone que transcribe notas de voz en el teléfono y lee textos en voz alta, en español o inglés. Sin cuenta y sin subir el audio. iOS 17 o posterior. Ya disponible en el App Store: https://apps.apple.com/mx/app/mikevoice/id6842021893 (gratis, con compras dentro de la app).
 
   Precio (MXN): Gratis, 10 notas de voz, 10 lecturas guardadas, 3 escuchas sin guardar al día y un idioma. Pro $499 al año con 1 mes de prueba, $49 al mes con compromiso de 12 meses ($588 en total), $69 al mes sin compromiso o $899 de por vida. Pro agrega resúmenes, búsqueda, PDF/ePub, vista palabra por palabra, compartir, respaldo y atajos de Siri.
 
