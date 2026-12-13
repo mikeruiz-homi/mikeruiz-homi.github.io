@@ -50,3 +50,25 @@ body.originals .eyebrow .app-logo { width: 18px; height: 18px; vertical-align: -
 body.originals img { max-width: 100%; }
 body.originals .cards, body.originals .tile, body.originals .aviso-inline, body.originals .aviso-inline label, body.originals .aviso-inline input { min-width: 0; }
 @media (max-width: 640px) { body.originals .cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* Logo inseparable + formulario en tarjeta (Mike 2026-12-12, 2a correccion). */
+body.originals .app-mencion { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; vertical-align: baseline; }
+body.originals .app-logo { border-radius: 24%; margin-right: 0; }
+body.originals .eyebrow .app-mencion { gap: 6px; }
+body.originals .btn .app-mencion { gap: 10px; }
+body.originals .aviso-inline { box-sizing: border-box; }
+body.originals .aviso-inline .av-titulo { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+body.originals .aviso-inline input[type="text"], body.originals .aviso-inline input[type="email"] { background: rgba(0,0,0,.35); color: #fff; }
+body.originals .aviso-inline input::placeholder { color: rgba(255,255,255,.45); }
+body.originals .wrap.page > .aviso-inline { max-width: 680px; margin: 48px 0 16px; padding: 26px; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: rgba(255,255,255,.04); gap: 16px; }
+body.originals .tile .aviso-inline { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); gap: 12px; }
+@media (min-width: 640px) {
+  body.originals .wrap.page > .aviso-inline { grid-template-columns: 1fr 1fr; }
+  body.originals .wrap.page > .aviso-inline .av-titulo,
+  body.originals .wrap.page > .aviso-inline .av-check,
+  body.originals .wrap.page > .aviso-inline button,
+  body.originals .wrap.page > .aviso-inline .av-estado { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  body.originals .wrap.page > .aviso-inline { padding: 20px; margin-top: 36px; }
+}
