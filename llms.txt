@@ -137,3 +137,4 @@
   - [lee-en-el-coche](https://apps.mikeruiz.com.mx/mikepack/originals/lee-en-el-coche/)
   - [preguntas-imposibles-de-ninos](https://apps.mikeruiz.com.mx/mikepack/originals/preguntas-imposibles-de-ninos/)
   - [radar-5-trucos-semana-4](https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos-semana-4/)
+  - [el-negocio-de-que-la-ia-te-recomiende](https://apps.mikeruiz.com.mx/mikepack/originals/el-negocio-de-que-la-ia-te-recomiende/)
