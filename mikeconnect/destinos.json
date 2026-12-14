@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "destinos": [
+    {
+      "destinoId": "mikepack",
+      "nombre": "MikePack",
+      "tiposQueAcepta": [
+        "video",
+        "link"
+      ],
+      "camposQueNecesita": [
+        "url"
+      ],
+      "mecanismo": "compartir",
+      "falta": "Agregar el grupo group.com.mruiz.appsmike y el receptor MikeConnect en su siguiente versión. No registra esquema URL hoy."
+    },
+    {
+      "destinoId": "mikecash",
+      "nombre": "MikeCash",
+      "tiposQueAcepta": [
+        "comprobante",
+        "estado-cuenta",
+        "promocion-tarjeta"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "app-group"
+    },
+    {
+      "destinoId": "seguros",
+      "nombre": "Seguros (MikeCash)",
+      "tiposQueAcepta": [
+        "poliza"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "app-group"
+    },
+    {
+      "destinoId": "mikeshots",
+      "nombre": "Baúl / MikeShots",
+      "tiposQueAcepta": [
+        "captura-social",
+        "idea"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "cola-exportable",
+      "falta": "Vive fuera del iPhone (baúl/Luna): importar el paquete y devolver acuses."
+    },
+    {
+      "destinoId": "mikevoice",
+      "nombre": "MikeVoice",
+      "tiposQueAcepta": [
+        "audio",
+        "texto-lectura"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "app-group"
+    },
+    {
+      "destinoId": "mikeclipboard",
+      "nombre": "MikeClipboard",
+      "tiposQueAcepta": [
+        "texto-copiado"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "compartir",
+      "falta": "Agregar el grupo group.com.mruiz.appsmike y el receptor MikeConnect en su siguiente versión. El proyecto usa dos equipos de firma; confirmar cuál."
+    },
+    {
+      "destinoId": "mikepeople",
+      "nombre": "MikePeople",
+      "tiposQueAcepta": [
+        "persona"
+      ],
+      "camposQueNecesita": [
+        "texto"
+      ],
+      "mecanismo": "app-group",
+      "falta": "Llega cuando tengas la versión de MikePeople que ya recibe (aún sin publicar)."
+    },
+    {
+      "destinoId": "mikewifi",
+      "nombre": "MikeWiFi",
+      "tiposQueAcepta": [
+        "wifi",
+        "lugar",
+        "medicion"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "compartir",
+      "falta": "Agregar el grupo group.com.mruiz.appsmike y el receptor MikeConnect en su siguiente versión."
+    },
+    {
+      "destinoId": "ventas-facebook",
+      "nombre": "Control de Ventas Facebook",
+      "tiposQueAcepta": [
+        "venta-marketplace"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "cola-exportable",
+      "falta": "Vive fuera del iPhone: falta importador del paquete y acuse."
+    },
+    {
+      "destinoId": "alma-mia",
+      "nombre": "Alma Mía",
+      "tiposQueAcepta": [
+        "venta-bazar"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "cola-exportable",
+      "falta": "Vive fuera del iPhone: falta importador del paquete y acuse."
+    },
+    {
+      "destinoId": "ficheros",
+      "nombre": "Ficheros",
+      "tiposQueAcepta": [
+        "pasaje-sebastian"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "asistida",
+      "falta": "Falta definir cómo recibe Ficheros."
+    },
+    {
+      "destinoId": "mikeframes",
+      "nombre": "MikeFrames",
+      "tiposQueAcepta": [
+        "cuadro-video"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "compartir",
+      "falta": "Agregar el grupo group.com.mruiz.appsmike y el receptor MikeConnect en su siguiente versión. Confirmar equipo de firma (com.mikeapps.MikeFrames)."
+    },
+    {
+      "destinoId": "seguimiento",
+      "nombre": "Seguimiento",
+      "tiposQueAcepta": [
+        "compromiso"
+      ],
+      "camposQueNecesita": [],
+      "mecanismo": "interna"
+    },
+    {
+      "destinoId": "por-decidir",
+      "nombre": "Por decidir",
+      "tiposQueAcepta": [],
+      "camposQueNecesita": [],
+      "mecanismo": "interna"
+    }
+  ]
+}
