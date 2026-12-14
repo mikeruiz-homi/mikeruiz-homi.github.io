@@ -110,6 +110,12 @@
   - [Privacidad de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/privacidad/)
   - [Términos de uso de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/terminos/)
 
+- [Super Mamá](https://apps.mikeruiz.com.mx/supermama/): app para iPhone (iOS 17+), la descarga mental de mamá: rutinas con responsable confirmado, choques de calendario, cumpleaños, fiestas, viajes, documentos y emergencias de sus hijos en un solo lugar. Muy pronto en el App Store, aún no está publicada. La versión 1.0 será gratis e incluye hasta 2 hijos, sin compras dentro de la app; Super Mamá Pro llega pronto, todavía sin precio publicado. Sin cuenta, sin rastreo y sin recopilar datos: la información se guarda en el iPhone.
+
+  - [Privacidad de Super Mamá](https://apps.mikeruiz.com.mx/supermama/privacidad/)
+  - [Términos de uso de Super Mamá](https://apps.mikeruiz.com.mx/supermama/terminos/)
+  - [Preguntas de Super Mamá](https://apps.mikeruiz.com.mx/supermama/preguntas/)
+
 ## Ayuda
 
 - [Privacidad](https://apps.mikeruiz.com.mx/privacidad/): qué puede salir del iPhone, app por app.
