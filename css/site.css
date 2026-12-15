@@ -216,6 +216,7 @@ html:not(.js) .js-only { display: none !important; }
 .pie nav { display: flex; flex-direction: column; gap: 10px; }
 .pie nav.apps { flex: 0 1 180px; }
 .pie nav.legal { flex: 0 1 220px; }
+.pie nav.redes { flex: 0 1 260px; }
 .pie-tit { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .pie nav a { color: var(--text-soft); font-size: 15px; text-decoration: none; min-height: 28px; display: flex; align-items: center; }
 .pie nav a:hover { color: #FFFFFF; }
