@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AppsMike · Apps para iPhone sin cuenta</title>
-<meta name="description" content="MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard y MikeFrames: apps para iPhone que no piden cuenta y guardan tus datos en tu teléfono.">
+<meta name="description" content="MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard, MikeFrames y Super Mamá: apps para iPhone que no piden cuenta y guardan tus datos en tu teléfono.">
 <link rel="canonical" href="https://apps.mikeruiz.com.mx/">
 <meta name="theme-color" content="#0C0C0F">
 <meta property="og:type" content="website">
@@ -12,14 +12,14 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://apps.mikeruiz.com.mx/">
 <meta property="og:title" content="AppsMike · Apps para iPhone sin cuenta">
-<meta property="og:description" content="MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard y MikeFrames: apps para iPhone que no piden cuenta y guardan tus datos en tu teléfono.">
+<meta property="og:description" content="MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard, MikeFrames y Super Mamá: apps para iPhone que no piden cuenta y guardan tus datos en tu teléfono.">
 <meta property="og:image" content="https://apps.mikeruiz.com.mx/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AppsMike: apps para iPhone que hacen una cosa y no te piden cuenta.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AppsMike · Apps para iPhone sin cuenta">
-<meta name="twitter:description" content="MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard y MikeFrames: apps para iPhone que no piden cuenta y guardan tus datos en tu teléfono.">
+<meta name="twitter:description" content="MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard, MikeFrames y Super Mamá: apps para iPhone que no piden cuenta y guardan tus datos en tu teléfono.">
 <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/assets/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
@@ -32,49 +32,289 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://apps.mikeruiz.com.mx/#org",
-      "name": "AppsMike",
-      "url": "https://apps.mikeruiz.com.mx/",
-      "logo": "https://apps.mikeruiz.com.mx/assets/logo-512.png",
-      "sameAs": ["https://www.instagram.com/appsmikeruiz/", "https://www.youtube.com/@appsmikeruiz", "https://www.instagram.com/mikecash.appsmike/", "https://www.instagram.com/mikepack.appsmike/"],
-      "description": "AppsMike hace apps para iPhone que no piden cuenta y guardan tus datos en el teléfono. Cada app nace de una necesidad propia: somos sus primeros usuarios y las seguimos mejorando."
+      "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz",
+      "@type": "Person",
+      "alternateName": "Mike Ruiz",
+      "brand": {
+        "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+      },
+      "jobTitle": "Desarrollador de apps para iPhone",
+      "name": "Miguel Ángel Ruiz Castillo",
+      "nationality": "MX",
+      "sameAs": [
+        "https://www.instagram.com/appsmikeruiz/",
+        "https://www.youtube.com/@appsmikeruiz"
+      ],
+      "url": "https://apps.mikeruiz.com.mx/"
     },
     {
+      "@id": "https://apps.mikeruiz.com.mx/#appsmike",
+      "@type": "Brand",
+      "alternateName": [
+        "Mike Apps",
+        "Apps Mike Ruiz"
+      ],
+      "description": "AppsMike es la marca de apps para iPhone de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México. Sus apps hacen una cosa, no piden cuenta y guardan tus datos en tu teléfono.",
+      "founder": {
+        "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+      },
+      "name": "AppsMike",
+      "sameAs": [
+        "https://www.instagram.com/appsmikeruiz/",
+        "https://www.youtube.com/@appsmikeruiz"
+      ],
+      "slogan": "Apps para iPhone que hacen una cosa y no te piden cuenta.",
+      "url": "https://apps.mikeruiz.com.mx/",
+      "logo": "https://apps.mikeruiz.com.mx/assets/logo-512.png"
+    },
+    {
+      "@id": "https://apps.mikeruiz.com.mx/#website",
       "@type": "WebSite",
-      "@id": "https://apps.mikeruiz.com.mx/#web",
-      "name": "AppsMike",
-      "url": "https://apps.mikeruiz.com.mx/",
+      "author": {
+        "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+      },
       "inLanguage": "es-MX",
-      "dateModified": "2026-12-13",
-      "publisher": { "@id": "https://apps.mikeruiz.com.mx/#org" }
+      "name": "AppsMike",
+      "publisher": {
+        "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+      },
+      "url": "https://apps.mikeruiz.com.mx/",
+      "dateModified": "2026-12-15"
     },
     {
+      "@id": "https://apps.mikeruiz.com.mx/#catalogo",
       "@type": "ItemList",
-      "name": "Apps de AppsMike",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "MikeCash", "url": "https://apps.mikeruiz.com.mx/mikecash/" },
-        { "@type": "ListItem", "position": 2, "name": "MikeVoice", "url": "https://apps.mikeruiz.com.mx/mikevoice/" },
-        { "@type": "ListItem", "position": 3, "name": "MikePack", "url": "https://apps.mikeruiz.com.mx/mikepack/" },
-        { "@type": "ListItem", "position": 4, "name": "EKA", "url": "https://apps.mikeruiz.com.mx/eka/" },
-        { "@type": "ListItem", "position": 5, "name": "MikeFecha", "url": "https://apps.mikeruiz.com.mx/mikefecha/" },
-        { "@type": "ListItem", "position": 6, "name": "MikeClipboard", "url": "https://apps.mikeruiz.com.mx/mikeclipboard/" },
-        { "@type": "ListItem", "position": 7, "name": "MikeFrames", "url": "https://apps.mikeruiz.com.mx/mikeframes/" }
-      ]
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "MobileApplication",
+            "applicationCategory": "FinanceApplication",
+            "author": {
+              "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+            },
+            "description": "Ordena tarjetas de crédito de México: cuánto pagar, cuándo pagarlo y qué tarjeta usar hoy, desde estados de cuenta en PDF, foto o Atajo. No se conecta a tu banca, no pide contraseñas ni códigos, no presta dinero y no da asesoría financiera.",
+            "name": "MikeCash",
+            "operatingSystem": "iOS",
+            "publisher": {
+              "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+            },
+            "url": "https://apps.mikeruiz.com.mx/mikecash/"
+          },
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "MobileApplication",
+            "applicationCategory": "UtilitiesApplication",
+            "author": {
+              "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+            },
+            "description": "Habla y queda escrito: transcripción local en el iPhone, sin internet. También lee en voz alta textos, PDF y ePub.",
+            "installUrl": "https://apps.apple.com/mx/app/id6842021893",
+            "name": "MikeVoice",
+            "operatingSystem": "iOS",
+            "publisher": {
+              "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+            },
+            "url": "https://apps.mikeruiz.com.mx/mikevoice/"
+          },
+          "position": 2
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "MobileApplication",
+            "applicationCategory": "MultimediaApplication",
+            "author": {
+              "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+            },
+            "description": "Escucha contenido largo en audio por capítulos, con el fragmento exacto a un toque y sin internet. Reproduce packs ya hechos; no crea packs ni resume videos.",
+            "name": "MikePack",
+            "operatingSystem": "iOS",
+            "publisher": {
+              "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+            },
+            "url": "https://apps.mikeruiz.com.mx/mikepack/"
+          },
+          "position": 3
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "MobileApplication",
+            "applicationCategory": "EducationalApplication",
+            "author": {
+              "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+            },
+            "description": "Juego de cartas para niños de 3 a 8 años: animales, profesiones, países, estados de México e idiomas, todo dicho en voz alta y sin internet.",
+            "name": "EKA",
+            "operatingSystem": "iOS",
+            "publisher": {
+              "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+            },
+            "url": "https://apps.mikeruiz.com.mx/eka/"
+          },
+          "position": 4
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "MobileApplication",
+            "applicationCategory": "EducationalApplication",
+            "author": {
+              "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+            },
+            "description": "Entrena calcular de cabeza el día de la semana de cualquier fecha, con mnemotecnias en español.",
+            "installUrl": "https://apps.apple.com/mx/app/id6845657174",
+            "name": "MikeFecha",
+            "operatingSystem": "iOS",
+            "publisher": {
+              "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+            },
+            "url": "https://apps.mikeruiz.com.mx/mikefecha/"
+          },
+          "position": 5
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "MobileApplication",
+            "applicationCategory": "UtilitiesApplication",
+            "author": {
+              "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+            },
+            "description": "Guarda lo que copias en el iPhone y lo pega desde su teclado; OCR de imágenes.",
+            "name": "MikeClipboard",
+            "operatingSystem": "iOS",
+            "publisher": {
+              "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+            },
+            "url": "https://apps.mikeruiz.com.mx/mikeclipboard/"
+          },
+          "position": 6
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "MobileApplication",
+            "applicationCategory": "MultimediaApplication",
+            "author": {
+              "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+            },
+            "description": "Saca cuadros de un video con timecode, comentario de qué cambiar y estado; exporta lista, prompt y PDF.",
+            "installUrl": "https://apps.apple.com/mx/app/id6846445753",
+            "name": "MikeFrames",
+            "operatingSystem": "iOS",
+            "publisher": {
+              "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+            },
+            "url": "https://apps.mikeruiz.com.mx/mikeframes/"
+          },
+          "position": 7
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "MobileApplication",
+            "applicationCategory": "LifestyleApplication",
+            "author": {
+              "@id": "https://apps.mikeruiz.com.mx/#mike-ruiz"
+            },
+            "description": "La descarga mental de mamá: rutinas, choques de calendario y emergencias de sus hijos en un solo lugar, con responsable confirmado. Gratis para 2 hijos.",
+            "name": "Super Mamá",
+            "operatingSystem": "iOS",
+            "publisher": {
+              "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+            },
+            "url": "https://apps.mikeruiz.com.mx/supermama/"
+          },
+          "position": 8
+        }
+      ],
+      "name": "Catálogo de apps de AppsMike",
+      "numberOfItems": 8
     },
     {
       "@type": "FAQPage",
       "@id": "https://apps.mikeruiz.com.mx/#faq",
-      "publisher": { "@id": "https://apps.mikeruiz.com.mx/#org" },
+      "publisher": {
+        "@id": "https://apps.mikeruiz.com.mx/#appsmike"
+      },
       "mainEntity": [
-        { "@type": "Question", "name": "¿Qué es AppsMike?", "acceptedAnswer": { "@type": "Answer", "text": "AppsMike hace apps para iPhone: MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard y MikeFrames. Ninguna pide cuenta y todas guardan tus datos en el teléfono." } },
-        { "@type": "Question", "name": "¿Quién hace estas apps y por qué?", "acceptedAnswer": { "@type": "Answer", "text": "Las hace AppsMike, y somos los primeros usuarios de cada una. Todas nacieron de una necesidad nuestra; las usamos y las seguimos mejorando." } },
-        { "@type": "Question", "name": "¿Las apps ya están en el App Store?", "acceptedAnswer": { "@type": "Answer", "text": "MikeVoice, MikeFecha y MikeFrames ya están en el App Store desde el 13 de diciembre de 2026. Las demás siguen en proceso de publicación; cuando cada una se publique, su botón llevará directo a su ficha del App Store." } },
-        { "@type": "Question", "name": "¿Necesito crear una cuenta?", "acceptedAnswer": { "@type": "Answer", "text": "No. Ninguna app pide registro, correo ni contraseña. Abres la app y empiezas." } },
-        { "@type": "Question", "name": "¿Dónde se guardan mis datos?", "acceptedAnswer": { "@type": "Answer", "text": "En tu iPhone. Arriba, en Privacidad, está lo único que cada app puede conectar a internet." } },
-        { "@type": "Question", "name": "¿Una compra sirve para todas las apps?", "acceptedAnswer": { "@type": "Answer", "text": "No. Cada app tiene sus propios planes, que se explican en su página." } },
-        { "@type": "Question", "name": "¿Hay versión para Android?", "acceptedAnswer": { "@type": "Answer", "text": "No. Por ahora son solo para iPhone; EKA y MikePack también funcionan en iPad." } },
-        { "@type": "Question", "name": "¿Cómo pido ayuda?", "acceptedAnswer": { "@type": "Answer", "text": "En Soporte eliges la app, cuentas qué pasó y nos escribes por correo." } }
+        {
+          "@type": "Question",
+          "name": "¿Qué es AppsMike?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AppsMike es la marca de apps para iPhone de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México. Sus apps hacen una cosa, no piden cuenta y guardan tus datos en tu teléfono. Su catálogo tiene ocho apps: MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard, MikeFrames y Super Mamá."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Quién hace estas apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las hace Miguel Ángel Ruiz Castillo, conocido como Mike Ruiz. En el App Store aparece como desarrollador con su nombre completo. Cada app nació de un problema real suyo y él es su primer usuario: «Hay quienes sueñan con publicar libros. Yo soñaba con publicar mis propias apps.»"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántas apps tiene AppsMike y cuáles ya se pueden descargar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ocho en el catálogo. Al 15 de diciembre de 2026 ya están en el App Store MikeVoice, MikeFecha y MikeFrames. MikeCash, MikePack, EKA, MikeClipboard y Super Mamá están en proceso de publicación en Apple."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿AppsMike es lo mismo que Mike Apps o Apps Mike Ruiz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí: es la misma marca. El nombre oficial es AppsMike y su sitio es apps.mikeruiz.com.mx."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito crear una cuenta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ninguna app pide registro, correo ni contraseña. Abres la app y empiezas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde se guardan mis datos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En tu iPhone. Arriba, en Privacidad, está lo único que cada app puede conectar a internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Una compra sirve para todas las apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cada app tiene sus propios planes, que se explican en su página."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay versión para Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Por ahora son solo para iPhone; EKA y MikePack también funcionan en iPad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo pido ayuda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Soporte eliges la app, cuentas qué pasó y nos escribes por correo."
+          }
+        }
       ]
     }
   ]
@@ -112,7 +352,7 @@
     <div class="hero-text">
       <span class="eyebrow">AppsMike · apps para iPhone</span>
       <h1 class="h1">Apps para iPhone que hacen una cosa <span class="muted">y no te piden cuenta.</span></h1>
-      <p class="lead">AppsMike hace siete apps para iPhone: ordenan tus tarjetas, pasan tu voz a texto, ponen audio por capítulos, juegan con los más chicos, entrenan fechas de cabeza, guardan lo que copias y sacan cuadros de tus videos. Lo que guardas se queda en tu teléfono.</p>
+      <p class="lead">AppsMike hace ocho apps para iPhone: ordenan tus tarjetas, pasan tu voz a texto, ponen audio por capítulos, juegan con los más chicos, entrenan fechas de cabeza, guardan lo que copias, sacan cuadros de tus videos y le bajan la carga mental a mamá. Las hace Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México, y es su primer usuario. Lo que guardas se queda en tu teléfono.</p>
       <div class="btns">
         <a class="btn btn-p" href="#apps">Ver las apps
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -167,7 +407,7 @@
     <div class="sec-head">
       <span class="eyebrow">Catálogo</span>
       <h2 class="h2" id="apps-tit">Las apps</h2>
-      <p class="sub">MikeVoice, MikeFecha y MikeFrames ya están en el App Store; EKA está en proceso de publicación y las demás vienen en camino, una por una.</p>
+      <p class="sub">Al 15 de diciembre de 2026, MikeVoice, MikeFecha y MikeFrames ya están en el App Store. MikeCash, MikePack, EKA, MikeClipboard y Super Mamá están en proceso de publicación en Apple.</p>
     </div>
     <div class="controles js-only">
       <div class="filtros" role="group" aria-label="Filtrar por tema">
@@ -183,13 +423,13 @@
         <input id="buscar" class="campo" type="search" placeholder="Nombre o tema" autocomplete="off" aria-controls="lista-apps">
       </div>
     </div>
-    <p class="conteo" aria-live="polite" data-conteo>7 apps</p>
+    <p class="conteo" aria-live="polite" data-conteo>8 apps</p>
 
     <div class="rejilla" id="lista-apps">
       <article class="tarjeta" data-app="mikecash" data-cats="dinero" data-claves="dinero tarjetas">
         <div class="t-cab">
           <img src="assets/apps/mikecash-56.webp" srcset="assets/apps/mikecash-56.webp 1x, assets/apps/mikecash-112.webp 2x" loading="lazy" decoding="async" alt="Ícono de MikeCash" width="56" height="56">
-          <div><h3>MikeCash</h3><span class="chip chip-note">Muy pronto en el App Store</span></div>
+          <div><h3>MikeCash</h3><span class="chip chip-note">En proceso de publicación</span></div>
         </div>
         <p class="t-promesa">Sabe cuánto pagar, cuándo pagarlo y qué tarjeta usar hoy.</p>
         <p class="t-desc">Tus tarjetas de crédito de México. Entra por PDF, foto o Atajo. Sin dar tu banca ni tus claves.</p>
@@ -209,7 +449,7 @@
       <article class="tarjeta" data-app="mikepack" data-cats="voz aprender" data-claves="voz audio notas aprender">
         <div class="t-cab">
           <img src="assets/apps/mikepack-56.webp" srcset="assets/apps/mikepack-56.webp 1x, assets/apps/mikepack-112.webp 2x" loading="lazy" decoding="async" alt="Ícono de MikePack" width="56" height="56">
-          <div><h3>MikePack</h3><span class="chip chip-note">Muy pronto en el App Store</span></div>
+          <div><h3>MikePack</h3><span class="chip chip-note">En proceso de publicación</span></div>
         </div>
         <p class="t-promesa">Escucha por capítulos y quédate con lo que importa.</p>
         <p class="t-desc">Un video largo, convertido en audio por capítulos, con el fragmento exacto a un toque. Importas packs ya hechos: la app no los crea ni resume videos.</p>
@@ -239,7 +479,7 @@
       <article class="tarjeta" data-app="mikeclipboard" data-cats="productividad" data-claves="portapapeles copiar pegar teclado productividad">
         <div class="t-cab">
           <img src="assets/apps/mikeclipboard-56.webp" srcset="assets/apps/mikeclipboard-56.webp 1x, assets/apps/mikeclipboard-112.webp 2x" loading="lazy" decoding="async" alt="Ícono de MikeClipboard" width="56" height="56">
-          <div><h3>MikeClipboard</h3><span class="chip">En desarrollo</span></div>
+          <div><h3>MikeClipboard</h3><span class="chip chip-note">En proceso de publicación</span></div>
         </div>
         <p class="t-promesa">Lo que copias, siempre a la mano.</p>
         <p class="t-desc">Guarda lo que copias. Con Pro, pégalo desde su teclado y sincroniza con tu Mac de forma privada.</p>
@@ -259,7 +499,7 @@
       <article class="tarjeta" data-app="supermama" data-cats="productividad ninos" data-claves="mama hijos familia rutinas calendario cumpleanos productividad">
         <div class="t-cab">
           <img src="assets/apps/supermama-56.webp" srcset="assets/apps/supermama-56.webp 1x, assets/apps/supermama-112.webp 2x" loading="lazy" decoding="async" alt="Ícono de Super Mamá" width="56" height="56">
-          <div><h3>Super Mamá</h3><span class="chip chip-note">Muy pronto en App Store</span></div>
+          <div><h3>Super Mamá</h3><span class="chip chip-note">En proceso de publicación</span></div>
         </div>
         <p class="t-promesa">O está aquí, o no está.</p>
         <p class="t-desc">La descarga mental de mamá: rutinas, choques de calendario y emergencias de tus hijos en un solo lugar, con responsable confirmado. Gratis para 2 hijos; Pro llega pronto.</p>
@@ -295,6 +535,7 @@
           <tr><th scope="row">MikeFecha</th><td>Nada: tu práctica se guarda en el iPhone.</td></tr>
           <tr><th scope="row">MikeClipboard</th><td>Con Pro, las vistas previas de enlaces (se pueden apagar) y, si emparejas tu Mac, los clips que se sincronizan con ella de forma privada. «Tu opinión», solo si tú la envías.</td></tr>
           <tr><th scope="row">MikeFrames</th><td>Solo lo que tú exportes y el mensaje opcional de «Tu opinión».</td></tr>
+          <tr><th scope="row">Super Mamá</th><td>Nada por su cuenta: no hace llamadas de red propias y tus datos se guardan en tu iPhone. Solo sale lo que tú compartas. <a href="/supermama/privacidad/">Ver su privacidad</a>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -335,9 +576,10 @@
       <h2 class="h2" id="faq-tit">Lo que suelen preguntar</h2>
     </div>
     <div class="faq">
-      <details><summary>¿Qué es AppsMike?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>AppsMike hace apps para iPhone: MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard y MikeFrames. Ninguna pide cuenta y todas guardan tus datos en el teléfono.</p></details>
-      <details><summary>¿Quién hace estas apps y por qué?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Las hace AppsMike, y somos los primeros usuarios de cada una. Todas nacieron de una necesidad nuestra; las usamos y las seguimos mejorando.</p></details>
-      <details><summary>¿Las apps ya están en el App Store?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>MikeVoice, MikeFecha y MikeFrames ya están en el App Store desde el 13 de diciembre de 2026. Las demás siguen en proceso de publicación; cuando cada una se publique, su botón llevará directo a su ficha del App Store.</p></details>
+      <details><summary>¿Qué es AppsMike?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>AppsMike es la marca de apps para iPhone de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México. Sus apps hacen una cosa, no piden cuenta y guardan tus datos en tu teléfono. Su catálogo tiene ocho apps: MikeCash, MikeVoice, MikePack, EKA, MikeFecha, MikeClipboard, MikeFrames y Super Mamá.</p></details>
+      <details><summary>¿Quién hace estas apps?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Las hace Miguel Ángel Ruiz Castillo, conocido como Mike Ruiz. En el App Store aparece como desarrollador con su nombre completo. Cada app nació de un problema real suyo y él es su primer usuario: «Hay quienes sueñan con publicar libros. Yo soñaba con publicar mis propias apps.»</p></details>
+      <details><summary>¿Cuántas apps tiene AppsMike y cuáles ya se pueden descargar?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Ocho en el catálogo. Al 15 de diciembre de 2026 ya están en el App Store MikeVoice, MikeFecha y MikeFrames. MikeCash, MikePack, EKA, MikeClipboard y Super Mamá están en proceso de publicación en Apple.</p></details>
+      <details><summary>¿AppsMike es lo mismo que Mike Apps o Apps Mike Ruiz?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Sí: es la misma marca. El nombre oficial es AppsMike y su sitio es apps.mikeruiz.com.mx.</p></details>
       <details><summary>¿Necesito crear una cuenta?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>No. Ninguna app pide registro, correo ni contraseña. Abres la app y empiezas.</p></details>
       <details><summary>¿Dónde se guardan mis datos?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>En tu iPhone. Arriba, en Privacidad, está lo único que cada app puede conectar a internet.</p></details>
       <details><summary>¿Una compra sirve para todas las apps?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8892" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>No. Cada app tiene sus propios planes, que se explican en su página.</p></details>
@@ -404,7 +646,7 @@
     <div class="pie-legal">
       <p>MikeVoice, MikeFecha y MikeFrames ya están publicadas en el App Store; las demás apps siguen en camino. Las capturas, nombres y cifras de estas páginas son ejemplos ilustrativos.</p>
       <p>iPhone, iPad y App Store son marcas registradas de Apple Inc. © 2026 AppsMike.</p>
-      <p>Actualizado el <time datetime="2026-12-13">13 de diciembre de 2026</time>.</p>
+      <p>Actualizado el <time datetime="2026-12-15">15 de diciembre de 2026</time>.</p>
     </div>
   </div>
 </footer>
