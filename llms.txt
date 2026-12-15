@@ -123,6 +123,10 @@
   - [Privacidad de Super Papá](https://apps.mikeruiz.com.mx/superpapa/privacidad/)
   - [Términos de uso de Super Papá](https://apps.mikeruiz.com.mx/superpapa/terminos/)
   - [Preguntas de Super Papá](https://apps.mikeruiz.com.mx/superpapa/preguntas/)
+- [Super Familia](https://apps.mikeruiz.com.mx/superfamilia/): Super Mamá y Super Papá juntas, dos capas una familia. Super Mamá ya disponible gratis en App Store para 2 hijos; Super Papá en construcción («Muy pronto»). Ella asigna, cae en su Hoy, él confirma «yo voy» y queda responsable confirmado; Nuestra Memoria, mandados con evidencia, modo pregunta A/B/Ninguna, viajes, servicios y documentos con custodia. Comunicación entre las dos apps y emergencias gratis siempre; sin Pro individual, un solo Pro familiar precio café ($49 MXN/mes con compromiso, $69 sin compromiso, $499/año con mes gratis) cubre las dos; lifetime edición fundadora solo primeras 100 Super Familias.
+  - [Privacidad de Super Familia](https://apps.mikeruiz.com.mx/superfamilia/privacidad/)
+  - [Términos de uso de Super Familia](https://apps.mikeruiz.com.mx/superfamilia/terminos/)
+  - [Preguntas de Super Familia](https://apps.mikeruiz.com.mx/superfamilia/preguntas/)
 
 ## Ayuda
 
