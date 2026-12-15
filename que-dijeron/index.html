@@ -257,6 +257,27 @@ textarea{resize:vertical; min-height:74px; line-height:1.45}
 .foot{margin-top:26px; text-align:center; color:rgba(185,214,201,.75); font-size:13px; line-height:1.6}
 .center{text-align:center}
 .mt{margin-top:22px}
+body.homirent{--pine:#484848;--pine2:#3d3d3d;--ink:#242424;--gold:#ff5a5f;--gold2:#ff9a9e;
+  --red:#e0484d;--red2:#ff5a5f;--cream:#fff9f7;--mut:#d9d9d9;--line:rgba(255,249,247,.18);
+  --a:#ff5a5f;--b:#5ec8e6;--lime:#ff9a9e;
+  background:radial-gradient(1100px 600px at 85% -10%, rgba(255,90,95,.28), transparent 60%),
+    radial-gradient(900px 700px at -10% 110%, rgba(255,90,95,.14), transparent 60%),
+    linear-gradient(180deg,#4a4a4a 0%, #383838 45%, #242424 100%)}
+body.homirent .snow{display:none}
+body.homirent .mark{background:linear-gradient(145deg,#ff5a5f,#d93a3f);color:#fff;border-color:rgba(255,255,255,.25)}
+body.homirent .btn-gold{background:linear-gradient(180deg,#ff7a7e,#ff5a5f);color:#fff;box-shadow:0 16px 36px rgba(255,90,95,.32)}
+body.homirent .seg button[aria-pressed=true]{background:#ff5a5f;border-color:#ff5a5f;color:#fff;box-shadow:0 12px 28px rgba(255,90,95,.3)}
+body.homirent .tile.revealed{background:linear-gradient(180deg,#ffffff,#ffe6e6);color:#484848;border-color:#ff5a5f}
+body.homirent .tile.revealed .n{background:rgba(72,72,72,.12);color:#484848}
+body.homirent .tile.revealed .p{color:#d93a3f}
+body.homirent .buzzer.a{background:radial-gradient(120% 140% at 50% 0%, #ff9a9e, #ff5a5f 60%, #d93a3f);color:#fff;
+  box-shadow:0 22px 44px rgba(255,90,95,.3), inset 0 -8px 0 rgba(0,0,0,.18)}
+body.homirent .famA input{border-color:rgba(255,90,95,.65)}
+body.homirent .team.turn{border-color:#ff5a5f;box-shadow:0 0 0 2px rgba(255,90,95,.4),0 12px 30px rgba(0,0,0,.3)}
+body.homirent .banner.turn{background:rgba(255,90,95,.16);border-color:rgba(255,90,95,.55);color:#ffe6e6}
+body.homirent .app[aria-pressed=true]{border-color:#ff5a5f;background:rgba(255,90,95,.14);box-shadow:0 16px 36px rgba(255,90,95,.24)}
+body.homirent .success .big-check{background:linear-gradient(180deg,#ff9a9e,#ff5a5f);color:#fff;box-shadow:0 20px 44px rgba(255,90,95,.32)}
+.brand p a,.foot a{color:var(--gold2);font-weight:800}
 html[data-hatch-target="tv"] .wrap{max-width:960px; padding:28px 52px 24px}
 html[data-hatch-target="tv"] .foot{display:none}
 html[data-hatch-target="tv"] .top{padding:0 0 10px; gap:14px}
@@ -287,6 +308,22 @@ html[data-hatch-target="tv"] .strikes span{width:38px;height:38px;font-size:22px
 html[data-hatch-target="tv"] .faceq .qq{font-size:36px}
 html[data-hatch-target="tv"] .buzzer{padding:22px 12px}
 html[data-hatch-target="tv"] button:focus-visible{outline:4px solid #fff; outline-offset:3px}
+html[data-hatch-target="tv"] .wrap{padding:30px 56px 12px}
+html[data-hatch-target="tv"] .top{padding-bottom:6px}
+html[data-hatch-target="tv"] .mark{width:32px;height:32px;font-size:19px}
+html[data-hatch-target="tv"] .brand h1{font-size:20px}
+html[data-hatch-target="tv"] .iconbtn{padding:6px 12px;font-size:13px;min-height:36px}
+html[data-hatch-target="tv"] .card{padding:10px 20px}
+html[data-hatch-target="tv"] h2.big{font-size:23px;margin-bottom:6px}
+html[data-hatch-target="tv"] .field{margin-bottom:6px}
+html[data-hatch-target="tv"] label.f{font-size:12px;margin-bottom:3px}
+html[data-hatch-target="tv"] .seg{gap:6px}
+html[data-hatch-target="tv"] .seg button{padding:7px 8px;font-size:14px;min-height:38px}
+html[data-hatch-target="tv"] input[type=text],html[data-hatch-target="tv"] input[type=email]{padding:7px 12px;font-size:14px}
+html[data-hatch-target="tv"] textarea{min-height:34px;padding:7px 12px;font-size:14px}
+html[data-hatch-target="tv"] .grid2{gap:10px}
+html[data-hatch-target="tv"] .btn{padding:10px 24px;font-size:15px}
+html[data-hatch-target="tv"] .mt{margin-top:10px}
 </style>
 </head>
 <body>
@@ -294,17 +331,17 @@ html[data-hatch-target="tv"] button:focus-visible{outline:4px solid #fff; outlin
 <div class="xflash" id="xflash" aria-hidden="true"><span>✕</span></div>
 <div class="wrap">
   <header class="top">
-    <div class="mark" aria-hidden="true">M</div>
+    <div class="mark" id="brandMark" aria-hidden="true">M</div>
     <div class="brand">
-      <h1><span class="q">¿Qué dijeron?</span> Navidad AppsMike</h1>
-      <p>El concurso de las dos familias · AppsMike</p>
+      <h1 id="brandTitle"><span class="q">¿Qué dijeron?</span> Navidad AppsMike</h1>
+      <p id="brandSub">El concurso de los dos equipos · AppsMike</p>
     </div>
     <div class="sp"></div>
     <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true">🔊 Sonido</button>
   </header>
   <div id="scorebar"></div>
   <main id="app" aria-live="polite"></main>
-  <p class="foot">Puntos editoriales estimados: se calibran con las respuestas reales de Stories.<br>
+  <p class="foot" id="footNote">Puntos editoriales estimados: se calibran con las respuestas reales de Stories.<br>
   Juega en la TV o en el celular · apps.mikeruiz.com.mx/que-dijeron/</p>
 </div>
 <script>
@@ -330,6 +367,26 @@ var BANCO=[
 {id:"fam-02",cat:"Familia",q:"Algo que la abuela siempre te ofrece",a:[["Comida",40],["Un cafecito",22],["Dinero a escondidas",18],["Un dulce",12],["Un suéter",8]]},
 {id:"fam-03",cat:"Familia",q:"El tema que siempre sale en la sobremesa",a:[["Anécdotas de antes",30],["Fútbol",22],["Política",18],["Quién se va a casar",16],["El trabajo",14]]}
 ];
+var BANCO_HOMIRENT=[
+{id:"hom-01",cat:"Huésped",q:"¿Qué es lo que más olvida un huésped al salir?",a:[["El cargador del celular", 34], ["Ropa en el clóset", 20], ["Artículos del baño", 18], ["La llave o tarjeta de acceso", 14], ["Comida en el refri", 14]]},
+{id:"hom-02",cat:"Huésped",q:"¿Cuál es la solicitud más recurrente de un huésped?",a:[["La clave del WiFi", 36], ["Entrar antes (early check-in)", 22], ["Salir más tarde (late check-out)", 18], ["Más toallas", 14], ["Dónde estacionar", 10]]},
+{id:"hom-03",cat:"Reserva",q:"¿Qué hace que un cliente reserve un hospedaje?",a:[["El precio", 30], ["La ubicación", 26], ["Las fotos", 18], ["Las reseñas", 16], ["Que acepte mascota", 10]]},
+{id:"hom-04",cat:"Viajes",q:"Algo que nunca falta en la maleta de un viajero",a:[["Cargador", 32], ["Cepillo de dientes", 24], ["Ropa extra", 18], ["Medicinas", 14], ["Audífonos", 12]]},
+{id:"hom-05",cat:"Hospedaje",q:"Lo primero que revisa un huésped al llegar",a:[["El WiFi", 30], ["La cama", 24], ["El baño", 20], ["El aire acondicionado", 16], ["La vista", 10]]},
+{id:"hom-06",cat:"Viajes",q:"Un motivo para viajar a Querétaro",a:[["Trabajo", 34], ["Visitar familia", 24], ["Turismo", 20], ["Un evento o boda", 14], ["Estudiar", 8]]},
+{id:"hom-07",cat:"Huésped",q:"¿Qué pregunta hace todo huésped antes de reservar?",a:[["¿Hay estacionamiento?", 28], ["¿Aceptan mascota?", 24], ["¿A qué hora es el check-in?", 20], ["¿Hay WiFi rápido?", 18], ["¿Puedo pagar al llegar?", 10]]},
+{id:"hom-08",cat:"Hospedaje",q:"Algo que arruina una estancia",a:[["Ruido de vecinos", 28], ["WiFi lento", 24], ["Agua fría en la regadera", 20], ["Cama incómoda", 16], ["Check-in complicado", 12]]},
+{id:"hom-09",cat:"Viajes",q:"Lo que más se busca en un departamento amueblado",a:[["Cocina equipada", 28], ["Lavadora", 24], ["Buen WiFi para trabajar", 22], ["Estacionamiento", 16], ["Gimnasio o alberca", 10]]},
+{id:"hom-10",cat:"Huésped",q:"¿Qué deja un huésped en el refri?",a:[["Refresco o cerveza", 30], ["Leche", 22], ["Sobras de comida", 20], ["Fruta", 16], ["Salsas", 12]]},
+{id:"hom-11",cat:"Reserva",q:"¿Por dónde reserva más la gente?",a:[["Airbnb", 38], ["Booking", 26], ["Directo con el anfitrión", 20], ["Por recomendación", 16]]},
+{id:"hom-12",cat:"Viajes",q:"Algo que todo viajero hace al llegar a una ciudad nueva",a:[["Buscar dónde comer", 34], ["Conectarse al WiFi", 24], ["Tomar fotos", 18], ["Dormir una siesta", 14], ["Salir a caminar", 10]]},
+{id:"hom-13",cat:"Hospedaje",q:"El amenity que más presume un hospedaje",a:[["Alberca", 30], ["Gimnasio", 22], ["Terraza o roof", 20], ["Jacuzzi", 16], ["Cowork", 12]]},
+{id:"hom-14",cat:"Huésped",q:"¿Qué pide un huésped que viaja por trabajo?",a:[["WiFi rápido", 36], ["Escritorio", 24], ["Factura", 18], ["Café", 12], ["Silencio", 10]]},
+{id:"hom-15",cat:"Viajes",q:"Un destino que todo mexicano quiere visitar",a:[["Cancún", 34], ["Ciudad de México", 22], ["Guadalajara", 16], ["Oaxaca", 16], ["Los Cabos", 12]]},
+{id:"hom-16",cat:"Hospedaje",q:"¿Qué hace que un huésped deje 5 estrellas?",a:[["Limpieza impecable", 34], ["Respuesta rápida del anfitrión", 26], ["Check-in fácil", 20], ["Detalles de bienvenida", 20]]},
+{id:"hom-17",cat:"Huésped",q:"Lo que más se pierde en un viaje",a:[["El cargador", 30], ["Los audífonos", 24], ["La credencial", 18], ["El paraguas", 16], ["La chamarra", 12]]},
+{id:"hom-18",cat:"Reserva",q:"¿Cuándo reserva la gente sus vacaciones?",a:[["Una semana antes", 30], ["Un mes antes", 28], ["El mismo día", 22], ["Tres meses antes", 20]]}
+];
 var GENERICAS=[
 "¿Quién es el más dormilón de la familia?",
 "¿Quién es el más tragón de la familia?",
@@ -348,14 +405,50 @@ var APPS=[
 {name:"MikeFecha",desc:"El día de semana de cualquier fecha, con trucos mexicanos.",color:"#f2c14e",tag:"Disponible",prize:"Desbloqueo completo"},
 {name:"MikeFrames",desc:"Cuadros de video con timecode y anotaciones.",color:"#5ec8e6",tag:"Disponible",prize:"Desbloqueo completo"}
 ];
+var BENEFICIOS=[
+{name:"Early check-in",desc:"Entrar antes a tu hospedaje el día de llegada.",color:"#ff5a5f",icon:"🕐",tag:"Sujeto a disponibilidad",prize:"Beneficio del evento"},
+{name:"Late check-out",desc:"Salir más tarde el día de tu salida, sin prisas.",color:"#ff8a8e",icon:"🌙",tag:"Sujeto a disponibilidad",prize:"Beneficio del evento"},
+{name:"Upgrade",desc:"Mejora de categoría en tu próxima estancia.",color:"#484848",icon:"⬆️",tag:"Sujeto a disponibilidad",prize:"Beneficio del evento"},
+{name:"Noche de cortesía",desc:"Una noche extra en un hospedaje participante.",color:"#ff5a5f",icon:"🏠",tag:"Sujeto a disponibilidad",prize:"Beneficio del evento"}
+];
 var SHARE_URL="https://apps.mikeruiz.com.mx/que-dijeron/";
+function urlEdition(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get("edicion")==="homirent") return "homirent";
+    var h=location.hash.replace(/^#\??/,"");
+    var hp=new URLSearchParams(h);
+    if(hp.get("edicion")==="homirent") return "homirent";
+  }catch(e){}
+  return "appsmike";
+}
+function isHomi(){return S&&S.edition==="homirent";}
+function shareUrl(){return SHARE_URL+(isHomi()?"?edicion=homirent":"");}
+function applyEdition(){
+  var homi=isHomi();
+  document.body.classList.toggle("homirent",homi);
+  document.title=homi?"¿Qué dijeron? Homirent — Viajes y hospedaje":"¿Qué dijeron? Navidad AppsMike — Jugar";
+  document.getElementById("brandMark").textContent=homi?"H":"M";
+  document.getElementById("brandTitle").innerHTML=homi
+    ?'<span class="q">¿Qué dijeron?</span> Homirent'
+    :'<span class="q">¿Qué dijeron?</span> Navidad AppsMike';
+  document.getElementById("brandSub").innerHTML=homi
+    ?'Viajes y hospedaje · «Lo bueno no tiene por qué ser caro» · <a href="https://homirent.com/" target="_blank" rel="noopener">homirent.com</a>'
+    :'El concurso de los dos equipos · AppsMike';
+  document.getElementById("footNote").innerHTML=homi
+    ?'Puntos editoriales estimados: se calibran con encuestas reales a huéspedes y al equipo Homirent.<br>'+
+     '«Lo bueno no tiene por qué ser caro» · <a href="https://homirent.com/" target="_blank" rel="noopener">homirent.com</a>'
+    :'Puntos editoriales estimados: se calibran con las respuestas reales de Stories.<br>'+
+     'Juega en la TV o en el celular · apps.mikeruiz.com.mx/que-dijeron/';
+}
 
 /* ===== Estado ===== */
 var S=null;
 function freshState(){
-  return {screen:"setup", famA:"Los Rivera", famB:"Los Hernández",
+  var ed=urlEdition();
+  return {screen:"setup", edition:ed, famA:"Equipo 1", famB:"Equipo 2",
     names:"Abuela, Tío Beto, Mamá, Papá, Fer, Sofi",
-    rounds:4, mode:"mixto",
+    rounds:4, mode:(ed==="homirent"?"homirent":"mixto"),
     scores:[0,0], roundIdx:0, questions:[], usedIds:{},
     control:null, buzzed:null, armed:false, revealed:{}, bank:0, strikes:0, phase:"face",
     lastWinner:null, fm:{qs:[],idx:0,answers:[],total:0,left:75,timer:null,team:null},
@@ -434,7 +527,12 @@ function buildQuestions(){
   var names=parseNames(), qs=[];
   var navPool=BANCO.filter(function(x){return x.id.indexOf("nav-")===0;});
   var allPool=BANCO.slice();
-  if(S.mode==="generico"){
+  if(isHomi()){
+    var pool=BANCO_HOMIRENT.slice();
+    if(S.mode==="huesped") pool=pool.filter(function(x){return x.cat==="Huésped"||x.cat==="Reserva";});
+    else if(S.mode==="viajes") pool=pool.filter(function(x){return x.cat==="Viajes"||x.cat==="Hospedaje";});
+    qs=shuffle(pool).slice(0,S.rounds);
+  }else if(S.mode==="generico"){
     qs=shuffle(GENERICAS).slice(0,S.rounds).map(function(t){return genericQuestion(t,names);});
   }else if(S.mode==="navidad"){
     qs=shuffle(navPool).slice(0,S.rounds);
@@ -456,25 +554,36 @@ function buildQuestions(){
 function curQ(){return S.questions[S.roundIdx];}
 function srcLine(q){
   return q.generic
-    ? "Plantilla «El más ___ de la familia» · orden por votos de la familia"
-    : "Banco editorial · "+esc(q.cat)+" · puntos estimados";
+    ? "Plantilla «El más ___ de la familia» · orden por votos del equipo"
+    : (isHomi()?"Banco Homirent · ":"Banco editorial · ")+esc(q.cat)+" · puntos editoriales estimados";
 }
 
 /* ===== Pantalla: crear partida ===== */
 function screenSetup(){
-  S.screen="setup"; renderScorebar();
+  S.screen="setup"; applyEdition(); renderScorebar();
+  var homi=isHomi();
   app.innerHTML=
   '<section class="card">'+
-    '<p class="eyebrow">🎄 Concurso familiar · En vivo</p>'+
-    '<h2 class="big">Dos familias.<br> Un solo tablero.</h2>'+
-    '<p class="lede">Cara a cara con pulsador, respuestas que se revelan, tres ✕ y el robo. '+
-    'Al final, <b>Premio rápido</b> y cada participante elige su app de <b>AppsMike</b>. '+
-    'Ponlo en la TV o juega desde el celular: una persona conduce y toca las respuestas.</p>'+
+    (homi
+      ? '<p class="eyebrow">🏠 Homirent · Viajes y hospedaje</p>'+
+        '<h2 class="big">Dos equipos.<br> Un solo tablero.</h2>'+
+        '<p class="lede">Preguntas de <b>viajes, hospedajes y huéspedes</b>: qué es lo que más olvida un huésped, '+
+        'cuál es su solicitud más recurrente y qué hace que un cliente reserve. Cara a cara con pulsador, tres ✕ y el robo. '+
+        '«<b>Lo bueno no tiene por qué ser caro</b>» · <a href="https://homirent.com/" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:800">homirent.com</a></p>'
+      : '<p class="eyebrow">🎄 Concurso por equipos · En vivo</p>'+
+        '<h2 class="big">Dos equipos.<br> Un solo tablero.</h2>'+
+        '<p class="lede">Cara a cara con pulsador, respuestas que se revelan, tres ✕ y el robo. '+
+        'Al final, <b>Premio rápido</b> y cada participante elige su app de <b>AppsMike</b>. '+
+        'Ponlo en la TV o juega desde el celular: una persona conduce y toca las respuestas.</p>')+
+    '<div class="field"><label class="f">Edición</label><div class="seg" id="segEdition">'+
+      segBtn("edition","appsmike","🎄 Navidad AppsMike","Navidad y celular")+
+      segBtn("edition","homirent","🏠 Homirent","Viajes y hospedaje")+
+    '</div></div>'+
     '<div class="err" id="setupErr" role="alert"></div>'+
     '<div class="grid2">'+
-      '<div class="field famA"><label class="f" for="famA">🟡 Familia 1 <span class="hint">Pulsa con la tecla A</span></label>'+
+      '<div class="field famA"><label class="f" for="famA">🟡 Equipo 1 <span class="hint">Pulsa con la tecla A</span></label>'+
       '<input type="text" id="famA" maxlength="28" value="'+esc(S.famA)+'" autocomplete="off"></div>'+
-      '<div class="field famB"><label class="f" for="famB">🔵 Familia 2 <span class="hint">Pulsa con la tecla L</span></label>'+
+      '<div class="field famB"><label class="f" for="famB">🔵 Equipo 2 <span class="hint">Pulsa con la tecla L</span></label>'+
       '<input type="text" id="famB" maxlength="28" value="'+esc(S.famB)+'" autocomplete="off"></div>'+
     '</div>'+
     '<div class="field"><label class="f">Rondas</label><div class="seg" id="segRounds">'+
@@ -483,18 +592,32 @@ function screenSetup(){
       segBtn("rounds",5,"5 rondas","Completa · ~20 min")+
     '</div></div>'+
     '<div class="field"><label class="f">Preguntas</label><div class="seg" id="segMode">'+
-      segBtn("mode","mixto","Mixto","Navidad, familia y celular")+
-      segBtn("mode","navidad","Navidad","Solo espíritu navideño")+
-      segBtn("mode","generico","El más… de la familia","Con sus nombres")+
+      (homi
+        ? segBtn("mode","homirent","Todo Homirent","Viajes, hospedaje y huésped")+
+          segBtn("mode","huesped","Huésped y reserva","Lo que pide y lo que reserva")+
+          segBtn("mode","viajes","Viajes y hospedaje","Maleta, llegada y estancia")
+        : segBtn("mode","mixto","Mixto","Navidad y celular")+
+          segBtn("mode","navidad","Navidad","Solo espíritu navideño")+
+          segBtn("mode","generico","El más… de la familia","Con sus nombres"))+
     '</div></div>'+
-    '<div class="field"><label class="f" for="names">Integrantes de la familia '+
+    (homi?'':'<div class="field"><label class="f" for="names">Integrantes '+
       '<span class="hint">Para las rondas «El más ___ de la familia». Sepáralos con comas, mínimo 4.</span></label>'+
-      '<textarea id="names" rows="2">'+esc(S.names)+'</textarea></div>'+
+      '<textarea id="names" rows="2">'+esc(S.names)+'</textarea></div>')+
     '<div class="row"><button class="btn btn-gold" id="startBtn" type="button">▶ ¡A jugar!</button></div>'+
-    '<p class="note mt">🏆 <b>Premios del evento:</b> la familia ganadora juega el Premio rápido; '+
-    'cada participante elige una app AppsMike (6 meses Pro o desbloqueo) y el código le llega por correo con enlace privado. '+
-    'Es código de App Store: si juegas en Android, guárdalo o regálalo.</p>'+
+    (homi
+      ? '<p class="note mt">🏆 <b>Premios del evento:</b> el equipo ganador juega el Premio rápido; '+
+        'cada participante elige un beneficio Homirent (early check-in, late check-out, upgrade o noche de cortesía) '+
+        'y lo aparta con su correo. Todo beneficio está <b>sujeto a disponibilidad y a las bases del evento</b>.</p>'
+      : '<p class="note mt">🏆 <b>Premios del evento:</b> el equipo ganador juega el Premio rápido; '+
+        'cada participante elige una app AppsMike (6 meses Pro o desbloqueo) y el código le llega por correo con enlace privado. '+
+        'Es código de App Store: si juegas en Android, guárdalo o regálalo.</p>')+
   '</section>';
+  wireSeg("segEdition","edition",false,function(){
+    var a=document.getElementById("famA"), b=document.getElementById("famB"), n=document.getElementById("names");
+    if(a) S.famA=a.value; if(b) S.famB=b.value; if(n) S.names=n.value;
+    S.mode=isHomi()?"homirent":"mixto";
+    screenSetup();
+  });
   wireSeg("segRounds","rounds",true);
   wireSeg("segMode","mode",false);
   document.getElementById("startBtn").addEventListener("click",startGame);
@@ -506,7 +629,7 @@ function segBtn(key,val,label,small){
   var on=String(S[key])===String(val);
   return '<button type="button" data-val="'+val+'" aria-pressed="'+on+'">'+label+'<small>'+small+'</small></button>';
 }
-function wireSeg(id,key,numeric){
+function wireSeg(id,key,numeric,onChange){
   var box=document.getElementById(id);
   box.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b) return;
@@ -514,12 +637,13 @@ function wireSeg(id,key,numeric){
     Array.prototype.forEach.call(box.children,function(c){
       c.setAttribute("aria-pressed",String(c===b));});
     beep(740,.1,"triangle",.1);
+    if(onChange) onChange();
   });
 }
 function startGame(){
-  S.famA=document.getElementById("famA").value.trim()||"Familia 1";
-  S.famB=document.getElementById("famB").value.trim()||"Familia 2";
-  S.names=document.getElementById("names").value;
+  S.famA=document.getElementById("famA").value.trim()||"Equipo 1";
+  S.famB=document.getElementById("famB").value.trim()||"Equipo 2";
+  var namesEl=document.getElementById("names"); if(namesEl) S.names=namesEl.value;
   var err=document.getElementById("setupErr");
   if(S.mode==="generico"&&parseNames().length<4){
     err.textContent="Para «El más… de la familia» necesito al menos 4 nombres de integrantes.";
@@ -547,7 +671,7 @@ function screenFace(armed){
     '<div class="faceq">'+
       (S.armed
         ? '<p class="qq">'+esc(q.q)+'</p><p class="src">'+srcLine(q)+'</p>'
-        : '<p class="qq">¿Listos?</p><p class="src">Un jugador de cada familia, mano sobre su pulsador. '+
+        : '<p class="qq">¿Listos?</p><p class="src">Un jugador de cada equipo, mano sobre su pulsador. '+
           'Cuando aparezca la pregunta, el primero que pulse manda.</p>')+
     '</div>'+
     (S.armed
@@ -580,7 +704,7 @@ function buzz(i){
   document.getElementById("buzzMsg").innerHTML=
     '🔔 ¡<span class="'+(i===0?"a":"b")+'">'+esc(famName(i))+'</span> pulsa primero!';
   document.getElementById("buzzActions").innerHTML=
-    '<p class="note center">Conductor: pregúntale su respuesta. Si está en el tablero, su familia juega la ronda. '+
+    '<p class="note center">Conductor: pregúntale su respuesta. Si está en el tablero, su equipo juega la ronda. '+
     'Si no está, marca la ✕ en el tablero o cede el control.</p>'+
     '<div class="row mt">'+
       '<button class="btn btn-gold" id="playBtn" type="button">Juega '+esc(famName(i))+'</button>'+
@@ -713,7 +837,7 @@ function screenFmIntro(){
     '<p class="eyebrow">⭐ Premio rápido</p>'+
     '<h2 class="big">¡'+esc(famName(S.fm.team))+' juega por el premio mayor!</h2>'+
     '<p class="lede" style="margin-left:auto;margin-right:auto">'+
-      (tie?"Empate en el marcador: juega la familia que ganó la última ronda. ":"")+
+      (tie?"Empate en el marcador: juega el equipo que ganó la última ronda. ":"")+
       'Un jugador responde <b>5 preguntas en 75 segundos</b>. Cada respuesta suma los puntos del tablero. '+
       'Si llegan a <b>100 puntos</b>, se llevan el premio mayor del evento.</p>'+
     '<p class="note">Conductor: lee la pregunta y toca la respuesta que diga el jugador. '+
@@ -723,8 +847,9 @@ function screenFmIntro(){
   document.getElementById("fmStart").addEventListener("click",startFm);
 }
 function startFm(){
-  var pool=BANCO.filter(function(x){return !S.usedIds[x.id];});
-  if(pool.length<5) pool=BANCO.slice();
+  var banco=isHomi()?BANCO_HOMIRENT:BANCO;
+  var pool=banco.filter(function(x){return !S.usedIds[x.id];});
+  if(pool.length<5) pool=banco.slice();
   S.fm.qs=shuffle(pool).slice(0,5);
   S.fm.idx=0; S.fm.answers=[]; S.fm.total=0; S.fm.left=75;
   S.screen="fm";
@@ -792,8 +917,9 @@ function confetti(){
   setTimeout(function(){box.remove();},5600);
 }
 function shareText(){
-  return "🎄 Jugamos ¿Qué dijeron? Navidad AppsMike: "+S.famA+" "+S.scores[0]+" — "+S.scores[1]+" "+S.famB+
-    ". ¡Reta a otra familia! "+SHARE_URL;
+  return (isHomi()?"🏠 Jugamos ¿Qué dijeron? Homirent: ":"🎄 Jugamos ¿Qué dijeron? Navidad AppsMike: ")+
+    S.famA+" "+S.scores[0]+" — "+S.scores[1]+" "+S.famB+
+    ". ¡Reta a otro equipo! "+shareUrl();
 }
 function shareRowHTML(){
   return '<div class="row mt">'+
@@ -824,7 +950,7 @@ function screenWinner(){
   app.innerHTML=
   '<section class="card">'+
     '<div class="trophy"><div class="cup">🏆</div>'+
-    '<p class="eyebrow">Familia campeona</p>'+
+    '<p class="eyebrow">Equipo campeón</p>'+
     '<h2 class="big">¡'+esc(famName(champ))+'!</h2></div>'+
     '<div class="finalscore">'+
       '<div class="fs a"><div class="nm">'+esc(S.famA)+'</div><div class="pts">'+S.scores[0]+'</div></div>'+
@@ -837,7 +963,7 @@ function screenWinner(){
         : "⭐ Premio rápido: "+S.fm.total+" de 100 puntos. ¡Estuvo cerca! El premio de participante sigue en pie.")+
     '</p>'+
     '<div class="fmrows">'+rows+'</div>'+
-    '<div class="row mt"><button class="btn btn-gold" id="prizeBtn" type="button">🎁 Elegir mi app de premio</button></div>'+
+    '<div class="row mt"><button class="btn btn-gold" id="prizeBtn" type="button">'+(isHomi()?"🎁 Elegir mi beneficio Homirent":"🎁 Elegir mi app de premio")+'</button></div>'+
     shareRowHTML()+
     '<div class="row mt"><button class="btn btn-ghost" id="againBtn" type="button">↻ Jugar otra vez</button></div>'+
   '</section>';
@@ -847,10 +973,10 @@ function screenWinner(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function playAgain(){
-  var keep={famA:S.famA,famB:S.famB,names:S.names,rounds:S.rounds,mode:S.mode,sound:S.sound};
+  var keep={edition:S.edition,famA:S.famA,famB:S.famB,names:S.names,rounds:S.rounds,mode:S.mode,sound:S.sound};
   clearInterval(S.fm&&S.fm.timer);
   S=freshState();
-  S.famA=keep.famA; S.famB=keep.famB; S.names=keep.names;
+  S.edition=keep.edition; S.famA=keep.famA; S.famB=keep.famB; S.names=keep.names;
   S.rounds=keep.rounds; S.mode=keep.mode; S.sound=keep.sound;
   screenSetup();
   window.scrollTo({top:0,behavior:"smooth"});
@@ -860,27 +986,39 @@ function playAgain(){
 function screenPrize(){
   S.screen="prize";
   renderScorebar();
-  var cards=APPS.map(function(a,i){
+  var homi=isHomi();
+  var items=homi?BENEFICIOS:APPS;
+  var cards=items.map(function(a,i){
     return '<button type="button" class="app" data-i="'+i+'" aria-pressed="'+(S.prizeApp===i)+'">'+
-      '<span class="ic" style="background:'+a.color+'">M</span>'+
+      '<span class="ic" style="background:'+a.color+'">'+(a.icon||"M")+'</span>'+
       '<h3>'+a.name+'</h3><p>'+a.desc+'</p>'+
       '<span class="tag'+(a.tag==="Al publicar"?" soon":"")+'">'+a.prize+' · '+a.tag+'</span></button>';
   }).join("");
   app.innerHTML=
   '<section class="card">'+
-    '<p class="eyebrow">🎁 Tu premio AppsMike</p>'+
-    '<h2 class="big">Elige tu app</h2>'+
-    '<p class="lede">Cada participante elige <b>una app</b>. Deja tu correo y en el evento el código te llega '+
-    'por correo con un <b>enlace privado</b> — nunca aparece en la TV. Es código de <b>App Store</b>: '+
-    'si juegas en Android, guárdalo para tu iPhone o regálalo a quien quieras.</p>'+
+    (homi
+      ? '<p class="eyebrow">🎁 Tu beneficio Homirent</p>'+
+        '<h2 class="big">Elige tu beneficio</h2>'+
+        '<p class="lede">Cada participante elige <b>un beneficio del evento</b>. Deja tu correo y en el evento te llega '+
+        'la confirmación con un <b>enlace privado</b> — nunca aparece en la TV. Todo beneficio está '+
+        '<b>sujeto a disponibilidad y a las bases del evento</b>.</p>'
+      : '<p class="eyebrow">🎁 Tu premio AppsMike</p>'+
+        '<h2 class="big">Elige tu app</h2>'+
+        '<p class="lede">Cada participante elige <b>una app</b>. Deja tu correo y en el evento el código te llega '+
+        'por correo con un <b>enlace privado</b> — nunca aparece en la TV. Es código de <b>App Store</b>: '+
+        'si juegas en Android, guárdalo para tu iPhone o regálalo a quien quieras.</p>')+
     '<div class="err" id="prizeErr" role="alert"></div>'+
     '<div class="apps">'+cards+'</div>'+
     '<div class="field"><label class="f" for="email">Tu correo '+
-      '<span class="hint">Ahí llega tu código con enlace privado. Revisa que esté bien escrito.</span></label>'+
+      '<span class="hint">'+(homi?"Ahí llega la confirmación de tu beneficio.":"Ahí llega tu código con enlace privado.")+' Revisa que esté bien escrito.</span></label>'+
       '<input type="email" id="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" value="'+esc(S.email)+'"></div>'+
-    '<div class="row"><button class="btn btn-gold" id="claimBtn" type="button">📩 Quiero mi código por correo</button></div>'+
-    '<p class="note mt">Las apps marcadas «al publicar» entregan su código en cuanto estén en la App Store. '+
-    'Nada de contraseñas: solo tu correo para enviarte el premio.</p>'+
+    '<div class="row"><button class="btn btn-gold" id="claimBtn" type="button">'+(homi?"📩 Apartar mi beneficio por correo":"📩 Quiero mi código por correo")+'</button></div>'+
+    (homi
+      ? '<p class="note mt">Beneficio <b>sujeto a disponibilidad y a las bases del evento</b>. '+
+        'Nada de contraseñas: solo tu correo para enviarte la confirmación. «Lo bueno no tiene por qué ser caro» · '+
+        '<a href="https://homirent.com/" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:800">homirent.com</a></p>'
+      : '<p class="note mt">Las apps marcadas «al publicar» entregan su código en cuanto estén en la App Store. '+
+        'Nada de contraseñas: solo tu correo para enviarte el premio.</p>')+
   '</section>';
   Array.prototype.forEach.call(app.querySelectorAll(".app"),function(b){
     b.addEventListener("click",function(){
@@ -900,7 +1038,7 @@ function claimPrize(){
   var err=document.getElementById("prizeErr");
   var email=document.getElementById("email").value.trim().toLowerCase();
   function fail(msg){err.textContent=msg;err.classList.add("on");sndX();}
-  if(S.prizeApp===null){fail("Primero elige tu app de premio 👆");return;}
+  if(S.prizeApp===null){fail(isHomi()?"Primero elige tu beneficio 👆":"Primero elige tu app de premio 👆");return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
     fail("Ese correo no se ve completo. Debe ser algo como tu@correo.com");return;
   }
@@ -917,25 +1055,32 @@ function screenDone(){
   S.screen="done";
   renderScorebar();
   sndWin(); confetti();
-  var a=APPS[S.prizeApp];
+  var homi=isHomi();
+  var a=(homi?BENEFICIOS:APPS)[S.prizeApp];
   app.innerHTML=
   '<section class="card success">'+
     '<div class="big-check">✓</div>'+
-    '<h2 class="big">¡Premio apartado!</h2>'+
+    '<h2 class="big">¡'+(homi?"Beneficio apartado":"Premio apartado")+'!</h2>'+
     '<p class="lede" style="margin-left:auto;margin-right:auto">Tu elección quedó guardada en esta partida. '+
-    'En el evento, tu código llega a tu correo con un enlace privado que expira: ábrelo y canjéalo en la App Store.</p>'+
+    (homi
+      ? 'En el evento, la confirmación llega a tu correo con un enlace privado que expira. '+
+        'Tu beneficio está <b>sujeto a disponibilidad y a las bases del evento</b>.</p>'
+      : 'En el evento, tu código llega a tu correo con un enlace privado que expira: ábrelo y canjéalo en la App Store.</p>')+
     '<div class="summary">'+
-      '🎁 App elegida: <b>'+a.name+'</b> ('+a.prize.toLowerCase()+(a.tag==="Al publicar"?", al publicar":"")+')<br>'+
+      '🎁 '+(homi?"Beneficio elegido":"App elegida")+': <b>'+a.name+'</b> ('+a.prize.toLowerCase()+(a.tag==="Al publicar"?", al publicar":"")+(homi?", sujeto a disponibilidad":"")+')<br>'+
       '📩 Correo: <b>'+esc(S.email)+'</b><br>'+
       '🏆 Marcador: <b>'+esc(S.famA)+' '+S.scores[0]+' — '+S.scores[1]+' '+esc(S.famB)+'</b><br>'+
       '⭐ Premio rápido: <b>'+S.fm.total+' puntos</b>'+
     '</div>'+
-    '<p class="note">¿No te llega en el evento? Revisa spam y pide reenvío al conductor. '+
-    'El código es de App Store: guardable y regalable.</p>'+
+    (homi
+      ? '<p class="note">¿No te llega en el evento? Revisa spam y pide reenvío al conductor. '+
+        'Beneficio sujeto a disponibilidad y a las bases del evento.</p>'
+      : '<p class="note">¿No te llega en el evento? Revisa spam y pide reenvío al conductor. '+
+        'El código es de App Store: guardable y regalable.</p>')+
     shareRowHTML()+
     '<div class="row mt">'+
       '<button class="btn btn-gold" id="againBtn" type="button">↻ Jugar otra vez</button>'+
-      '<button class="btn btn-ghost" id="fixBtn" type="button">Cambiar app o correo</button>'+
+      '<button class="btn btn-ghost" id="fixBtn" type="button">'+(homi?"Cambiar beneficio o correo":"Cambiar app o correo")+'</button>'+
     '</div>'+
   '</section>';
   wireShare();
