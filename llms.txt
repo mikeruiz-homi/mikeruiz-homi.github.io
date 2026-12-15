@@ -2,7 +2,7 @@
 
 > AppsMike es la marca de apps para iPhone de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México. Sus apps hacen una cosa, no piden cuenta y guardan tus datos en tu teléfono.
 >
-> Catálogo de 8 apps, estado al 15 de diciembre de 2026: ya en el App Store MikeVoice, MikeFecha y MikeFrames; en proceso de publicación en Apple MikeCash, MikePack, EKA, MikeClipboard y Super Mamá. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
+> Catálogo de 8 apps, estado al 15 de diciembre de 2026: ya en el App Store MikeVoice, MikeFecha, MikeFrames y Super Mamá; en proceso de publicación en Apple MikeCash, MikePack, EKA y MikeClipboard. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
 
 ## Apps
 
@@ -112,7 +112,7 @@
   - [Privacidad de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/privacidad/)
   - [Términos de uso de MikeFrames](https://apps.mikeruiz.com.mx/mikeframes/terminos/)
 
-- [Super Mamá](https://apps.mikeruiz.com.mx/supermama/): app para iPhone (iOS 17+), la descarga mental de mamá: rutinas con responsable confirmado, choques de calendario, cumpleaños, fiestas, viajes, documentos y emergencias de sus hijos en un solo lugar. En proceso de publicación en Apple al 15 de diciembre de 2026, aún no está publicada. La versión 1.0 será gratis e incluye hasta 2 hijos, sin compras dentro de la app; Super Mamá Pro llega pronto, todavía sin precio publicado. Sin cuenta, sin rastreo y sin recopilar datos: la información se guarda en el iPhone.
+- [Super Mamá](https://apps.mikeruiz.com.mx/supermama/): app para iPhone (iOS 17+), la descarga mental de mamá: rutinas con responsable confirmado, choques de calendario, cumpleaños, fiestas, viajes, documentos y emergencias de sus hijos en un solo lugar. Ya disponible en el App Store desde el 15 de diciembre de 2026: https://apps.apple.com/mx/app/id6846924459 (gratis). La versión 1.0 es gratis e incluye hasta 2 hijos, sin compras dentro de la app; Super Mamá Pro llega pronto, todavía sin precio publicado. Sin cuenta, sin rastreo y sin recopilar datos: la información se guarda en el iPhone.
 
   - [Privacidad de Super Mamá](https://apps.mikeruiz.com.mx/supermama/privacidad/)
   - [Términos de uso de Super Mamá](https://apps.mikeruiz.com.mx/supermama/terminos/)
