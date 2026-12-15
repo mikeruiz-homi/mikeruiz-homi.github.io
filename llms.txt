@@ -118,6 +118,12 @@
   - [Términos de uso de Super Mamá](https://apps.mikeruiz.com.mx/supermama/terminos/)
   - [Preguntas de Super Mamá](https://apps.mikeruiz.com.mx/supermama/preguntas/)
 
+- [Super Papá](https://apps.mikeruiz.com.mx/superpapa/): app para iPhone en construcción («Muy pronto», todavía no está en el App Store), el homólogo de Super Mamá para papá: trabajo y familia en el mismo Hoy con filtros Todo/Familia/Trabajo, ella asigna y él confirma «yo voy» con responsable confirmado, Nuestra Memoria compartida, mandados con evidencia, modo pregunta del súper (Opción A / Opción B / Ninguna), viajes, servicios y documentos con custodia, «Léeme el día» en el coche, Siri y sincronización de calendario. Comunicación entre Super Mamá y Super Papá gratis siempre; Pro familiar único al precio café ($49 MXN/mes con compromiso, $69 sin compromiso, $499/año con mes gratis, $899 lifetime) cubre las dos apps. Emergencias nunca tras paywall.
+
+  - [Privacidad de Super Papá](https://apps.mikeruiz.com.mx/superpapa/privacidad/)
+  - [Términos de uso de Super Papá](https://apps.mikeruiz.com.mx/superpapa/terminos/)
+  - [Preguntas de Super Papá](https://apps.mikeruiz.com.mx/superpapa/preguntas/)
+
 ## Ayuda
 
 - [Privacidad](https://apps.mikeruiz.com.mx/privacidad/): qué puede salir del iPhone, app por app.
