@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>¿Qué dijeron? Navidad AppsMike — Jugar</title>
+<script id="hatch-space-target">
+  (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const root = document.documentElement;
+    const target = params.get("hatch_target");
+    if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+    const widget = params.get("hatch_view") === "widget";
+    root.dataset.hatchView = widget ? "widget" : "app";
+    if (widget) {
+      root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+      root.dataset.hatchInstance = params.get("hatch_instance") || "";
+      const sizes = ["small", "medium", "large", "watch", "watch_round"];
+      root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+      const style = document.createElement("style");
+      style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+      document.head.prepend(style);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0b2e24; --pine2:#0e3d2f; --ink:#071a14;
+  --gold:#f2c14e; --gold2:#ffd97a; --red:#e2483d; --red2:#ff6b5e;
+  --cream:#fff6e3; --paper:#fffaf0; --mut:#b9d6c9; --line:rgba(255,246,227,.16);
+  --a:#f2c14e; --b:#5ec8e6; --lime:#a3e635;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--cream);
+  font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(242,193,78,.20), transparent 60%),
+    radial-gradient(900px 700px at -10% 110%, rgba(226,72,61,.16), transparent 60%),
+    linear-gradient(180deg,#0d3529 0%, var(--pine) 45%, var(--ink) 100%);
+  min-height:100dvh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+/* nieve */
+.snow{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+.snow i{position:absolute; top:-12px; border-radius:50%; background:#fff; opacity:.75; animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(108dvh) translateX(4vw)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none} *{animation:none!important; transition:none!important}}
+.wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:18px clamp(14px,4vw,40px) 48px}
+button{font:inherit; cursor:pointer; min-height:44px}
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible{outline:3px solid var(--gold2); outline-offset:2px}
+
+/* cabecera */
+.top{display:flex; align-items:center; gap:18px; padding:6px 0 14px}
+.mark{flex:none; width:52px; height:52px; border-radius:15px; background:linear-gradient(145deg,#123f31,#081f18);
+  border:1px solid var(--line); display:grid; place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:30px; color:var(--lime);
+  box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.brand{min-width:0}
+.brand h1{margin:0; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; letter-spacing:-.01em;
+  font-size:clamp(22px,4.4vw,38px); line-height:1.02}
+.brand h1 .q{color:var(--gold)}
+.brand p{margin:3px 0 0; color:var(--mut); font-weight:600; font-size:clamp(12px,2vw,15px)}
+.top .sp{flex:1}
+.iconbtn{background:rgba(255,246,227,.08); color:var(--cream); border:1px solid var(--line);
+  border-radius:999px; padding:9px 16px; font-weight:700; font-size:14px}
+.iconbtn:hover{background:rgba(255,246,227,.16)}
+
+/* marcador */
+.scorebar{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin:4px 0 18px}
+.team{border:1px solid var(--line); border-radius:16px; padding:10px 16px; background:rgba(7,26,20,.55);
+  display:flex; align-items:center; gap:12px; min-width:0}
+.team .dot{flex:none; width:14px; height:14px; border-radius:50%}
+.team.a .dot{background:var(--a)} .team.b .dot{background:var(--b)}
+.team .nm{font-weight:800; font-size:clamp(14px,2.6vw,20px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.team .pts{margin-left:auto; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(24px,4.5vw,38px)}
+.team.a .pts{color:var(--a)} .team.b .pts{color:var(--b)}
+.team.turn{border-color:var(--gold); box-shadow:0 0 0 2px rgba(242,193,78,.35), 0 12px 30px rgba(0,0,0,.3)}
+.mid{display:grid; place-items:center; text-align:center; padding:6px 8px; min-width:92px}
+.mid .rnd{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--mut)}
+.mid .bank{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(20px,3.6vw,30px); color:var(--gold2)}
+@media(max-width:640px){
+  .scorebar{gap:8px}
+  .team{flex-direction:column; align-items:flex-start; gap:0; padding:8px 12px}
+  .team .dot{display:none}
+  .team .nm{font-size:13px; max-width:100%; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.2}
+  .team .pts{margin-left:0; font-size:27px; line-height:1.1}
+  .mid{min-width:74px; padding:6px 2px}
+}
+.mid .banklab{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mut)}
+
+.card{background:linear-gradient(180deg, rgba(255,250,240,.07), rgba(255,250,240,.03));
+  border:1px solid var(--line); border-radius:26px; padding:clamp(18px,4vw,38px);
+  box-shadow:0 24px 60px rgba(0,0,0,.35)}
+h2.big{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; letter-spacing:-.01em;
+  font-size:clamp(28px,5.6vw,54px); line-height:1.05; margin:0 0 10px}
+.lede{color:var(--mut); font-size:clamp(15px,2.4vw,19px); line-height:1.5; margin:0 0 22px; max-width:62ch}
+.lede b{color:var(--cream)}
+.eyebrow{font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:0 0 10px}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+label.f{display:block; font-weight:800; font-size:14px; margin:0 0 8px}
+label.f .hint{display:block; font-weight:600; color:var(--mut); font-size:13px; margin-top:2px}
+input[type=text], input[type=email], textarea{
+  width:100%; background:rgba(7,26,20,.65); color:var(--cream);
+  border:1.5px solid var(--line); border-radius:14px; padding:14px 16px; font:inherit; font-size:17px; font-weight:600}
+input::placeholder, textarea::placeholder{color:rgba(185,214,201,.55); font-weight:500}
+textarea{resize:vertical; min-height:74px; line-height:1.45}
+.famA input{border-color:rgba(242,193,78,.55)} .famB input{border-color:rgba(94,200,230,.55)}
+.field{margin-bottom:18px}
+
+.seg{display:flex; gap:8px; flex-wrap:wrap}
+.seg button{flex:1 1 0; min-width:96px; background:rgba(7,26,20,.6); color:var(--mut);
+  border:1.5px solid var(--line); border-radius:16px; padding:13px 12px; font-weight:800; font-size:16px; text-align:center}
+.seg button small{display:block; font-weight:600; font-size:12.5px; margin-top:3px; color:inherit; opacity:.85}
+.seg button[aria-pressed=true]{background:var(--gold); border-color:var(--gold); color:#3a2703;
+  box-shadow:0 12px 28px rgba(242,193,78,.28)}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; border:0; border-radius:999px;
+  padding:16px 30px; font-weight:800; font-size:clamp(16px,2.4vw,19px); text-decoration:none; text-align:center}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#3a2703; box-shadow:0 16px 36px rgba(242,193,78,.30)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-ghost{background:rgba(255,246,227,.09); color:var(--cream); border:1.5px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,246,227,.17)}
+.btn-red{background:linear-gradient(180deg,var(--red2),var(--red)); color:#fff; box-shadow:0 16px 36px rgba(226,72,61,.32)}
+.btn-wa{background:#1faa55; color:#fff; box-shadow:0 16px 36px rgba(31,170,85,.3)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; box-shadow:none}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.row .btn{flex:1 1 200px}
+.err{background:rgba(226,72,61,.16); border:1.5px solid rgba(255,107,94,.6); color:#ffd9d4;
+  border-radius:14px; padding:13px 16px; font-weight:700; margin:0 0 16px; display:none}
+.err.on{display:block}
+.note{color:var(--mut); font-size:13.5px; line-height:1.55}
+.note b{color:var(--cream)}
+
+/* cara a cara */
+.faceq{text-align:center; padding:clamp(8px,2vw,20px) 0 6px}
+.faceq .qq{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; letter-spacing:-.01em;
+  font-size:clamp(30px,6vw,58px); line-height:1.08; margin:0 auto; max-width:22ch}
+.faceq .src{color:var(--mut); font-weight:600; margin-top:12px; font-size:14px}
+.buzzers{display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,2.5vw,22px); margin-top:26px}
+.buzzer{border:0; border-radius:28px; padding:clamp(22px,4vw,40px) 14px; color:#241a02; text-align:center;
+  transition:transform .08s ease, filter .15s ease, opacity .2s ease; position:relative}
+.buzzer .who{display:block; font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
+  font-size:clamp(20px,4.4vw,36px); line-height:1.1; overflow-wrap:anywhere}
+.buzzer .press{display:block; margin-top:10px; font-weight:800; font-size:clamp(13px,2.2vw,16px); letter-spacing:.08em; text-transform:uppercase}
+.buzzer .key{display:inline-block; margin-top:12px; background:rgba(0,0,0,.22); color:#fff; border-radius:8px;
+  padding:3px 12px; font-weight:800; font-size:14px}
+.buzzer.a{background:radial-gradient(120% 140% at 50% 0%, #ffe29a, var(--a) 60%, #d99a1f);
+  box-shadow:0 22px 44px rgba(242,193,78,.28), inset 0 -8px 0 rgba(0,0,0,.18)}
+.buzzer.b{background:radial-gradient(120% 140% at 50% 0%, #bdeaff, var(--b) 60%, #2f93b8); color:#04222e;
+  box-shadow:0 22px 44px rgba(94,200,230,.26), inset 0 -8px 0 rgba(0,0,0,.18)}
+.buzzer:active{transform:translateY(4px) scale(.99)}
+.buzzer[disabled]{opacity:.32; filter:grayscale(.5); cursor:not-allowed}
+.buzzer.won{outline:5px solid #fff; outline-offset:3px; opacity:1; filter:none}
+.buzzmsg{text-align:center; font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
+  font-size:clamp(24px,5vw,42px); margin:26px 0 4px; min-height:1.2em}
+.buzzmsg .a{color:var(--a)} .buzzmsg .b{color:var(--b)}
+
+/* tablero */
+.boardhead{text-align:center; margin-bottom:20px}
+.boardhead .qq{font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
+  font-size:clamp(26px,5vw,46px); line-height:1.1; margin:0 auto; max-width:26ch}
+.boardhead .src{color:var(--mut); font-weight:600; margin-top:10px; font-size:14px}
+.strikes{display:flex; gap:10px; justify-content:center; margin:16px 0 4px}
+.strikes span{width:52px; height:52px; border-radius:14px; display:grid; place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:30px;
+  border:2px dashed rgba(255,246,227,.3); color:transparent}
+.strikes span.on{background:var(--red); border:2px solid var(--red2); color:#fff;
+  box-shadow:0 12px 28px rgba(226,72,61,.4)}
+.tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0}
+@media(max-width:640px){.tiles{grid-template-columns:1fr}}
+.tile{display:flex; align-items:center; gap:14px; width:100%; text-align:left; border-radius:18px;
+  padding:16px 18px; font-weight:800; font-size:clamp(17px,2.8vw,23px); min-height:68px;
+  background:linear-gradient(180deg, rgba(255,250,240,.13), rgba(255,250,240,.06));
+  border:1.5px solid var(--line); color:var(--cream)}
+.tile .n{flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(242,193,78,.18); color:var(--gold2); font-family:"Bricolage Grotesque",sans-serif; font-size:19px}
+.tile .ans{flex:1; overflow-wrap:anywhere}
+.tile .p{flex:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; color:var(--gold2);
+  font-size:clamp(20px,3.4vw,28px)}
+.tile.hidden-tile{color:rgba(185,214,201,.75)}
+.tile.hidden-tile .ans{letter-spacing:.35em}
+.tile.revealed{background:linear-gradient(180deg,#fff3d6,#ffe3a1); color:#3a2703; border-color:var(--gold);
+  animation:flip .45s ease}
+.tile.revealed .n{background:rgba(58,39,3,.14); color:#3a2703}
+.tile.revealed .p{color:#b97a08}
+.tile[disabled]{cursor:default; opacity:1}
+@keyframes flip{0%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
+.banner{border-radius:18px; padding:16px 20px; font-weight:800; text-align:center;
+  font-size:clamp(17px,3vw,23px); margin:0 0 16px; line-height:1.35}
+.banner.steal{background:rgba(226,72,61,.2); border:1.5px solid rgba(255,107,94,.65); color:#ffe1dc}
+.banner.turn{background:rgba(242,193,78,.14); border:1.5px solid rgba(242,193,78,.5); color:#ffeec4}
+.xflash{position:fixed; inset:0; z-index:40; display:none; place-items:center; pointer-events:none;
+  background:rgba(60,4,2,.45)}
+.xflash.on{display:grid}
+.xflash span{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; color:var(--red2);
+  font-size:min(62vw,420px); line-height:1; text-shadow:0 24px 80px rgba(0,0,0,.6); animation:xpop .5s ease}
+@keyframes xpop{0%{transform:scale(2.2); opacity:0}35%{transform:scale(1); opacity:1}100%{transform:scale(.96)}}
+
+/* premio rápido */
+.timerwrap{height:16px; border-radius:999px; background:rgba(255,246,227,.12); overflow:hidden; margin:14px 0 6px}
+.timerbar{height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg,var(--red),var(--gold),var(--lime));
+  transition:width .25s linear}
+.timernum{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(30px,6vw,48px); text-align:center}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0}
+.chips button{flex:1 1 200px; background:rgba(7,26,20,.6); color:var(--cream); border:1.5px solid var(--line);
+  border-radius:16px; padding:16px; font-weight:800; font-size:17px}
+.chips button:hover{border-color:var(--gold); background:rgba(242,193,78,.14)}
+.fmrows{margin:18px 0; display:grid; gap:10px}
+.fmrow{display:flex; gap:12px; align-items:center; background:rgba(7,26,20,.55); border:1px solid var(--line);
+  border-radius:16px; padding:13px 16px; font-weight:700}
+.fmrow .p{margin-left:auto; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:24px; color:var(--gold2)}
+
+/* ganador / premios */
+.trophy{text-align:center; padding:10px 0 4px}
+.trophy .cup{font-size:clamp(64px,14vw,110px); line-height:1; filter:drop-shadow(0 20px 40px rgba(242,193,78,.35))}
+.finalscore{display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; margin:22px 0}
+.finalscore .fs{text-align:center; border:1px solid var(--line); border-radius:20px; padding:18px 10px; background:rgba(7,26,20,.55)}
+.finalscore .fs .nm{font-weight:800; font-size:clamp(15px,3vw,21px); overflow-wrap:anywhere}
+.finalscore .fs .pts{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(38px,8vw,64px)}
+.finalscore .fs.a .pts{color:var(--a)} .finalscore .fs.b .pts{color:var(--b)}
+.finalscore .vs{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; color:var(--mut); font-size:20px}
+.apps{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0}
+@media(max-width:820px){.apps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.apps{grid-template-columns:1fr}}
+.app{text-align:left; border-radius:20px; padding:18px; background:rgba(7,26,20,.6);
+  border:2px solid var(--line); color:var(--cream); width:100%}
+.app .ic{width:46px; height:46px; border-radius:13px; display:grid; place-items:center; margin-bottom:12px;
+  font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:24px; color:#0b2e24}
+.app h3{margin:0 0 5px; font-size:19px}
+.app p{margin:0; color:var(--mut); font-size:14px; line-height:1.45; font-weight:600}
+.app .tag{display:inline-block; margin-top:12px; font-size:12px; font-weight:800; letter-spacing:.06em;
+  text-transform:uppercase; padding:4px 10px; border-radius:999px; background:rgba(163,230,53,.16); color:var(--lime)}
+.app .tag.soon{background:rgba(242,193,78,.16); color:var(--gold2)}
+.app[aria-pressed=true]{border-color:var(--gold); background:rgba(242,193,78,.13);
+  box-shadow:0 16px 36px rgba(242,193,78,.22)}
+.success{text-align:center}
+.success .big-check{width:92px; height:92px; margin:6px auto 18px; border-radius:50%;
+  background:linear-gradient(180deg,#c6f27a,var(--lime)); color:#1c3802; display:grid; place-items:center;
+  font-size:48px; font-weight:800; box-shadow:0 20px 44px rgba(163,230,53,.3)}
+.summary{background:rgba(7,26,20,.6); border:1px solid var(--line); border-radius:18px;
+  padding:18px 20px; text-align:left; margin:20px auto; max-width:560px; line-height:1.65; font-weight:600}
+.summary b{color:var(--gold2)}
+.confetti{position:fixed; inset:0; pointer-events:none; z-index:30; overflow:hidden}
+.confetti i{position:absolute; top:-16px; width:10px; height:16px; border-radius:3px; animation:cfall linear forwards}
+@keyframes cfall{to{transform:translateY(110dvh) rotate(720deg)}}
+.foot{margin-top:26px; text-align:center; color:rgba(185,214,201,.75); font-size:13px; line-height:1.6}
+.center{text-align:center}
+.mt{margin-top:22px}
+html[data-hatch-target="tv"] .wrap{max-width:960px; padding:28px 52px 24px}
+html[data-hatch-target="tv"] .foot{display:none}
+html[data-hatch-target="tv"] .top{padding:0 0 10px; gap:14px}
+html[data-hatch-target="tv"] .mark{width:38px;height:38px;border-radius:11px;font-size:22px}
+html[data-hatch-target="tv"] .brand h1{font-size:24px}
+html[data-hatch-target="tv"] .brand p{display:none}
+html[data-hatch-target="tv"] .card{padding:13px 22px; border-radius:20px}
+html[data-hatch-target="tv"] .card .eyebrow{display:none}
+html[data-hatch-target="tv"] h2.big{font-size:27px; margin-bottom:8px}
+html[data-hatch-target="tv"] h2.big br{display:none}
+html[data-hatch-target="tv"] .lede{display:none}
+html[data-hatch-target="tv"] .note.mt{display:none}
+html[data-hatch-target="tv"] .field{margin-bottom:8px}
+html[data-hatch-target="tv"] label.f{margin-bottom:5px; font-size:13px}
+html[data-hatch-target="tv"] label.f .hint{display:inline; margin-left:6px}
+html[data-hatch-target="tv"] input[type=text],html[data-hatch-target="tv"] input[type=email]{padding:9px 13px; font-size:15px}
+html[data-hatch-target="tv"] textarea{min-height:40px; padding:9px 13px; font-size:15px}
+html[data-hatch-target="tv"] .seg button{padding:9px 10px; font-size:15px}
+html[data-hatch-target="tv"] .seg button small{display:none}
+html[data-hatch-target="tv"] .btn{padding:12px 26px; font-size:16px}
+html[data-hatch-target="tv"] .scorebar{margin-bottom:10px}
+html[data-hatch-target="tv"] .team{padding:6px 14px}
+html[data-hatch-target="tv"] .tile{min-height:52px; padding:10px 14px; font-size:18px}
+html[data-hatch-target="tv"] .tiles{gap:8px; margin:10px 0}
+html[data-hatch-target="tv"] .boardhead{margin-bottom:8px}
+html[data-hatch-target="tv"] .boardhead .qq{font-size:30px}
+html[data-hatch-target="tv"] .strikes span{width:38px;height:38px;font-size:22px}
+html[data-hatch-target="tv"] .faceq .qq{font-size:36px}
+html[data-hatch-target="tv"] .buzzer{padding:22px 12px}
+html[data-hatch-target="tv"] button:focus-visible{outline:4px solid #fff; outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="xflash" id="xflash" aria-hidden="true"><span>✕</span></div>
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true">M</div>
+    <div class="brand">
+      <h1><span class="q">¿Qué dijeron?</span> Navidad AppsMike</h1>
+      <p>El concurso de las dos familias · AppsMike</p>
+    </div>
+    <div class="sp"></div>
+    <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true">🔊 Sonido</button>
+  </header>
+  <div id="scorebar"></div>
+  <main id="app" aria-live="polite"></main>
+  <p class="foot">Puntos editoriales estimados: se calibran con las respuestas reales de Stories.<br>
+  Juega en la TV o en el celular · apps.mikeruiz.com.mx/que-dijeron/</p>
+</div>
+<script>
+"use strict";
+/* ===== Banco editorial semilla (tal cual) + plantillas genéricas ===== */
+var BANCO=[
+{id:"nav-01",cat:"Navidad",q:"Algo que nunca falta en una cena de Navidad mexicana",a:[["Tamales",28],["Ponche",22],["Romeritos",14],["Bacalao",12],["Ensalada de manzana",10],["Pavo",8],["Buñuelos",6]]},
+{id:"nav-02",cat:"Navidad",q:"El regalo que nadie quiere en el intercambio",a:[["Calcetines",30],["Una taza",22],["Perfume",16],["Una agenda",12],["Chocolates",10],["Una bufanda",10]]},
+{id:"nav-03",cat:"Familia",q:"Frase típica de mamá en Navidad",a:[["No comas tanto, falta la cena",26],["Ponte suéter",22],["Ayúdame a poner la mesa",18],["Ya van a llegar tus tíos",14],["No te duermas antes de las 12",12],["Guarda eso para mañana",8]]},
+{id:"nav-04",cat:"Navidad",q:"Algo que haces el 24 de diciembre sí o sí",a:[["Cenar en familia",32],["Abrazar a todos",20],["Abrir regalos",18],["Tomar ponche",12],["Tomar fotos",10],["Esperar las 12",8]]},
+{id:"nav-05",cat:"Familia",q:"Un lugar donde esconder los regalos de Navidad",a:[["El clóset",34],["Debajo de la cama",22],["El coche",18],["La casa de la abuela",14],["El cuarto de lavado",12]]},
+{id:"nav-06",cat:"Navidad",q:"Un villancico que todos se saben",a:[["Los peces en el río",30],["Campana sobre campana",24],["Noche de paz",20],["El burrito sabanero",16],["Arre borriquito",10]]},
+{id:"nav-07",cat:"Navidad",q:"Algo que se acaba primero en la posada",a:[["El ponche",28],["Los tamales",24],["Los dulces de la piñata",20],["Las velitas",16],["El aguinaldo",12]]},
+{id:"nav-08",cat:"Familia",q:"Una excusa para llegar tarde a la cena",a:[["Había tráfico",36],["No encontraba qué ponerme",20],["Se me hizo tarde en el trabajo",18],["No había dónde estacionar",16],["Me quedé dormido",10]]},
+{id:"tec-01",cat:"Celular",q:"Algo que siempre pierdes en tu celular",a:[["Una foto",28],["Una captura de pantalla",22],["Un contacto",18],["Una nota de voz",14],["Una contraseña",10],["Un archivo",8]]},
+{id:"tec-02",cat:"Dinero",q:"El gasto que más se dispara en diciembre",a:[["Regalos",34],["La cena",22],["Viajes",18],["Ropa",14],["Posadas",12]]},
+{id:"tec-03",cat:"Celular",q:"Algo que grabas en video en familia",a:[["El cumpleaños",30],["La piñata",24],["El brindis",18],["A los niños jugando",16],["El baile",12]]},
+{id:"tec-04",cat:"Familia",q:"Una fecha que siempre se te olvida",a:[["Un cumpleaños",36],["El aniversario",24],["La fecha de corte de la tarjeta",20],["Una cita",20]]},
+{id:"tec-05",cat:"Celular",q:"Algo que copias y pegas todo el tiempo",a:[["Una dirección",26],["Un número de cuenta",22],["Un enlace",20],["Un mensaje ya hecho",18],["Una contraseña",14]]},
+{id:"tec-06",cat:"Contenido",q:"Un video largo que quieres resumido",a:[["Un tutorial",32],["Una conferencia",24],["Un podcast en video",20],["Una clase",14],["Una entrevista",10]]},
+{id:"tec-07",cat:"Celular",q:"Lo primero que preguntas al llegar a una casa",a:[["La clave del WiFi",42],["Dónde está el baño",24],["Si hay café",18],["Dónde estacionar",16]]},
+{id:"fam-01",cat:"Familia",q:"Algo que hace el tío en todas las fiestas",a:[["Cuenta el mismo chiste",28],["Pide otra canción",22],["Se queda dormido",20],["Toma fotos a todos",16],["Pregunta por la novia o el novio",14]]},
+{id:"fam-02",cat:"Familia",q:"Algo que la abuela siempre te ofrece",a:[["Comida",40],["Un cafecito",22],["Dinero a escondidas",18],["Un dulce",12],["Un suéter",8]]},
+{id:"fam-03",cat:"Familia",q:"El tema que siempre sale en la sobremesa",a:[["Anécdotas de antes",30],["Fútbol",22],["Política",18],["Quién se va a casar",16],["El trabajo",14]]}
+];
+var GENERICAS=[
+"¿Quién es el más dormilón de la familia?",
+"¿Quién es el más tragón de la familia?",
+"¿Quién es el más puntual de la familia?",
+"¿Quién es el más dramático de la familia?",
+"¿Quién es el más pegado al celular?",
+"¿Quién es el que siempre llega tarde?",
+"¿Quién es el mejor cocinero de la familia?",
+"¿Quién es el que más fotos toma?"
+];
+var APPS=[
+{name:"MikeVoice",desc:"Dicta tus ideas y escúchalas donde sea, sin internet.",color:"#a3e635",tag:"Disponible",prize:"6 meses Pro"},
+{name:"MikeCash",desc:"Tus tarjetas, cortes y pagos claros, sin Excels.",color:"#2dd4bf",tag:"Al publicar",prize:"6 meses Pro"},
+{name:"MikePack",desc:"Videos largos en síntesis de 15–20 min para el coche.",color:"#8b7cf6",tag:"Al publicar",prize:"6 meses Pro"},
+{name:"MikeClipboard",desc:"Lo que copias, en todos tus dispositivos.",color:"#34d399",tag:"Al publicar",prize:"6 meses Pro"},
+{name:"MikeFecha",desc:"El día de semana de cualquier fecha, con trucos mexicanos.",color:"#f2c14e",tag:"Disponible",prize:"Desbloqueo completo"},
+{name:"MikeFrames",desc:"Cuadros de video con timecode y anotaciones.",color:"#5ec8e6",tag:"Disponible",prize:"Desbloqueo completo"}
+];
+var SHARE_URL="https://apps.mikeruiz.com.mx/que-dijeron/";
+
+/* ===== Estado ===== */
+var S=null;
+function freshState(){
+  return {screen:"setup", famA:"Los Rivera", famB:"Los Hernández",
+    names:"Abuela, Tío Beto, Mamá, Papá, Fer, Sofi",
+    rounds:4, mode:"mixto",
+    scores:[0,0], roundIdx:0, questions:[], usedIds:{},
+    control:null, buzzed:null, armed:false, revealed:{}, bank:0, strikes:0, phase:"face",
+    lastWinner:null, fm:{qs:[],idx:0,answers:[],total:0,left:75,timer:null,team:null},
+    prizeApp:null, email:"", sound:true};
+}
+S=freshState();
+var app=document.getElementById("app");
+var scorebar=document.getElementById("scorebar");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function famName(i){return i===0?S.famA:S.famB;}
+function parseNames(){return S.names.split(/[,\n]/).map(function(x){return x.trim();}).filter(Boolean);}
+
+/* ===== Sonido (WebAudio, arranca con el primer toque) ===== */
+var AC=null;
+function beep(freq,dur,type,vol,when){
+  if(!S.sound) return;
+  try{
+    if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    var t=AC.currentTime+(when||0);
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.16,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02);
+  }catch(e){}
+}
+function sndBuzz(){beep(880,.22,"square",.10);beep(1320,.3,"square",.08,.06);}
+function sndReveal(){beep(660,.16,"triangle",.18);beep(990,.28,"triangle",.16,.09);}
+function sndX(){beep(160,.4,"sawtooth",.16);beep(120,.45,"sawtooth",.14,.05);}
+function sndWin(){[523,659,784,1046].forEach(function(f,i){beep(f,.4,"triangle",.18,i*.14);});}
+document.getElementById("soundBtn").addEventListener("click",function(){
+  S.sound=!S.sound;
+  this.textContent=S.sound?"🔊 Sonido":"🔇 Silencio";
+  this.setAttribute("aria-pressed",String(S.sound));
+  if(S.sound) sndReveal();
+});
+
+/* nieve */
+(function(){
+  var box=document.getElementById("snow"), html="";
+  for(var i=0;i<70;i++){
+    var sz=(Math.random()*4+2).toFixed(1);
+    html+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+
+      'px;opacity:'+(Math.random()*.55+.25).toFixed(2)+';animation-duration:'+(Math.random()*9+8).toFixed(1)+
+      's;animation-delay:-'+(Math.random()*12).toFixed(1)+'s"></i>';
+  }
+  box.innerHTML=html;
+})();
+
+function renderScorebar(){
+  if(S.screen==="setup"){scorebar.innerHTML="";return;}
+  var inRound=(S.screen==="face"||S.screen==="board");
+  var turn=S.screen==="board"?(S.phase==="steal"?1-S.control:S.control):S.buzzed;
+  scorebar.innerHTML=
+   '<div class="scorebar">'+
+    '<div class="team a'+(turn===0?" turn":"")+'"><span class="dot"></span><span class="nm">'+esc(S.famA)+'</span><span class="pts">'+S.scores[0]+'</span></div>'+
+    '<div class="mid"><span class="rnd">'+(inRound?("Ronda "+(S.roundIdx+1)+" de "+S.rounds):(S.screen==="fm"||S.screen==="fmintro"?"Premio rápido":"Marcador"))+'</span>'+
+      (S.screen==="board"?'<span class="bank">'+S.bank+'</span><span class="banklab">en el banco</span>':'')+
+    '</div>'+
+    '<div class="team b'+(turn===1?" turn":"")+'"><span class="dot"></span><span class="nm">'+esc(S.famB)+'</span><span class="pts">'+S.scores[1]+'</span></div>'+
+   '</div>';
+}
+
+/* ===== Preguntas de la partida ===== */
+function genericQuestion(text,names){
+  var order=shuffle(names).slice(0,Math.min(6,names.length));
+  var pts=[38,27,18,11,6,3];
+  return {q:text,cat:"El más… de la familia",generic:true,
+    a:order.map(function(n,i){return [n,pts[i]||3];})};
+}
+function buildQuestions(){
+  var names=parseNames(), qs=[];
+  var navPool=BANCO.filter(function(x){return x.id.indexOf("nav-")===0;});
+  var allPool=BANCO.slice();
+  if(S.mode==="generico"){
+    qs=shuffle(GENERICAS).slice(0,S.rounds).map(function(t){return genericQuestion(t,names);});
+  }else if(S.mode==="navidad"){
+    qs=shuffle(navPool).slice(0,S.rounds);
+  }else{
+    qs=shuffle(allPool).slice(0,S.rounds);
+    if(names.length>=4){
+      var genCount=S.rounds>=5?2:1;
+      var gens=shuffle(GENERICAS).slice(0,genCount).map(function(t){return genericQuestion(t,names);});
+      gens.forEach(function(g,i){
+        var pos=Math.min(qs.length-1, 1+i*2);
+        qs[pos]=g;
+      });
+    }
+  }
+  S.questions=qs;
+  S.usedIds={};
+  qs.forEach(function(q){if(q.id)S.usedIds[q.id]=true;});
+}
+function curQ(){return S.questions[S.roundIdx];}
+function srcLine(q){
+  return q.generic
+    ? "Plantilla «El más ___ de la familia» · orden por votos de la familia"
+    : "Banco editorial · "+esc(q.cat)+" · puntos estimados";
+}
+
+/* ===== Pantalla: crear partida ===== */
+function screenSetup(){
+  S.screen="setup"; renderScorebar();
+  app.innerHTML=
+  '<section class="card">'+
+    '<p class="eyebrow">🎄 Concurso familiar · En vivo</p>'+
+    '<h2 class="big">Dos familias.<br> Un solo tablero.</h2>'+
+    '<p class="lede">Cara a cara con pulsador, respuestas que se revelan, tres ✕ y el robo. '+
+    'Al final, <b>Premio rápido</b> y cada participante elige su app de <b>AppsMike</b>. '+
+    'Ponlo en la TV o juega desde el celular: una persona conduce y toca las respuestas.</p>'+
+    '<div class="err" id="setupErr" role="alert"></div>'+
+    '<div class="grid2">'+
+      '<div class="field famA"><label class="f" for="famA">🟡 Familia 1 <span class="hint">Pulsa con la tecla A</span></label>'+
+      '<input type="text" id="famA" maxlength="28" value="'+esc(S.famA)+'" autocomplete="off"></div>'+
+      '<div class="field famB"><label class="f" for="famB">🔵 Familia 2 <span class="hint">Pulsa con la tecla L</span></label>'+
+      '<input type="text" id="famB" maxlength="28" value="'+esc(S.famB)+'" autocomplete="off"></div>'+
+    '</div>'+
+    '<div class="field"><label class="f">Rondas</label><div class="seg" id="segRounds">'+
+      segBtn("rounds",3,"3 rondas","Exprés · ~10 min")+
+      segBtn("rounds",4,"4 rondas","Clásica · ~15 min")+
+      segBtn("rounds",5,"5 rondas","Completa · ~20 min")+
+    '</div></div>'+
+    '<div class="field"><label class="f">Preguntas</label><div class="seg" id="segMode">'+
+      segBtn("mode","mixto","Mixto","Navidad, familia y celular")+
+      segBtn("mode","navidad","Navidad","Solo espíritu navideño")+
+      segBtn("mode","generico","El más… de la familia","Con sus nombres")+
+    '</div></div>'+
+    '<div class="field"><label class="f" for="names">Integrantes de la familia '+
+      '<span class="hint">Para las rondas «El más ___ de la familia». Sepáralos con comas, mínimo 4.</span></label>'+
+      '<textarea id="names" rows="2">'+esc(S.names)+'</textarea></div>'+
+    '<div class="row"><button class="btn btn-gold" id="startBtn" type="button">▶ ¡A jugar!</button></div>'+
+    '<p class="note mt">🏆 <b>Premios del evento:</b> la familia ganadora juega el Premio rápido; '+
+    'cada participante elige una app AppsMike (6 meses Pro o desbloqueo) y el código le llega por correo con enlace privado. '+
+    'Es código de App Store: si juegas en Android, guárdalo o regálalo.</p>'+
+  '</section>';
+  wireSeg("segRounds","rounds",true);
+  wireSeg("segMode","mode",false);
+  document.getElementById("startBtn").addEventListener("click",startGame);
+  if(document.documentElement.dataset.hatchTarget==="tv"){
+    document.getElementById("startBtn").focus();
+  }
+}
+function segBtn(key,val,label,small){
+  var on=String(S[key])===String(val);
+  return '<button type="button" data-val="'+val+'" aria-pressed="'+on+'">'+label+'<small>'+small+'</small></button>';
+}
+function wireSeg(id,key,numeric){
+  var box=document.getElementById(id);
+  box.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    S[key]=numeric?parseInt(b.dataset.val,10):b.dataset.val;
+    Array.prototype.forEach.call(box.children,function(c){
+      c.setAttribute("aria-pressed",String(c===b));});
+    beep(740,.1,"triangle",.1);
+  });
+}
+function startGame(){
+  S.famA=document.getElementById("famA").value.trim()||"Familia 1";
+  S.famB=document.getElementById("famB").value.trim()||"Familia 2";
+  S.names=document.getElementById("names").value;
+  var err=document.getElementById("setupErr");
+  if(S.mode==="generico"&&parseNames().length<4){
+    err.textContent="Para «El más… de la familia» necesito al menos 4 nombres de integrantes.";
+    err.classList.add("on");
+    document.getElementById("names").focus();
+    return;
+  }
+  err.classList.remove("on");
+  S.scores=[0,0]; S.roundIdx=0; S.lastWinner=null;
+  S.prizeApp=null; S.email="";
+  buildQuestions();
+  sndWin();
+  screenFace();
+}
+
+/* ===== Cara a cara ===== */
+function screenFace(armed){
+  S.screen="face"; S.buzzed=null; S.armed=!!armed; S.control=null;
+  S.revealed={}; S.bank=0; S.strikes=0; S.phase="face";
+  renderScorebar();
+  var q=curQ();
+  app.innerHTML=
+  '<section class="card">'+
+    '<p class="eyebrow center">Ronda '+(S.roundIdx+1)+' de '+S.rounds+' · Cara a cara</p>'+
+    '<div class="faceq">'+
+      (S.armed
+        ? '<p class="qq">'+esc(q.q)+'</p><p class="src">'+srcLine(q)+'</p>'
+        : '<p class="qq">¿Listos?</p><p class="src">Un jugador de cada familia, mano sobre su pulsador. '+
+          'Cuando aparezca la pregunta, el primero que pulse manda.</p>')+
+    '</div>'+
+    (S.armed
+      ? '<div class="buzzers">'+
+          buzzerHTML(0)+buzzerHTML(1)+
+        '</div><p class="buzzmsg" id="buzzMsg"></p><div id="buzzActions"></div>'
+      : '<div class="row mt"><button class="btn btn-red" id="armBtn" type="button">🔔 Mostrar pregunta y armar pulsadores</button></div>')+
+  '</section>';
+  if(!S.armed){
+    document.getElementById("armBtn").addEventListener("click",function(){
+      beep(520,.15,"triangle",.14); screenFace(true);
+    });
+  }else{
+    document.getElementById("buzz0").addEventListener("click",function(){buzz(0);});
+    document.getElementById("buzz1").addEventListener("click",function(){buzz(1);});
+  }
+}
+function buzzerHTML(i){
+  return '<button type="button" class="buzzer '+(i===0?"a":"b")+'" id="buzz'+i+'" aria-label="Pulsador de '+esc(famName(i))+'">'+
+    '<span class="who">'+esc(famName(i))+'</span>'+
+    '<span class="press">¡Pulsa primero!</span>'+
+    '<span class="key">Tecla '+(i===0?"A":"L")+'</span></button>';
+}
+function buzz(i){
+  if(S.screen!=="face"||!S.armed||S.buzzed!==null) return;
+  S.buzzed=i; sndBuzz();
+  if(navigator.vibrate) navigator.vibrate(60);
+  var mine=document.getElementById("buzz"+i), other=document.getElementById("buzz"+(1-i));
+  mine.classList.add("won"); other.disabled=true;
+  document.getElementById("buzzMsg").innerHTML=
+    '🔔 ¡<span class="'+(i===0?"a":"b")+'">'+esc(famName(i))+'</span> pulsa primero!';
+  document.getElementById("buzzActions").innerHTML=
+    '<p class="note center">Conductor: pregúntale su respuesta. Si está en el tablero, su familia juega la ronda. '+
+    'Si no está, marca la ✕ en el tablero o cede el control.</p>'+
+    '<div class="row mt">'+
+      '<button class="btn btn-gold" id="playBtn" type="button">Juega '+esc(famName(i))+'</button>'+
+      '<button class="btn btn-ghost" id="cedeBtn" type="button">Cede el tablero a '+esc(famName(1-i))+'</button>'+
+    '</div>';
+  document.getElementById("playBtn").addEventListener("click",function(){beginBoard(i);});
+  document.getElementById("cedeBtn").addEventListener("click",function(){beginBoard(1-i);});
+  renderScorebar();
+}
+document.addEventListener("keydown",function(e){
+  if(S.screen!=="face"||!S.armed||S.buzzed!==null) return;
+  var k=e.key.toLowerCase();
+  if(k==="a") buzz(0);
+  else if(k==="l") buzz(1);
+});
+
+/* ===== Tablero de ronda ===== */
+function beginBoard(control){
+  S.control=control; S.screen="board"; S.phase="play";
+  renderBoard();
+}
+function renderBoard(){
+  renderScorebar();
+  var q=curQ();
+  var stealing=S.phase==="steal";
+  var turnTeam=stealing?1-S.control:S.control;
+  var tiles=q.a.map(function(pair,i){
+    var rev=!!S.revealed[i];
+    return '<button type="button" class="tile '+(rev?"revealed":"hidden-tile")+'" data-i="'+i+'" '+(rev?"disabled":"")+'>'+
+      '<span class="n">'+(i+1)+'</span>'+
+      '<span class="ans">'+(rev?esc(pair[0]):"· · · · · ·")+'</span>'+
+      '<span class="p">'+(rev?pair[1]:"")+'</span></button>';
+  }).join("");
+  var strikes=[0,1,2].map(function(i){
+    return '<span class="'+(i<S.strikes?"on":"")+'">✕</span>';}).join("");
+  app.innerHTML=
+  '<section class="card">'+
+    '<div class="boardhead">'+
+      '<p class="eyebrow">Ronda '+(S.roundIdx+1)+' de '+S.rounds+'</p>'+
+      '<p class="qq">'+esc(q.q)+'</p>'+
+      '<p class="src">'+srcLine(q)+' · Banco: <b style="color:var(--gold2)">'+S.bank+' puntos</b></p>'+
+      '<div class="strikes" aria-label="'+S.strikes+' de 3 equis">'+strikes+'</div>'+
+    '</div>'+
+    (stealing
+      ? '<p class="banner steal">🚨 ¡ROBO! '+esc(famName(turnTeam))+' tiene una sola respuesta para llevarse los '+S.bank+' puntos del banco.</p>'
+      : '<p class="banner turn">🎤 Juega '+esc(famName(turnTeam))+' · Conductor: toca la respuesta que dijeron. Si no está en el tablero, marca ✕.</p>')+
+    '<div class="tiles">'+tiles+'</div>'+
+    '<div class="row">'+
+      (stealing
+        ? '<button class="btn btn-red" id="stealFail" type="button">✕ No acertó el robo</button>'
+        : '<button class="btn btn-red" id="xBtn" type="button">✕ Respuesta incorrecta</button>')+
+    '</div>'+
+  '</section>';
+  Array.prototype.forEach.call(app.querySelectorAll(".tile:not([disabled])"),function(t){
+    t.addEventListener("click",function(){reveal(parseInt(t.dataset.i,10));});
+  });
+  var xb=document.getElementById("xBtn");
+  if(xb) xb.addEventListener("click",addStrike);
+  var sf=document.getElementById("stealFail");
+  if(sf) sf.addEventListener("click",function(){flashX(); sndX(); endRound(S.control,false);});
+}
+function reveal(i){
+  if(S.revealed[i]) return;
+  S.revealed[i]=true;
+  S.bank+=curQ().a[i][1];
+  sndReveal();
+  var all=curQ().a.every(function(_,j){return S.revealed[j];});
+  if(S.phase==="steal"){ endRound(1-S.control,true); return; }
+  if(all){ endRound(S.control,false); return; }
+  renderBoard();
+}
+function addStrike(){
+  S.strikes++; flashX(); sndX();
+  if(navigator.vibrate) navigator.vibrate([40,40,40]);
+  if(S.strikes>=3){ S.phase="steal"; }
+  setTimeout(renderBoard,420);
+}
+function flashX(){
+  var f=document.getElementById("xflash");
+  f.classList.add("on");
+  setTimeout(function(){f.classList.remove("on");},650);
+}
+function endRound(winner,stolen){
+  S.scores[winner]+=S.bank;
+  S.lastWinner=winner;
+  S.screen="roundend";
+  renderScorebar();
+  sndWin();
+  var q=curQ();
+  var rest=q.a.map(function(pair,i){
+    return '<div class="fmrow"><span>'+(S.revealed[i]?"✅":"▫️")+' '+esc(pair[0])+'</span><span class="p">'+pair[1]+'</span></div>';
+  }).join("");
+  var isLast=S.roundIdx>=S.rounds-1;
+  app.innerHTML=
+  '<section class="card center">'+
+    '<p class="eyebrow">Fin de la ronda '+(S.roundIdx+1)+'</p>'+
+    '<h2 class="big">'+(stolen?"🚨 ¡Robo consumado! ":"")+'¡'+esc(famName(winner))+' se lleva '+S.bank+' puntos!</h2>'+
+    '<div class="finalscore">'+
+      '<div class="fs a"><div class="nm">'+esc(S.famA)+'</div><div class="pts">'+S.scores[0]+'</div></div>'+
+      '<div class="vs">—</div>'+
+      '<div class="fs b"><div class="nm">'+esc(S.famB)+'</div><div class="pts">'+S.scores[1]+'</div></div>'+
+    '</div>'+
+    '<p class="note">El tablero completo de «'+esc(q.q)+'»:</p>'+
+    '<div class="fmrows" style="text-align:left">'+rest+'</div>'+
+    '<div class="row mt">'+
+      (isLast
+        ? '<button class="btn btn-gold" id="nextBtn" type="button">🏆 Al Premio rápido</button>'
+        : '<button class="btn btn-gold" id="nextBtn" type="button">Ronda '+(S.roundIdx+2)+' →</button>')+
+    '</div>'+
+  '</section>';
+  document.getElementById("nextBtn").addEventListener("click",function(){
+    if(isLast) screenFmIntro();
+    else { S.roundIdx++; screenFace(); }
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ===== Premio rápido ===== */
+function fmTeam(){
+  if(S.scores[0]===S.scores[1]) return S.lastWinner==null?0:S.lastWinner;
+  return S.scores[0]>S.scores[1]?0:1;
+}
+function screenFmIntro(){
+  S.screen="fmintro";
+  S.fm.team=fmTeam();
+  renderScorebar();
+  var tie=S.scores[0]===S.scores[1];
+  app.innerHTML=
+  '<section class="card center">'+
+    '<p class="eyebrow">⭐ Premio rápido</p>'+
+    '<h2 class="big">¡'+esc(famName(S.fm.team))+' juega por el premio mayor!</h2>'+
+    '<p class="lede" style="margin-left:auto;margin-right:auto">'+
+      (tie?"Empate en el marcador: juega la familia que ganó la última ronda. ":"")+
+      'Un jugador responde <b>5 preguntas en 75 segundos</b>. Cada respuesta suma los puntos del tablero. '+
+      'Si llegan a <b>100 puntos</b>, se llevan el premio mayor del evento.</p>'+
+    '<p class="note">Conductor: lee la pregunta y toca la respuesta que diga el jugador. '+
+    'Si dice algo que no está, toca «Sin puntos» y sigue: el reloj no se detiene.</p>'+
+    '<div class="row mt"><button class="btn btn-gold" id="fmStart" type="button">⏱️ ¡Corre el reloj!</button></div>'+
+  '</section>';
+  document.getElementById("fmStart").addEventListener("click",startFm);
+}
+function startFm(){
+  var pool=BANCO.filter(function(x){return !S.usedIds[x.id];});
+  if(pool.length<5) pool=BANCO.slice();
+  S.fm.qs=shuffle(pool).slice(0,5);
+  S.fm.idx=0; S.fm.answers=[]; S.fm.total=0; S.fm.left=75;
+  S.screen="fm";
+  renderFm();
+  clearInterval(S.fm.timer);
+  S.fm.timer=setInterval(function(){
+    S.fm.left-=0.25;
+    var bar=document.getElementById("fmBar"), num=document.getElementById("fmNum");
+    if(bar) bar.style.width=Math.max(0,S.fm.left/75*100)+"%";
+    if(num) num.textContent=Math.ceil(Math.max(0,S.fm.left));
+    if(S.fm.left<=10.25&&S.fm.left>0&&Math.abs(S.fm.left-Math.round(S.fm.left))<0.13) beep(1046,.08,"square",.06);
+    if(S.fm.left<=0){
+      clearInterval(S.fm.timer);
+      while(S.fm.answers.length<5) S.fm.answers.push({q:S.fm.qs[S.fm.answers.length].q,ans:"⏰ Sin tiempo",pts:0});
+      sndX();
+      screenWinner();
+    }
+  },250);
+}
+function renderFm(){
+  renderScorebar();
+  var q=S.fm.qs[S.fm.idx];
+  var chips=shuffle(q.a).map(function(pair){
+    return '<button type="button" data-ans="'+esc(pair[0])+'" data-pts="'+pair[1]+'">'+esc(pair[0])+'</button>';
+  }).join("");
+  app.innerHTML=
+  '<section class="card">'+
+    '<p class="eyebrow center">⭐ Premio rápido · Pregunta '+(S.fm.idx+1)+' de 5 · Llevan '+S.fm.total+' puntos</p>'+
+    '<div class="timernum"><span id="fmNum">'+Math.ceil(S.fm.left)+'</span><span style="font-size:.45em;color:var(--mut)"> seg</span></div>'+
+    '<div class="timerwrap"><div class="timerbar" id="fmBar" style="width:'+(S.fm.left/75*100)+'%"></div></div>'+
+    '<div class="faceq"><p class="qq">'+esc(q.q)+'</p>'+
+    '<p class="src">Conductor: toca lo que responda '+esc(famName(S.fm.team))+'</p></div>'+
+    '<div class="chips">'+chips+'</div>'+
+    '<div class="row"><button class="btn btn-ghost" id="fmNone" type="button">Sin puntos · siguiente →</button></div>'+
+  '</section>';
+  Array.prototype.forEach.call(app.querySelectorAll(".chips button"),function(b){
+    b.addEventListener("click",function(){
+      answerFm(b.dataset.ans,parseInt(b.dataset.pts,10));
+    });
+  });
+  document.getElementById("fmNone").addEventListener("click",function(){answerFm("— Sin puntos",0);});
+}
+function answerFm(ans,pts){
+  var q=S.fm.qs[S.fm.idx];
+  S.fm.answers.push({q:q.q,ans:ans,pts:pts});
+  S.fm.total+=pts;
+  if(pts>0) sndReveal(); else beep(300,.15,"triangle",.1);
+  S.fm.idx++;
+  if(S.fm.idx>=5){
+    clearInterval(S.fm.timer);
+    screenWinner();
+  }else renderFm();
+}
+
+/* ===== Ganador ===== */
+function confetti(){
+  var box=document.createElement("div"); box.className="confetti";
+  var colors=["#f2c14e","#e2483d","#5ec8e6","#a3e635","#fff6e3"];
+  var html="";
+  for(var i=0;i<90;i++){
+    html+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+colors[i%colors.length]+
+      ';animation-duration:'+(Math.random()*2.2+2.4).toFixed(2)+'s;animation-delay:'+(Math.random()*.7).toFixed(2)+'s"></i>';
+  }
+  box.innerHTML=html; document.body.appendChild(box);
+  setTimeout(function(){box.remove();},5600);
+}
+function shareText(){
+  return "🎄 Jugamos ¿Qué dijeron? Navidad AppsMike: "+S.famA+" "+S.scores[0]+" — "+S.scores[1]+" "+S.famB+
+    ". ¡Reta a otra familia! "+SHARE_URL;
+}
+function shareRowHTML(){
+  return '<div class="row mt">'+
+    '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareText())+'">💬 Retar por WhatsApp</a>'+
+    '<button class="btn btn-ghost" id="copyBtn" type="button">📋 Copiar reto</button>'+
+  '</div><p class="note center" id="copyMsg" style="margin-top:10px"></p>';
+}
+function wireShare(){
+  var c=document.getElementById("copyBtn");
+  if(!c) return;
+  c.addEventListener("click",function(){
+    var msg=document.getElementById("copyMsg");
+    function done(){msg.textContent="✅ Reto copiado. Pégalo donde quieras.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareText()).then(done,function(){msg.textContent=shareText();});
+    }else msg.textContent=shareText();
+  });
+}
+function screenWinner(){
+  S.screen="winner";
+  renderScorebar();
+  sndWin(); confetti();
+  var champ=fmTeam();
+  var fmWon=S.fm.total>=100;
+  var rows=S.fm.answers.map(function(r){
+    return '<div class="fmrow"><span>'+esc(r.q)+'<br><b style="color:var(--gold2)">'+esc(r.ans)+'</b></span><span class="p">'+r.pts+'</span></div>';
+  }).join("");
+  app.innerHTML=
+  '<section class="card">'+
+    '<div class="trophy"><div class="cup">🏆</div>'+
+    '<p class="eyebrow">Familia campeona</p>'+
+    '<h2 class="big">¡'+esc(famName(champ))+'!</h2></div>'+
+    '<div class="finalscore">'+
+      '<div class="fs a"><div class="nm">'+esc(S.famA)+'</div><div class="pts">'+S.scores[0]+'</div></div>'+
+      '<div class="vs">—</div>'+
+      '<div class="fs b"><div class="nm">'+esc(S.famB)+'</div><div class="pts">'+S.scores[1]+'</div></div>'+
+    '</div>'+
+    '<p class="banner '+(fmWon?"turn":"steal")+'">'+
+      (fmWon
+        ? "⭐ ¡Premio rápido ganado con "+S.fm.total+" puntos! Se llevan el premio mayor del evento."
+        : "⭐ Premio rápido: "+S.fm.total+" de 100 puntos. ¡Estuvo cerca! El premio de participante sigue en pie.")+
+    '</p>'+
+    '<div class="fmrows">'+rows+'</div>'+
+    '<div class="row mt"><button class="btn btn-gold" id="prizeBtn" type="button">🎁 Elegir mi app de premio</button></div>'+
+    shareRowHTML()+
+    '<div class="row mt"><button class="btn btn-ghost" id="againBtn" type="button">↻ Jugar otra vez</button></div>'+
+  '</section>';
+  wireShare();
+  document.getElementById("prizeBtn").addEventListener("click",screenPrize);
+  document.getElementById("againBtn").addEventListener("click",playAgain);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function playAgain(){
+  var keep={famA:S.famA,famB:S.famB,names:S.names,rounds:S.rounds,mode:S.mode,sound:S.sound};
+  clearInterval(S.fm&&S.fm.timer);
+  S=freshState();
+  S.famA=keep.famA; S.famB=keep.famB; S.names=keep.names;
+  S.rounds=keep.rounds; S.mode=keep.mode; S.sound=keep.sound;
+  screenSetup();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ===== Premio: elegir app + correo ===== */
+function screenPrize(){
+  S.screen="prize";
+  renderScorebar();
+  var cards=APPS.map(function(a,i){
+    return '<button type="button" class="app" data-i="'+i+'" aria-pressed="'+(S.prizeApp===i)+'">'+
+      '<span class="ic" style="background:'+a.color+'">M</span>'+
+      '<h3>'+a.name+'</h3><p>'+a.desc+'</p>'+
+      '<span class="tag'+(a.tag==="Al publicar"?" soon":"")+'">'+a.prize+' · '+a.tag+'</span></button>';
+  }).join("");
+  app.innerHTML=
+  '<section class="card">'+
+    '<p class="eyebrow">🎁 Tu premio AppsMike</p>'+
+    '<h2 class="big">Elige tu app</h2>'+
+    '<p class="lede">Cada participante elige <b>una app</b>. Deja tu correo y en el evento el código te llega '+
+    'por correo con un <b>enlace privado</b> — nunca aparece en la TV. Es código de <b>App Store</b>: '+
+    'si juegas en Android, guárdalo para tu iPhone o regálalo a quien quieras.</p>'+
+    '<div class="err" id="prizeErr" role="alert"></div>'+
+    '<div class="apps">'+cards+'</div>'+
+    '<div class="field"><label class="f" for="email">Tu correo '+
+      '<span class="hint">Ahí llega tu código con enlace privado. Revisa que esté bien escrito.</span></label>'+
+      '<input type="email" id="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" value="'+esc(S.email)+'"></div>'+
+    '<div class="row"><button class="btn btn-gold" id="claimBtn" type="button">📩 Quiero mi código por correo</button></div>'+
+    '<p class="note mt">Las apps marcadas «al publicar» entregan su código en cuanto estén en la App Store. '+
+    'Nada de contraseñas: solo tu correo para enviarte el premio.</p>'+
+  '</section>';
+  Array.prototype.forEach.call(app.querySelectorAll(".app"),function(b){
+    b.addEventListener("click",function(){
+      S.prizeApp=parseInt(b.dataset.i,10);
+      Array.prototype.forEach.call(app.querySelectorAll(".app"),function(c){
+        c.setAttribute("aria-pressed",String(c===b));});
+      sndReveal();
+    });
+  });
+  document.getElementById("claimBtn").addEventListener("click",claimPrize);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+var TYPO_DOMAINS={"gmial.com":"gmail.com","gamil.com":"gmail.com","gmail.con":"gmail.com","gmail.co":"gmail.com",
+  "hotmial.com":"hotmail.com","hotmail.con":"hotmail.com","outlok.com":"outlook.com","yaho.com":"yahoo.com",
+  "icloud.con":"icloud.com","live.con":"live.com"};
+function claimPrize(){
+  var err=document.getElementById("prizeErr");
+  var email=document.getElementById("email").value.trim().toLowerCase();
+  function fail(msg){err.textContent=msg;err.classList.add("on");sndX();}
+  if(S.prizeApp===null){fail("Primero elige tu app de premio 👆");return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    fail("Ese correo no se ve completo. Debe ser algo como tu@correo.com");return;
+  }
+  var domain=email.split("@")[1];
+  if(TYPO_DOMAINS[domain]){
+    fail("¿Quisiste decir @"+TYPO_DOMAINS[domain]+"? Corrige el correo y vuelve a tocar el botón.");
+    return;
+  }
+  err.classList.remove("on");
+  S.email=email;
+  screenDone();
+}
+function screenDone(){
+  S.screen="done";
+  renderScorebar();
+  sndWin(); confetti();
+  var a=APPS[S.prizeApp];
+  app.innerHTML=
+  '<section class="card success">'+
+    '<div class="big-check">✓</div>'+
+    '<h2 class="big">¡Premio apartado!</h2>'+
+    '<p class="lede" style="margin-left:auto;margin-right:auto">Tu elección quedó guardada en esta partida. '+
+    'En el evento, tu código llega a tu correo con un enlace privado que expira: ábrelo y canjéalo en la App Store.</p>'+
+    '<div class="summary">'+
+      '🎁 App elegida: <b>'+a.name+'</b> ('+a.prize.toLowerCase()+(a.tag==="Al publicar"?", al publicar":"")+')<br>'+
+      '📩 Correo: <b>'+esc(S.email)+'</b><br>'+
+      '🏆 Marcador: <b>'+esc(S.famA)+' '+S.scores[0]+' — '+S.scores[1]+' '+esc(S.famB)+'</b><br>'+
+      '⭐ Premio rápido: <b>'+S.fm.total+' puntos</b>'+
+    '</div>'+
+    '<p class="note">¿No te llega en el evento? Revisa spam y pide reenvío al conductor. '+
+    'El código es de App Store: guardable y regalable.</p>'+
+    shareRowHTML()+
+    '<div class="row mt">'+
+      '<button class="btn btn-gold" id="againBtn" type="button">↻ Jugar otra vez</button>'+
+      '<button class="btn btn-ghost" id="fixBtn" type="button">Cambiar app o correo</button>'+
+    '</div>'+
+  '</section>';
+  wireShare();
+  document.getElementById("againBtn").addEventListener("click",playAgain);
+  document.getElementById("fixBtn").addEventListener("click",screenPrize);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+screenSetup();
+</script>
+</body>
+</html>
