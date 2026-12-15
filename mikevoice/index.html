@@ -49,12 +49,25 @@
       "url": "https://apps.mikeruiz.com.mx/mikevoice/",
       "installUrl": "https://apps.apple.com/mx/app/mikevoice/id6842021893",
       "downloadUrl": "https://apps.apple.com/mx/app/mikevoice/id6842021893",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MXN", "url": "https://apps.apple.com/mx/app/mikevoice/id6842021893" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MXN",
+        "url": "https://apps.apple.com/mx/app/mikevoice/id6842021893"
+      },
       "image": "https://apps.mikeruiz.com.mx/mikevoice/assets/og.jpg?v=20261214",
       "inLanguage": "es-MX",
       "publisher": {
         "@id": "https://apps.mikeruiz.com.mx/#org"
-      }
+      },
+      "softwareVersion": "1.1",
+      "featureList": [
+        "Transcripción de voz en el iPhone",
+        "Limpieza de lenguaje: Sin groserías en Gratis, Texto limpio y Formal en Pro",
+        "Importar y escuchar PDF, ePub, TXT y MD (Pro)",
+        "Resumen en el iPhone (Pro)",
+        "Lectura en voz alta de 1× a 3×"
+      ]
     },
     {
       "@type": "WebPage",
@@ -62,7 +75,7 @@
       "url": "https://apps.mikeruiz.com.mx/mikevoice/",
       "name": "MikeVoice · Habla y queda escrito. Copia y te lo lee.",
       "inLanguage": "es-MX",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-14",
       "isPartOf": {
         "@id": "https://apps.mikeruiz.com.mx/#web"
       },
@@ -111,7 +124,7 @@
           "name": "¿Ya está disponible?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. MikeVoice ya está en el App Store desde el 13 de diciembre de 2026. Se descarga gratis para iPhone; Pro es opcional."
+            "text": "Sí. MikeVoice ya está en el App Store desde el 13 de diciembre de 2026. Descárgala gratis para iPhone; Pro es opcional."
           }
         },
         {
@@ -180,6 +193,30 @@
         },
         {
           "@type": "Question",
+          "name": "¿Qué hay de nuevo en MikeVoice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La versión 1.1 de MikeVoice, ya disponible, trae limpieza de lenguaje al transcribir, importación de PDF, ePub, TXT y MD, y resumen en el iPhone; importar y resumir son Pro. La 1.2, con lectura automática de lo copiado y conector con MikeConnect, llega muy pronto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿MikeVoice quita las groserías de lo que dicto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí: MikeVoice tiene el nivel «Sin groserías» en Gratis, y con Pro «Texto limpio» y «Formal», que además quitan muletillas. Tu grabación y el texto original quedan intactos y todo ocurre en tu iPhone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿MikeVoice lee solo lo que copio al abrirla?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todavía no en la versión del App Store: la lectura automática llega muy pronto en MikeVoice 1.2. La activarás una vez y solo leerá texto recién copiado, nunca códigos cortos."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Hay versión para Android?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -233,6 +270,7 @@
       <span>MikeVoice</span>
     </a>
     <nav class="nav-links" aria-label="Secciones">
+      <a href="#novedades">Novedades</a>
       <a href="#origen">Historia</a>
       <a href="#funciones">Funciones</a>
       <a href="#precio">Precio</a>
@@ -288,6 +326,69 @@
         <li><svg aria-hidden="true"><use href="#i-cloud-off"/></svg>Tu audio no se sube</li>
         <li><svg aria-hidden="true"><use href="#i-globe"/></svg>Español e inglés</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- 2b · NOVEDADES 1.1 (disponible) y 1.2 (muy pronto) -->
+  <section id="novedades" aria-labelledby="novedades-h">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <span class="eyebrow">Nuevo en la 1.1 · ya disponible</span>
+          <h2 class="h2" id="novedades-h">Dictas como hablas. <span class="grad">Queda como lo necesitas compartir.</span></h2>
+          <p class="lead">Al transcribir eliges cómo quieres el texto: con o sin groserías, sin muletillas o en tono formal. Tu grabación y el texto original quedan intactos.</p>
+          <ul class="checks">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Tal cual:</strong> lo que dijiste, palabra por palabra.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Sin groserías:</strong> las cambia sin perder el sentido. Incluido en Gratis.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Texto limpio</strong> <span class="pro-note">Pro</span><strong>:</strong> además quita muletillas y repeticiones.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Formal</strong> <span class="pro-note">Pro</span><strong>:</strong> además cambia modismos a un español neutro.</span></li>
+          </ul>
+        </div>
+        <div class="ui reveal" role="group" aria-label="Ejemplo de limpieza de lenguaje en nivel Formal">
+          <div class="ui-head"><span class="ui-title">Lenguaje</span><span class="chip">Formal · Pro</span></div>
+          <h3 class="mini-h">Dictado</h3>
+          <p>«Es que em, tipo, no sé, o sea, mañana lo vemos, ¿no?»</p>
+          <h3 class="mini-h">Listo para enviar</h3>
+          <p><strong>«Mañana lo vemos.»</strong></p>
+          <h3 class="mini-h">Dictado</h3>
+          <p>«Este, bueno, pues el tipo de cambio es que subió.»</p>
+          <h3 class="mini-h">Listo para enviar</h3>
+          <p><strong>«El tipo de cambio subió.»</strong></p>
+          <p class="footnote">Puedes cambiar el nivel en cada nota, ver el original y deshacer; con Pro agregas tus propias palabras en «Mis palabras». Todo ocurre en tu iPhone, sin internet. Son reglas, no una persona: revisa antes de enviar.</p>
+        </div>
+      </div>
+
+      <div class="bento">
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>
+          <h3>Importa y escucha <span class="pro-note">Pro</span></h3>
+          <p>PDF, ePub, TXT y MD: los importas y los escuchas, viendo palabra por palabra.</p>
+        </article>
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <h3>Resumen en el iPhone <span class="pro-note">Pro</span></h3>
+          <p>De tus notas y también de tus lecturas, con Apple Intelligence en el dispositivo cuando está disponible.</p>
+        </article>
+        <article class="tile reveal">
+          <svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>
+          <h3>Nuevo logo</h3>
+          <p>Micrófono, M y renglones: lo que dices, convertido en texto.</p>
+        </article>
+      </div>
+
+      <div class="pronto reveal" data-pronto>
+        <p class="pronto-h"><span class="badge badge-alt">Muy pronto · versión 1.2</span> Todavía no está en el App Store.</p>
+        <div class="pronto-grid">
+          <article class="tile">
+            <h3>Copia, abre y te lo lee</h3>
+            <p>Copias un texto, abres MikeVoice y cae en Leer: empieza solo, sin tocar nada. Lo activas una vez. Solo lee lo recién copiado, nunca códigos cortos, y siempre tendrás «Deshacer» a la vista.</p>
+          </article>
+          <article class="tile">
+            <h3>Conector MikeConnect</h3>
+            <p>Capturas un audio o un texto en MikeConnect y llega solo a MikeVoice, con confirmación de entrega. MikeConnect tampoco está publicada todavía.</p>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -360,6 +461,7 @@
           <button class="seg-btn" type="button" aria-pressed="true" data-view="resumen">Resumen</button>
         </div>
         <p class="footnote">En iOS 26 con Apple Intelligence, el resumen lo redacta el modelo de Apple dentro de tu iPhone. En otros iPhone, MikeVoice arma el resumen con las frases clave de tu nota. Puede equivocarse: revísalo antes de usarlo para algo importante.</p>
+        <p class="footnote">También puedes resumir lo que tienes en Leer (Original o Resumen); ahí se necesita Apple Intelligence.</p>
       </div>
 
       <div class="ui reveal" role="group" aria-label="Ejemplo: nota Pantalla de inicio">
@@ -394,7 +496,7 @@
       <div class="reveal">
         <span class="eyebrow">Lectura en voz alta</span> <span class="pro-tag">Pro</span>
         <h2 class="h2">También lee <span class="grad">tus documentos.</span></h2>
-        <p class="lead">Con Pro, importa un PDF, un ePub, un TXT o un MD y escúchalo. Las velocidades de 1× a 3× también están en Gratis. Toca una:</p>
+        <p class="lead">Con Pro, importa un PDF, un ePub, un TXT o un MD y escúchalo palabra por palabra. Las velocidades de 1× a 3× también están en Gratis. Toca una:</p>
 
         <div class="speeds" role="group" aria-label="Velocidad de lectura del ejemplo Manual de bienvenida, que dura 12 minutos a 1×">
           <button class="speed" type="button" aria-pressed="false" data-speed="1">1×</button>
@@ -526,6 +628,7 @@
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Hasta 10 notas de voz guardadas</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Transcripción en tu iPhone, en español o inglés (un idioma)</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Escucha lo que pegas, de 1× a 3×</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Limpieza «Sin groserías» al transcribir</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Hasta 10 lecturas guardadas y 3 escuchas sin guardar al día</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin cuenta y sin subir tu audio</li>
           </ul>
@@ -539,6 +642,7 @@
           <ul>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Notas y lecturas sin tope</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Vista palabra por palabra</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Texto limpio, Formal y «Mis palabras»</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Importa PDF, ePub, TXT y MD</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Resúmenes, pendientes y búsqueda</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Comparte audio y texto, y respalda</li>
@@ -647,6 +751,18 @@
         <p>No siempre: la transcripción y el resumen de MikeVoice dependen del ruido, de cómo hablas y del modelo de tu iPhone. El diccionario personal ayuda con nombres y palabras difíciles. Revisa el texto antes de usarlo para algo importante.</p>
       </details>
       <details>
+        <summary>¿Qué hay de nuevo en MikeVoice?</summary>
+        <p>La versión 1.1 de MikeVoice, ya disponible, trae limpieza de lenguaje al transcribir, importación de PDF, ePub, TXT y MD, y resumen en el iPhone; importar y resumir son Pro. La 1.2, con lectura automática de lo copiado y conector con MikeConnect, llega muy pronto.</p>
+      </details>
+      <details>
+        <summary>¿MikeVoice quita las groserías de lo que dicto?</summary>
+        <p>Sí: MikeVoice tiene el nivel «Sin groserías» en Gratis, y con Pro «Texto limpio» y «Formal», que además quitan muletillas. Tu grabación y el texto original quedan intactos y todo ocurre en tu iPhone.</p>
+      </details>
+      <details>
+        <summary>¿MikeVoice lee solo lo que copio al abrirla?</summary>
+        <p>Todavía no en la versión del App Store: la lectura automática llega muy pronto en MikeVoice 1.2. La activarás una vez y solo leerá texto recién copiado, nunca códigos cortos.</p>
+      </details>
+      <details>
         <summary>¿Hay versión para Android?</summary>
         <p>Por ahora MikeVoice es solo para iPhone y funciona en iOS 17 o posterior.</p>
       </details>
@@ -728,7 +844,7 @@
     </nav>
     <p>Las transcripciones y los resúmenes de MikeVoice pueden tener errores; revísalos antes de usarlos para algo importante. Las notas, nombres, documentos y duraciones de esta página son ejemplos ilustrativos.</p>
     <p style="margin-top:8px">© 2026 AppsMike</p>
-    <p style="margin-top:4px">Actualizado el <time datetime="2026-12-13">13 de diciembre de 2026</time></p>
+    <p style="margin-top:4px">Actualizado el <time datetime="2026-12-14">14 de diciembre de 2026</time></p>
     <p class="pie-oficial" style="margin-top:8px">Soporte: <a href="mailto:soporte@mikeruiz.com.mx">soporte@mikeruiz.com.mx</a><br>iPhone, iPad y App Store son marcas registradas de Apple Inc.</p>
   </div>
 </footer>

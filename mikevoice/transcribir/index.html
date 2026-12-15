@@ -39,7 +39,7 @@
    "name": "Transcribir notas de voz sin internet en iPhone · MikeVoice",
    "description": "Dicta en español o inglés y obtén el texto en tu iPhone, sin internet ni cuenta. Qué hace MikeVoice al transcribir y cuáles son sus límites.",
    "inLanguage": "es-MX",
-   "dateModified": "2026-12-12",
+   "dateModified": "2026-12-14",
    "about": {
     "@id": "https://apps.mikeruiz.com.mx/mikevoice/#app"
    },
@@ -93,6 +93,14 @@
     },
     {
      "@type": "Question",
+     "name": "¿Puede quitar las groserías de lo que dicto?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. El nivel «Sin groserías» está en Gratis; con Pro, «Texto limpio» y «Formal» además quitan muletillas. Tu grabación y el texto original quedan intactos, sin internet."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "¿Qué tan exacta es la transcripción?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -112,7 +120,7 @@
      "name": "¿MikeVoice resume las notas?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sí, con Pro: pone título, resumen, pendientes y categoría. Con iOS 26 y Apple Intelligence lo redacta el modelo de Apple en tu iPhone; en otros iPhone usa reglas propias. Revísalo: puede equivocarse."
+      "text": "Sí, con Pro: pone título, resumen, pendientes y categoría. Con iOS 26 y Apple Intelligence lo redacta el modelo de Apple en tu iPhone; en otros iPhone usa reglas propias. En Leer también puedes resumir una lectura, ahí solo con Apple Intelligence. Revísalo: puede equivocarse."
      }
     }
    ]
@@ -155,6 +163,22 @@
       </ol>
     </section>
     <section class="bloque">
+      <h2>Dictas como hablas, queda como lo necesitas compartir</h2>
+      <div class="tabla-scroll">
+        <table>
+          <caption class="sr-only">Niveles de limpieza de lenguaje</caption>
+          <thead><tr><th scope="col">Nivel</th><th scope="col">Plan</th><th scope="col">Qué hace</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tal cual</th><td>Gratis</td><td>Deja lo que dijiste, palabra por palabra</td></tr>
+            <tr><th scope="row">Sin groserías</th><td>Gratis</td><td>Cambia las groserías sin perder el sentido</td></tr>
+            <tr><th scope="row">Texto limpio</th><td>Pro</td><td>Además quita muletillas y repeticiones</td></tr>
+            <tr><th scope="row">Formal</th><td>Pro</td><td>Además cambia modismos a un español neutro</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Puedes cambiar el nivel en cada nota, ver el original y deshacer; la grabación no se altera. Con Pro agregas tus palabras en «Mis palabras». Todo ocurre en el iPhone. Son reglas, no una persona: revisa antes de enviar.</p>
+    </section>
+    <section class="bloque">
       <h2>Qué incluye</h2>
       <div class="cards">
         <article class="card"><h3>En el dispositivo</h3><p>Usa solo el reconocimiento de voz local de iOS; no recurre a internet.</p></article>
@@ -173,9 +197,10 @@
       <h2>Preguntas sobre este tema</h2>
       <details><summary>¿Se puede transcribir sin internet?</summary><p>Sí. MikeVoice usa solo el reconocimiento de voz dentro del iPhone y nunca manda tu audio a internet. Tu iPhone necesita tener disponible el reconocimiento en el dispositivo para tu idioma.</p></details>
       <details><summary>¿Qué idiomas transcribe y lee?</summary><p>Español e inglés. En el plan Gratis usas uno de los dos (el primero con el que grabes o escuches); con Pro usas ambos.</p></details>
+      <details><summary>¿Puede quitar las groserías de lo que dicto?</summary><p>Sí. El nivel «Sin groserías» está en Gratis; con Pro, «Texto limpio» y «Formal» además quitan muletillas. Tu grabación y el texto original quedan intactos, sin internet.</p></details>
       <details><summary>¿Qué tan exacta es la transcripción?</summary><p>Depende del ruido, de cómo hables, del micrófono y del idioma. No publicamos un porcentaje de precisión. Puedes corregir el texto a mano y, con Pro, guardar nombres y palabras en el diccionario personal.</p></details>
       <details><summary>¿Sirve para dictar ideas en el coche o caminando?</summary><p>Sí: tocas el micrófono, hablas y el texto aparece mientras hablas. Si la app se cierra a media nota, al abrirla de nuevo recupera lo grabado. No manipules el teléfono mientras manejas.</p></details>
-      <details><summary>¿MikeVoice resume las notas?</summary><p>Sí, con Pro: pone título, resumen, pendientes y categoría. Con iOS 26 y Apple Intelligence lo redacta el modelo de Apple en tu iPhone; en otros iPhone usa reglas propias. Revísalo: puede equivocarse.</p></details>
+      <details><summary>¿MikeVoice resume las notas?</summary><p>Sí, con Pro: pone título, resumen, pendientes y categoría. Con iOS 26 y Apple Intelligence lo redacta el modelo de Apple en tu iPhone; en otros iPhone usa reglas propias. En Leer también puedes resumir una lectura, ahí solo con Apple Intelligence. Revísalo: puede equivocarse.</p></details>
     </section>
     <p class="relacionadas">Sigue con: <a href="../leer-y-escuchar/">Leer y escuchar</a> · <a href="../buscar-y-organizar/">Buscar</a> · <a href="../privacidad-y-respaldo/">Privacidad y respaldo</a> · <a href="../precios/">Precios</a> · <a href="../calculadora/">Calculadora</a> · <a href="../preguntas/">Preguntas</a></p>
   </div>
@@ -190,8 +215,8 @@
       <a href="/soporte/">Soporte</a>
       <a href="/">AppsMike</a>
     </nav>
-    <p>MikeVoice todavía no está en el App Store. Las transcripciones y los resúmenes pueden tener errores; revísalos antes de usarlos.</p>
-    <p>© 2026 AppsMike · Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></p>
+    <p>MikeVoice ya está en el App Store. Las transcripciones y los resúmenes pueden tener errores; revísalos antes de usarlos.</p>
+    <p>© 2026 AppsMike · Actualizado el <time datetime="2026-12-14">14 de diciembre de 2026</time></p>
     <p class="pie-oficial" style="margin-top:8px">Soporte: <a href="mailto:soporte@mikeruiz.com.mx">soporte@mikeruiz.com.mx</a><br>iPhone, iPad y App Store son marcas registradas de Apple Inc.</p>
   </div>
 </footer>
