@@ -179,6 +179,13 @@ textarea{resize:vertical; min-height:74px; line-height:1.45}
   box-shadow:0 12px 28px rgba(226,72,61,.4)}
 .tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0}
 @media(max-width:640px){.tiles{grid-template-columns:1fr}}
+/* tableros de 6 a 8 respuestas: tiles compactos para que quepan sin romperse */
+.tiles.many{gap:9px}
+.tiles.many .tile{min-height:54px;padding:10px 14px;font-size:clamp(15px,2.2vw,19px);border-radius:14px}
+.tiles.many .tile .n{width:32px;height:32px;font-size:16px}
+.tiles.many .tile .p{font-size:clamp(17px,2.6vw,23px)}
+@media(max-width:640px){.tiles.many .tile{min-height:48px;padding:8px 12px}}
+html[data-hatch-target="tv"] .tiles.many .tile{min-height:42px;padding:7px 12px;font-size:16px}
 .tile{display:flex; align-items:center; gap:14px; width:100%; text-align:left; border-radius:18px;
   padding:16px 18px; font-weight:800; font-size:clamp(17px,2.8vw,23px); min-height:68px;
   background:linear-gradient(180deg, rgba(255,250,240,.13), rgba(255,250,240,.06));
@@ -438,7 +445,6 @@ html[data-hatch-target="tv"] .qrcard .btn{display:none}
   Juega en la TV o en el celular · apps.mikeruiz.com.mx/que-dijeron/</p>
 </div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true"></div>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 "use strict";
@@ -551,11 +557,14 @@ function freshState(){
     prizeApp:null, email:"", sound:true};
 }
 S=freshState();
-var NET={role:null,code:null,peer:null,peerOpen:false,screenConn:null,hostConn:null,
+var NET={role:null,code:null,secret:null,pendingSecret:null,pendingCode:null,
+  sid:null,seq:0,topics:[],codeTopic:null,brokers:[],seen:{},manualSeen:false,
   buzzers:{},presence:[],hostConnected:false,screenConnected:false,myName:"",myTeam:0,
   joinTeam:0,status:"",statusKind:"wait",buzzSent:false,prevScreen:null,lastHostMsg:0,
-  hostKey:null,hostAuthed:false,authFailed:false,authTimer:null,
-  connectTimer:null,attemptTimer:null,autoCode:false,codeTries:0,netbarSig:"",fatalRetry:null};
+  lastScreenMsg:0,hostSid:null,hostSince:0,yielded:false,hostSignedSeen:false,
+  hostKey:null,authFailed:false,authTimer:null,tick:0,
+  autoCode:false,codeTries:0,netbarSig:"",fatalRetry:null};
+var SYNC_VERSION="relay2-2026-12-16";
 var app=document.getElementById("app");
 var scorebar=document.getElementById("scorebar");
 
@@ -877,7 +886,7 @@ function renderBoard(){
     (stealing
       ? '<p class="banner steal">🚨 ¡ROBO! '+esc(famName(turnTeam))+' tiene una sola respuesta para llevarse los '+S.bank+' puntos del banco.</p>'
       : '<p class="banner turn">🎤 Juega '+esc(famName(turnTeam))+' · Conductor: toca la respuesta que dijeron. Si no está en el tablero, marca ✕.</p>')+
-    '<div class="tiles">'+tiles+'</div>'+
+    '<div class="tiles'+(q.a.length>5?" many":"")+'">'+tiles+'</div>'+
     '<div class="row">'+
       (stealing
         ? '<button class="btn btn-red" id="stealFail" type="button">✕ No acertó el robo</button>'
@@ -1231,16 +1240,22 @@ function genCode(){
   for(var i=0;i<4;i++) out+=chars.charAt(Math.floor(Math.random()*chars.length));
   return out;
 }
-function peerIdScreen(code){return "quedijeron1-"+String(code).toLowerCase()+"-pantalla";}
-function peerIdHost(code){return "quedijeron1-"+String(code).toLowerCase()+"-conductor";}
 function roomLink(rol){
   var p=[];
   if(isHomi()) p.push("edicion=homirent");
   p.push("rol="+rol);
   p.push("sala="+encodeURIComponent(NET.code||""));
   if(rol==="conductor"&&NET.hostKey) p.push("clave="+encodeURIComponent(NET.hostKey));
+  if(NET.secret) p.push("s="+encodeURIComponent(NET.secret));
   return SHARE_URL+"?"+p.join("&");
 }
+function genSecret(){
+  var b=new Uint8Array(18);
+  if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(b);
+  else for(var i=0;i<b.length;i++) b[i]=Math.floor(Math.random()*256);
+  return Array.prototype.map.call(b,function(x){return ("0"+x.toString(16)).slice(-2);}).join("");
+}
+function genSid(){return genSecret().slice(0,12);}
 function genKey(){
   var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", out="";
   for(var i=0;i<8;i++) out+=chars.charAt(Math.floor(Math.random()*chars.length));
@@ -1287,7 +1302,7 @@ function updateNetbar(){
       '<button type="button" id="nbExit">Salir</button>';
     sig=["screen",NET.code,NET.hostConnected,NET.status,c.join(",")].join("|");
   }else if(NET.role==="buzzer"){
-    var connOk=!!(NET.hostConn&&NET.hostConn.open);
+    var connOk=!!(NET.lastHostMsg&&Date.now()-NET.lastHostMsg<30000);
     html='<span>🔔 Pulsador</span><span>Sala <span class="code">'+esc(NET.code||"")+'</span></span>'+
       '<span class="dotst '+(connOk?"ok":NET.statusKind==="bad"?"bad":"")+'"></span>'+
       '<span>'+esc(connOk?"Conectado":(NET.status||"Conectando…"))+'</span>'+
@@ -1307,11 +1322,14 @@ function updateNetbar(){
   b=document.getElementById("nbChange"); if(b)b.addEventListener("click",function(){screenJoin("buzzer",NET.code);});
 }
 function teardownNet(){
-  clearTimeout(NET.connectTimer); clearTimeout(NET.attemptTimer);
-  if(NET.peer){try{NET.peer.destroy();}catch(e){}}
-  NET.peer=null; NET.peerOpen=false; NET.screenConn=null; NET.hostConn=null;
+  NET.brokers.forEach(function(c){c.dead=true;clearTimeout(c.retryTimer);clearInterval(c.pingTimer);
+    if(c.ws){try{c.ws.close();}catch(e){}}});
+  NET.brokers=[]; NET.topics=[]; NET.codeTopic=null; NET.seen={}; NET.manualSeen=false;
   NET.buzzers={}; NET.presence=[]; NET.hostConnected=false; NET.screenConnected=false;
-  NET.buzzSent=false; NET.prevScreen=null; NET.hostAuthed=false; NET.authFailed=false; clearTimeout(NET.authTimer); NET.netbarSig=""; NET.status=""; NET.statusKind="wait";
+  NET.buzzSent=false; NET.prevScreen=null; NET.authFailed=false; clearTimeout(NET.authTimer);
+  NET.netbarSig=""; NET.status=""; NET.statusKind="wait"; NET.secret=null;
+  NET.pendingSecret=null; NET.pendingCode=null; NET.hostSid=null; NET.yielded=false;
+  NET.hostSignedSeen=false; NET.lastHostMsg=0; NET.lastScreenMsg=0; NET.tick=0;
 }
 function goRoles(){
   var ed=S.edition;
@@ -1425,8 +1443,8 @@ function screenRoles(){
       '<div><b>2.</b> Escanea el QR de <b>Conductor</b> con tu teléfono y configura los equipos.</div>'+
       '<div><b>3.</b> Los jugadores escanean el QR de <b>Pulsadores</b> y eligen equipo.</div>'+
     '</div>'+
-    (typeof Peer==="undefined"
-      ? '<p class="banner steal mt">⚠️ No cargó la conexión entre dispositivos (revisa internet y recarga). '+
+    (!(window.WebSocket&&window.crypto&&crypto.subtle)
+      ? '<p class="banner steal mt">⚠️ Este navegador no soporta la conexión entre dispositivos. '+
         'El modo <b>Una sola pantalla</b> funciona igual.</p>'
       : '<p class="note mt">La pantalla grande nunca muestra respuestas ocultas ni correos de premio: eso solo lo ve el conductor.</p>')+
   '</section>';
@@ -1493,27 +1511,33 @@ function screenJoin(kind,prefillCode){
     if(isBuzz){
       var name=document.getElementById("joinName").value.trim();
       if(!name){fail("Pon tu nombre para que la pantalla te anuncie si pulsas primero.");return;}
-      if(NET.role==="buzzer"&&NET.peer&&NET.code===code){
+      if(NET.role==="buzzer"&&NET.brokers.length&&NET.code===code){
         NET.myName=name; NET.myTeam=NET.joinTeam;
-        sendConn(NET.hostConn,{type:"hello",role:"buzzer",name:name,team:NET.myTeam});
+        busPublish({type:"hello",name:name,team:NET.myTeam});
         renderBuzzer(); updateNetbar(); return;
       }
+      var bsecret=(NET.pendingCode===code)?NET.pendingSecret:null;
       teardownNet();
-      startBuzzerFlow(code,name,NET.joinTeam);
+      startBuzzerFlow(code,name,NET.joinTeam,bsecret);
     }else{
       var key=String(document.getElementById("joinKey").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
       if(key.length<6){fail("Escribe la clave del conductor que se ve en la pantalla grande (o escanea su QR).");return;}
+      var hsecret=(NET.pendingCode===code)?NET.pendingSecret:null;
       teardownNet();
-      startHostFlow(code,key);
+      startHostFlow(code,key,hsecret);
     }
   });
   var focusEl=document.getElementById(prefillCode&&isBuzz?"joinName":"joinCode");
   if(focusEl&&document.documentElement.dataset.hatchTarget!=="tv") focusEl.focus();
 }
-/* ===== Sincronización: conexión PeerJS/WebRTC ===== */
-function sendConn(conn,msg){
-  try{if(conn&&conn.open)conn.send(msg);}catch(e){}
-}
+/* ===== Sincronización: relay WSS (MQTT público dual) =====
+   Antes PeerJS/WebRTC: en la prueba real Mac+iPhone (2026-12-16) el canal
+   nunca abrió entre redes. Ahora todo viaja por relay WSS a dos brokers
+   MQTT públicos (basta que uno responda), sin backend propio ni cuentas.
+   El tópico es el hash del secreto largo que va en los QR; entrar a mano
+   con el código corto usa el tópico del código. Conductor<->pantalla va
+   firmado HMAC con la clave del conductor (la clave nunca viaja), y el
+   estado público nunca trae respuestas ocultas (publicState). */
 function publicState(){
   var c=JSON.parse(JSON.stringify(S));
   delete c.email; delete c.prizeApp;
@@ -1538,28 +1562,24 @@ function scheduleBroadcast(){
 }
 function broadcastState(){
   if(NET.role!=="host") return;
-  var msg={type:"state",state:publicState(),presence:presenceList()};
-  sendConn(NET.screenConn,msg);
-  Object.keys(NET.buzzers).forEach(function(k){sendConn(NET.buzzers[k].conn,msg);});
+  busPublish({type:"state",state:publicState(),presence:presenceList()},
+    {signH:true,signR:true,stateLike:true});
   updateNetbar();
 }
 function broadcastPresence(){
   if(NET.role!=="host") return;
-  var msg={type:"presence",presence:presenceList()};
-  sendConn(NET.screenConn,msg);
-  Object.keys(NET.buzzers).forEach(function(k){sendConn(NET.buzzers[k].conn,msg);});
+  busPublish({type:"presence",presence:presenceList()},
+    {signH:true,signR:true,stateLike:true});
   updateNetbar();
 }
 function netSfx(name){
   if(NET.role!=="host") return;
-  sendConn(NET.screenConn,{type:"sfx",name:name});
-  if(name==="buzz")
-    Object.keys(NET.buzzers).forEach(function(k){
-      sendConn(NET.buzzers[k].conn,{type:"sfx",name:name});});
+  busPublish({type:"sfx",name:name},{signH:true,signR:true,stateLike:true});
 }
 function netFmTick(){
   if(NET.role!=="host") return;
-  sendConn(NET.screenConn,{type:"fm-tick",left:S.fm.left,total:S.fm.total,idx:S.fm.idx});
+  busPublish({type:"fm-tick",left:S.fm.left,total:S.fm.total,idx:S.fm.idx},
+    {signH:true,signR:true,stateLike:true});
 }
 function playSfx(name){
   if(name==="x") flashX();
@@ -1640,359 +1660,392 @@ function applyRemoteState(msg){
   else if(NET.role==="buzzer") renderBuzzer();
   updateNetbar();
 }
-function peerMissing(retryFn){
-  fatalSync("No cargó la conexión entre dispositivos",
-    "Revisa que haya internet y recarga la página. Mientras tanto puedes jugar en una sola pantalla, sin perder nada.",
-    "Reintentar",retryFn);
+/* --- Bus: MQTT 3.1.1 mínimo sobre WSS, dos brokers en paralelo --- */
+var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
+function bufHex(buf){
+  return Array.prototype.map.call(new Uint8Array(buf),
+    function(x){return ("0"+x.toString(16)).slice(-2);}).join("");
 }
-function peerNetError(err,retryFn){
-  var t=err&&err.type;
-  if(t==="unavailable-id"||t==="peer-unavailable") return false;
-  if(t==="browser-incompatible"){
-    fatalSync("Este navegador no soporta la sincronización",
-      "Prueba con Chrome, Safari o Edge actualizado, o juega en una sola pantalla.",
-      null,null);
-    return true;
+function sha256hex(str){
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(bufHex);
+}
+var _hmacKeys={};
+function hmacSign(keyStr,msg){
+  if(!_hmacKeys[keyStr])
+    _hmacKeys[keyStr]=sha256hex("qd2-hmac:"+keyStr).then(function(hex){
+      var bytes=new Uint8Array(hex.length/2);
+      for(var i=0;i<bytes.length;i++) bytes[i]=parseInt(hex.substr(i*2,2),16);
+      return crypto.subtle.importKey("raw",bytes,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+    });
+  return _hmacKeys[keyStr].then(function(k){
+    return crypto.subtle.sign("HMAC",k,new TextEncoder().encode(msg));
+  }).then(bufHex);
+}
+function envCanonical(env){
+  var c={};
+  Object.keys(env).forEach(function(k){if(k!=="sigH"&&k!=="sigR")c[k]=env[k];});
+  return JSON.stringify(c);
+}
+function busPublish(msg,opts){
+  opts=opts||{};
+  if(!NET.role||NET.role==="solo"||NET.yielded) return;
+  var env={v:2,mid:NET.sid+"-"+(++NET.seq),from:NET.sid,role:NET.role,ts:Date.now()};
+  if(NET.role==="host") env.hs=NET.hostSince;
+  Object.keys(msg).forEach(function(k){env[k]=msg[k];});
+  var jobs=[];
+  if(opts.signH&&NET.hostKey)
+    jobs.push(hmacSign(NET.hostKey,envCanonical(env)).then(function(s){env.sigH=s;}));
+  if(opts.signR&&NET.secret)
+    jobs.push(hmacSign(NET.secret,envCanonical(env)).then(function(s){env.sigR=s;}));
+  Promise.all(jobs).then(function(){
+    if(!NET.topics.length) return;
+    var text=JSON.stringify(env);
+    NET.topics.forEach(function(topic){
+      /* El estado solo va al tópico del código si alguien entró a mano:
+         quien adivine el código no sigue la partida de un QR. */
+      if(opts.stateLike&&NET.secret&&topic===NET.codeTopic&&!NET.manualSeen) return;
+      NET.brokers.forEach(function(c){mqttPublish(c,topic,text);});
+    });
+  }).catch(function(){});
+}
+function verifySig(env,kind,keyStr){
+  var sig=kind==="H"?env.sigH:env.sigR;
+  if(!sig||!keyStr) return Promise.resolve(false);
+  return hmacSign(keyStr,envCanonical(env)).then(function(s){return s===sig;},
+    function(){return false;});
+}
+function onBusMessage(text,topic){
+  var env;
+  try{env=JSON.parse(text);}catch(e){return;}
+  if(!env||env.v!==2||!env.mid||!env.type||env.from===NET.sid) return;
+  if(NET.seen[env.mid]) return;
+  NET.seen[env.mid]=Date.now();
+  if(topic&&topic===NET.codeTopic&&env.role==="buzzer") NET.manualSeen=true;
+  if(NET.role==="screen") handleScreenMsg(env);
+  else if(NET.role==="host") handleHostMsg(env);
+  else if(NET.role==="buzzer") handleBuzzerMsg(env);
+}
+function busReady(){
+  return NET.brokers.some(function(c){return c.ready;});
+}
+function initBus(onReady){
+  NET.sid=NET.sid||genSid();
+  var jobs=[sha256hex("qd2-code:"+NET.code)];
+  if(NET.secret) jobs.push(sha256hex("qd2-secret:"+NET.secret));
+  Promise.all(jobs).then(function(hs){
+    NET.codeTopic="quedijeron2/"+hs[0].slice(0,32);
+    NET.topics=NET.secret
+      ? ["quedijeron2/"+hs[1].slice(0,32),NET.codeTopic]
+      : [NET.codeTopic];
+    NET.brokers=BROKERS.map(function(url,i){return mqttClient(url,i);});
+    if(onReady) onReady();
+  }).catch(function(){
+    setStatus("Sin conexión entre dispositivos","bad");
+  });
+}
+/* Cliente MQTT mínimo: CONNECT/SUBSCRIBE/PUBLISH QoS0/PING, reconexión sola */
+function mqttEncLen(n){
+  var o=[];
+  do{var b=n%128;n=Math.floor(n/128);if(n>0)b|=0x80;o.push(b);}while(n>0);
+  return new Uint8Array(o);
+}
+function mqttEncStr(s){
+  var b=new TextEncoder().encode(s),r=new Uint8Array(2+b.length);
+  r[0]=b.length>>8;r[1]=b.length&255;r.set(b,2);return r;
+}
+function mqttCat(){
+  var n=0,i;
+  for(i=0;i<arguments.length;i++) n+=arguments[i].length;
+  var r=new Uint8Array(n),o=0;
+  for(i=0;i<arguments.length;i++){r.set(arguments[i],o);o+=arguments[i].length;}
+  return r;
+}
+function mqttPkt(type,body){return mqttCat(new Uint8Array([type]),mqttEncLen(body.length),body);}
+function mqttClient(url,idx){
+  var c={url:url,idx:idx,ws:null,ready:false,dead:false,queue:[],buf:new Uint8Array(0),
+    retryMs:2000,retryTimer:null,pingTimer:null};
+  function schedule(){
+    if(c.dead) return;
+    clearTimeout(c.retryTimer);
+    c.retryTimer=setTimeout(open,c.retryMs);
+    c.retryMs=Math.min(20000,c.retryMs*1.6);
   }
-  setStatus("Reconectando…","bad");
-  if(NET.peer&&NET.peer.disconnected){try{NET.peer.reconnect();}catch(e){}}
-  return true;
+  function open(){
+    if(c.dead||!NET.role||NET.role==="solo") return;
+    var ws;
+    try{ws=new WebSocket(url,["mqtt"]);}catch(e){schedule();return;}
+    c.ws=ws; ws.binaryType="arraybuffer";
+    ws.onopen=function(){
+      var cid="qd2-"+NET.sid+"-"+idx;
+      try{ws.send(mqttPkt(0x10,mqttCat(mqttEncStr("MQTT"),
+        new Uint8Array([4,2,0,45]),mqttEncStr(cid))));}catch(e){}
+    };
+    ws.onmessage=function(ev){mqttFeed(c,new Uint8Array(ev.data));};
+    ws.onclose=function(){
+      c.ready=false; clearInterval(c.pingTimer);
+      if(!c.dead){schedule(); busStatusCheck();}
+    };
+    ws.onerror=function(){try{ws.close();}catch(e){}};
+  }
+  c.open=open;
+  open();
+  return c;
+}
+function mqttFeed(c,chunk){
+  var buf=mqttCat(c.buf,chunk);
+  while(buf.length>=2){
+    var mult=1,len=0,i=1,b;
+    do{
+      if(i>=buf.length){c.buf=buf;return;}
+      b=buf[i++]; len+=(b&127)*mult; mult*=128;
+    }while(b&128);
+    if(buf.length<i+len){c.buf=buf;return;}
+    var type=buf[0]>>4, body=buf.slice(i,i+len);
+    buf=buf.slice(i+len);
+    if(type===2){ /* CONNACK */
+      if(body[1]===0){
+        c.ready=true; c.retryMs=2000;
+        NET.topics.forEach(function(topic,j){
+          try{c.ws.send(mqttPkt(0x82,mqttCat(
+            new Uint8Array([0,j+1]),mqttEncStr(topic),new Uint8Array([0]))));}catch(e){}
+        });
+        var q=c.queue; c.queue=[];
+        q.forEach(function(m){mqttPublish(c,m[0],m[1]);});
+        clearInterval(c.pingTimer);
+        c.pingTimer=setInterval(function(){
+          if(c.ready&&c.ws){try{c.ws.send(new Uint8Array([0xc0,0]));}catch(e){}}
+        },20000);
+        busStatusCheck();
+        if(NET.role==="host") broadcastState();
+        else if(NET.role==="screen") screenHello();
+        else if(NET.role==="buzzer") buzzerHello();
+      }else{
+        try{c.ws.close();}catch(e){}
+      }
+    }else if(type===3){ /* PUBLISH */
+      var tl=(body[0]<<8)|body[1];
+      var topic=new TextDecoder().decode(body.slice(2,2+tl));
+      var text=new TextDecoder().decode(body.slice(2+tl));
+      onBusMessage(text,topic);
+    }
+  }
+  c.buf=buf;
+}
+function mqttPublish(c,topic,text){
+  if(c.dead) return;
+  if(!c.ready){
+    if(c.queue.length<24) c.queue.push([topic,text]);
+    return;
+  }
+  try{
+    c.ws.send(mqttPkt(0x30,mqttCat(mqttEncStr(topic),new TextEncoder().encode(text))));
+  }catch(e){}
+}
+function busStatusCheck(){
+  if(!NET.role||NET.role==="solo") return;
+  if(busReady()){
+    if(NET.statusKind==="bad") setStatus(
+      NET.role==="host"?(NET.screenConnected?"Pantalla conectada":"Esperando pantalla…")
+      :NET.role==="screen"?(NET.hostConnected?"Conductor conectado":"Esperando conductor…")
+      :"Buscando la sala…","wait");
+  }else{
+    setStatus("Reconectando…","bad");
+  }
+  updateNetbar();
 }
 
 /* --- Pantalla grande --- */
-function startScreenFlow(code,key){
+function startScreenFlow(code,key,secret){
   NET.role="screen";
   NET.autoCode=!code;
   NET.code=code||genCode();
   NET.hostKey=key||genKey();
-  NET.hostAuthed=false;
-  NET.codeTries=0;
-  NET.hostConnected=false;
+  NET.secret=secret||genSecret();
+  NET.hostConnected=false; NET.hostSid=null; NET.lastHostMsg=0;
   setStatus("Creando sala…","wait");
   renderLobby();
-  initScreenPeer();
-}
-function initScreenPeer(){
-  if(typeof Peer==="undefined"){peerMissing(function(){startScreenFlow(NET.code,NET.hostKey);});return;}
-  var peer;
-  try{peer=new Peer(peerIdScreen(NET.code));}
-  catch(e){peerMissing(function(){startScreenFlow(NET.code,NET.hostKey);});return;}
-  NET.peer=peer; NET.peerOpen=false;
-  peer.on("open",function(){
-    NET.peerOpen=true;
+  initBus(function(){
     if(!NET.hostConnected) setStatus("Esperando conductor…","wait");
     updateLobbyDynamic();
   });
-  peer.on("connection",function(conn){
-    if(conn.peer!==peerIdHost(NET.code)){try{conn.close();}catch(e){}return;}
-    if(NET.hostConn&&NET.hostConn!==conn){try{NET.hostConn.close();}catch(e){}}
-    NET.hostConn=conn; NET.hostAuthed=false;
-    clearTimeout(NET.authTimer);
-    NET.authTimer=setTimeout(function(){
-      if(NET.hostConn===conn&&!NET.hostAuthed){try{conn.close();}catch(e){}}
-    },6000);
-    conn.on("open",function(){
-      NET.lastHostMsg=Date.now();
-      sendConn(conn,{type:"hello",role:"screen"});
-    });
-    conn.on("data",function(msg){handleScreenData(conn,msg);});
-    conn.on("close",function(){
-      if(NET.hostConn===conn){
-        NET.hostConn=null; NET.hostConnected=false; NET.hostAuthed=false;
-        setStatus("Esperando conductor…","wait");
-        updateLobbyDynamic(); updateNetbar();
-      }
-    });
-    conn.on("error",function(){});
-  });
-  peer.on("disconnected",function(){
-    setStatus("Reconectando…","bad");
-    try{peer.reconnect();}catch(e){}
-  });
-  peer.on("error",function(err){
-    if(err&&err.type==="unavailable-id"){
-      if(NET.autoCode&&NET.codeTries<6){
-        NET.codeTries++;
-        try{peer.destroy();}catch(e){}
-        NET.code=genCode();
-        setStatus("Creando sala…","wait");
-        renderLobby(true);
-        initScreenPeer();
-      }else{
-        fatalSync("Esa sala ya tiene pantalla grande",
-          "El código "+NET.code+" ya está en uso. Crea una sala nueva o entra como conductor o pulsador.",
-          "Crear sala nueva",function(){teardownNet();startScreenFlow(null);});
-      }
+}
+function screenHello(){
+  busPublish({type:"hello"},{signH:true});
+}
+function handleScreenMsg(env){
+  if(env.role!=="host") return;
+  verifySig(env,"H",NET.hostKey).then(function(ok){
+    if(!ok){
+      if(env.type==="hello")
+        busPublish({type:"auth-fail",to:env.from},{signH:true});
       return;
     }
-    peerNetError(err);
-  });
-}
-function handleScreenData(conn,msg){
-  if(!msg||!msg.type) return;
-  if(conn.peer!==peerIdHost(NET.code)) return;
-  if(!NET.hostAuthed){
-    if(msg.type==="hello"&&msg.role==="host"&&msg.key===NET.hostKey){
-      NET.hostAuthed=true; NET.hostConnected=true; NET.lastHostMsg=Date.now();
-      clearTimeout(NET.authTimer);
-      setStatus("Conductor conectado","ok");
-      updateLobbyDynamic(); updateNetbar();
-    }else if(msg.type==="hello"){
-      sendConn(conn,{type:"auth-fail"});
-      setTimeout(function(){try{conn.close();}catch(e){}},150);
+    /* Un solo conductor manda: el primero que se autentica, salvo que desaparezca */
+    if(NET.hostSid&&NET.hostSid!==env.from&&Date.now()-NET.lastHostMsg<20000) return;
+    NET.hostSid=env.from;
+    var was=NET.hostConnected;
+    NET.hostConnected=true; NET.lastHostMsg=Date.now();
+    if(!was){setStatus("Conductor conectado","ok");updateLobbyDynamic();updateNetbar();}
+    if(env.type==="ping"){busPublish({type:"pong"},{signH:true});return;}
+    if(env.type==="hello"){screenHello();return;}
+    if(env.type==="state"){applyRemoteState(env);return;}
+    if(env.type==="presence"){
+      NET.presence=sanitizePresence(env.presence);updateLobbyDynamic();updateNetbar();return;}
+    if(env.type==="sfx"){playSfx(env.name);return;}
+    if(env.type==="fm-tick"){
+      var bar=document.getElementById("fmBar"),num=document.getElementById("fmNum"),
+          tot=document.getElementById("fmTotal");
+      if(bar)bar.style.width=Math.max(0,env.left/75*100)+"%";
+      if(num)num.textContent=Math.ceil(Math.max(0,env.left));
+      if(tot)tot.textContent=env.total;
+      return;
     }
-    return;
-  }
-  NET.lastHostMsg=Date.now();
-  if(msg.type==="ping"){sendConn(conn,{type:"pong"});return;}
-  if(msg.type==="hello"){NET.hostConnected=true;setStatus("Conductor conectado","ok");updateLobbyDynamic();return;}
-  if(msg.type==="state"){NET.hostConnected=true;applyRemoteState(msg);return;}
-  if(msg.type==="presence"){NET.presence=sanitizePresence(msg.presence);updateLobbyDynamic();updateNetbar();return;}
-  if(msg.type==="sfx"){playSfx(msg.name);return;}
-  if(msg.type==="fm-tick"){
-    var bar=document.getElementById("fmBar"),num=document.getElementById("fmNum"),
-        tot=document.getElementById("fmTotal");
-    if(bar)bar.style.width=Math.max(0,msg.left/75*100)+"%";
-    if(num)num.textContent=Math.ceil(Math.max(0,msg.left));
-    if(tot)tot.textContent=msg.total;
-    return;
-  }
+  });
 }
 
 /* --- Conductor --- */
-function startHostFlow(code,key){
-  NET.role="host"; NET.code=code; NET.hostKey=key||null;
-  NET.screenConnected=false; NET.authFailed=false;
+function startHostFlow(code,key,secret){
+  NET.role="host"; NET.code=code; NET.hostKey=key||null; NET.secret=secret||null;
+  NET.screenConnected=false; NET.authFailed=false; NET.lastScreenMsg=0;
+  NET.hostSince=Date.now(); NET.yielded=false;
   setStatus("Conectando…","wait");
   screenSetup(); updateNetbar();
-  initHostPeer();
-}
-function initHostPeer(){
-  if(typeof Peer==="undefined"){peerMissing(function(){startHostFlow(NET.code,NET.hostKey);});return;}
-  var peer;
-  try{peer=new Peer(peerIdHost(NET.code));}
-  catch(e){peerMissing(function(){startHostFlow(NET.code,NET.hostKey);});return;}
-  NET.peer=peer; NET.peerOpen=false;
-  peer.on("open",function(){
-    NET.peerOpen=true;
-    if(!NET.screenConnected) setStatus("Esperando pantalla…","wait");
-    ensureScreenConn();
+  initBus(function(){
+    busPublish({type:"hello"},{signH:true,signR:true});
     broadcastState();
   });
-  peer.on("connection",function(conn){
-    conn._last=Date.now();
-    conn.on("data",function(msg){handleHostData(conn,msg);});
-    conn.on("close",function(){
-      if(NET.buzzers[conn.peer]&&NET.buzzers[conn.peer].conn===conn){
-        delete NET.buzzers[conn.peer];
-        broadcastPresence();
+}
+function handleHostMsg(env){
+  if(env.role==="screen"){
+    /* auth-fail no puede verificarse con la clave equivocada: se acepta sin
+       firma pero solo avisa si en 6s no llega un hello válido de la pantalla */
+    verifySig(env,"H",NET.hostKey).then(function(ok){
+      if(!ok&&env.type!=="auth-fail") return;
+      if(env.type==="auth-fail"){
+        if(env.to===NET.sid&&!NET.screenConnected&&!NET.authFailed){
+          clearTimeout(NET.authTimer);
+          NET.authTimer=setTimeout(function(){
+            if(!NET.screenConnected&&!NET.authFailed){
+              NET.authFailed=true;
+              fatalSync("Clave del conductor incorrecta",
+                "La pantalla de la sala "+NET.code+" no aceptó tu clave. Revisa la clave en la tarjeta «Conductor» de la pantalla grande o escanea su QR.",
+                "Corregir código y clave",function(){teardownNet();screenJoin("conductor",NET.code);});
+            }
+          },6000);
+        }
+        return;
       }
+      var was=NET.screenConnected;
+      NET.screenConnected=true; NET.lastScreenMsg=Date.now();
+      clearTimeout(NET.authTimer);
+      if(!was){setStatus("Pantalla conectada","ok");updateNetbar();broadcastState();}
     });
-    conn.on("error",function(){});
-  });
-  peer.on("disconnected",function(){
-    setStatus("Reconectando…","bad");
-    try{peer.reconnect();}catch(e){}
-  });
-  peer.on("error",function(err){
-    if(err&&err.type==="unavailable-id"){
-      fatalSync("Ya hay un conductor en esta sala",
-        "La sala "+NET.code+" ya tiene quien la lleve. Puedes entrar como pulsador o revisar el código en la pantalla grande.",
-        "Entrar como pulsador",function(){teardownNet();screenJoin("buzzer",NET.code);});
-      return;
-    }
-    if(err&&err.type==="peer-unavailable"){
-      if(NET.screenConn&&NET.screenConn._pending){
-        try{NET.screenConn.close();}catch(e){}
-        NET.screenConn=null;
-        scheduleScreenRetry();
-      }
-      return;
-    }
-    peerNetError(err);
-  });
-}
-function scheduleScreenRetry(){
-  clearTimeout(NET.connectTimer);
-  NET.connectTimer=setTimeout(ensureScreenConn,2500);
-}
-function ensureScreenConn(){
-  if(NET.role!=="host"||!NET.peer||!NET.peerOpen||NET.authFailed) return;
-  if(NET.screenConn&&(NET.screenConn.open||NET.screenConn._pending)) return;
-  var conn;
-  try{conn=NET.peer.connect(peerIdScreen(NET.code),{reliable:true});}
-  catch(e){scheduleScreenRetry();return;}
-  NET.screenConn=conn; conn._pending=true; conn._last=Date.now();
-  clearTimeout(NET.attemptTimer);
-  NET.attemptTimer=setTimeout(function(){
-    if(NET.screenConn===conn&&!conn.open){
-      try{conn.close();}catch(e){}
-      NET.screenConn=null;
-      scheduleScreenRetry();
-    }
-  },9000);
-  conn.on("open",function(){
-    conn._pending=false; conn._last=Date.now();
-    NET.screenConnected=true;
-    setStatus("Pantalla conectada","ok");
-    sendConn(conn,{type:"hello",role:"host",key:NET.hostKey});
-    broadcastState();
-  });
-  conn.on("data",function(msg){
-    conn._last=Date.now();
-    if(msg&&msg.type==="ping") sendConn(conn,{type:"pong"});
-    if(msg&&msg.type==="auth-fail"&&!NET.authFailed){
-      NET.authFailed=true; NET.screenConnected=false;
-      fatalSync("Clave del conductor incorrecta",
-        "La pantalla de la sala "+NET.code+" no aceptó tu clave. Revisa la clave en la tarjeta «Conductor» de la pantalla grande o escanea su QR.",
-        "Corregir código y clave",function(){teardownNet();screenJoin("conductor",NET.code);});
-    }
-  });
-  conn.on("close",function(){
-    if(NET.screenConn===conn){
-      NET.screenConn=null; NET.screenConnected=false;
-      setStatus("Esperando pantalla…","wait");
-      scheduleScreenRetry();
-    }
-  });
-  conn.on("error",function(){});
-}
-function handleHostData(conn,msg){
-  if(!msg||!msg.type) return;
-  conn._last=Date.now();
-  if(msg.type==="ping"){sendConn(conn,{type:"pong"});return;}
-  if(msg.type==="hello"&&msg.role==="buzzer"){
-    var team=(msg.team===1)?1:0;
-    var name=String(msg.name||"Jugador").slice(0,24);
-    Object.keys(NET.buzzers).forEach(function(k){
-      if(k!==conn.peer&&NET.buzzers[k].name===name&&NET.buzzers[k].team===team)
-        delete NET.buzzers[k];
-    });
-    NET.buzzers[conn.peer]={name:name,team:team,last:Date.now(),conn:conn};
-    sendConn(conn,{type:"state",state:publicState(),presence:presenceList()});
-    broadcastPresence();
     return;
   }
-  if(msg.type==="buzz"){
-    var reg=NET.buzzers[conn.peer];
-    var team2=reg?reg.team:((msg.team===1)?1:0);
-    var name2=reg?reg.name:String(msg.name||"Jugador").slice(0,24);
+  if(env.role==="host"){
+    /* Otro conductor con la clave: manda el que entró primero */
+    verifySig(env,"H",NET.hostKey).then(function(ok){
+      if(ok&&env.hs&&env.hs<NET.hostSince&&!NET.yielded){
+        NET.yielded=true;
+        fatalSync("Ya hay un conductor en esta sala",
+          "La sala "+NET.code+" ya tiene quien la lleve. Puedes entrar como pulsador o revisar el código en la pantalla grande.",
+          "Entrar como pulsador",function(){teardownNet();screenJoin("buzzer",NET.code);});
+      }
+    });
+    return;
+  }
+  if(env.role!=="buzzer") return;
+  if(env.type==="hello"){
+    var team=(env.team===1)?1:0;
+    var name=String(env.name||"Jugador").slice(0,24);
+    Object.keys(NET.buzzers).forEach(function(k){
+      if(k!==env.from&&NET.buzzers[k].name===name&&NET.buzzers[k].team===team)
+        delete NET.buzzers[k];
+    });
+    NET.buzzers[env.from]={name:name,team:team,last:Date.now()};
+    broadcastState();
+    return;
+  }
+  if(env.type==="ping"){
+    if(NET.buzzers[env.from]) NET.buzzers[env.from].last=Date.now();
+    return;
+  }
+  if(env.type==="buzz"){
+    var reg=NET.buzzers[env.from];
+    if(reg) reg.last=Date.now();
+    var team2=reg?reg.team:((env.team===1)?1:0);
+    var name2=reg?reg.name:String(env.name||"Jugador").slice(0,24);
     var ok=buzz(team2,name2);
-    if(!ok) sendConn(conn,{type:"state",state:publicState(),presence:presenceList()});
+    if(!ok) broadcastState();
     return;
   }
 }
 
 /* --- Pulsador --- */
-function startBuzzerFlow(code,name,team){
+function startBuzzerFlow(code,name,team,secret){
   NET.role="buzzer"; NET.code=code; NET.myName=name; NET.myTeam=team; NET.joinTeam=team;
+  NET.secret=secret||null; NET.lastHostMsg=0; NET.hostSignedSeen=false;
   setStatus("Conectando…","wait");
   renderBuzzer(); updateNetbar();
-  initBuzzerPeer();
+  initBus(function(){buzzerHello();});
 }
-function initBuzzerPeer(){
-  if(typeof Peer==="undefined"){peerMissing(function(){startBuzzerFlow(NET.code,NET.myName,NET.myTeam);});return;}
-  var peer;
-  try{peer=new Peer();}
-  catch(e){peerMissing(function(){startBuzzerFlow(NET.code,NET.myName,NET.myTeam);});return;}
-  NET.peer=peer; NET.peerOpen=false;
-  peer.on("open",function(){
-    NET.peerOpen=true;
-    setStatus("Buscando la sala…","wait");
-    ensureHostConn();
-  });
-  peer.on("disconnected",function(){
-    setStatus("Reconectando…","bad");
-    try{peer.reconnect();}catch(e){}
-  });
-  peer.on("error",function(err){
-    if(err&&err.type==="peer-unavailable"){
-      if(NET.hostConn&&NET.hostConn._pending){
-        try{NET.hostConn.close();}catch(e){}
-        NET.hostConn=null;
-        setStatus("Esperando al conductor…","wait");
-        scheduleHostRetry();
-      }
-      return;
-    }
-    peerNetError(err);
-  });
+function buzzerHello(){
+  busPublish({type:"hello",name:NET.myName,team:NET.myTeam});
 }
-function scheduleHostRetry(){
-  clearTimeout(NET.connectTimer);
-  NET.connectTimer=setTimeout(ensureHostConn,2500);
-}
-function ensureHostConn(){
-  if(NET.role!=="buzzer"||!NET.peer||!NET.peerOpen) return;
-  if(NET.hostConn&&(NET.hostConn.open||NET.hostConn._pending)) return;
-  var conn;
-  try{conn=NET.peer.connect(peerIdHost(NET.code),{reliable:true});}
-  catch(e){scheduleHostRetry();return;}
-  NET.hostConn=conn; conn._pending=true;
-  clearTimeout(NET.attemptTimer);
-  NET.attemptTimer=setTimeout(function(){
-    if(NET.hostConn===conn&&!conn.open){
-      try{conn.close();}catch(e){}
-      NET.hostConn=null;
-      scheduleHostRetry();
-    }
-  },9000);
-  conn.on("open",function(){
-    conn._pending=false; NET.lastHostMsg=Date.now();
-    setStatus("Conectado","ok");
-    sendConn(conn,{type:"hello",role:"buzzer",name:NET.myName,team:NET.myTeam});
-    renderBuzzer(); updateNetbar();
-  });
-  conn.on("data",function(msg){handleBuzzerData(conn,msg);});
-  conn.on("close",function(){
-    if(NET.hostConn===conn){
-      NET.hostConn=null;
-      setStatus("Reconectando…","bad");
-      renderBuzzer(); updateNetbar();
-      scheduleHostRetry();
-    }
-  });
-  conn.on("error",function(){});
-}
-function handleBuzzerData(conn,msg){
-  if(!msg||!msg.type) return;
-  NET.lastHostMsg=Date.now();
-  if(msg.type==="ping"){sendConn(conn,{type:"pong"});return;}
-  if(msg.type==="state"){applyRemoteState(msg);return;}
-  if(msg.type==="presence"){NET.presence=sanitizePresence(msg.presence);updateNetbar();return;}
-  if(msg.type==="sfx"){playSfx(msg.name);return;}
+function handleBuzzerMsg(env){
+  if(env.role!=="host") return;
+  function accept(){
+    NET.lastHostMsg=Date.now();
+    if(env.type==="ping") return;
+    if(env.type==="state"){applyRemoteState(env);return;}
+    if(env.type==="presence"){
+      NET.presence=sanitizePresence(env.presence);updateNetbar();return;}
+    if(env.type==="sfx"){playSfx(env.name);return;}
+  }
+  if(NET.secret&&env.sigR){
+    verifySig(env,"R",NET.secret).then(function(ok){
+      if(ok){NET.hostSignedSeen=true;accept();}
+    });
+  }else if(NET.hostSignedSeen){
+    return; /* ya vimos al conductor firmado: no aceptar estados sin firma */
+  }else{
+    accept(); /* conductor entró a mano (sin secreto): estado público */
+  }
 }
 
 /* --- Latido y reconexión --- */
 setInterval(function(){
+  if(!NET.role||NET.role==="solo") return;
+  NET.tick++;
   var now=Date.now();
   if(NET.role==="host"){
-    sendConn(NET.screenConn,{type:"ping"});
+    if(NET.screenConnected&&now-NET.lastScreenMsg>30000){
+      NET.screenConnected=false;
+      setStatus("Esperando pantalla…","wait"); updateNetbar();
+    }
     var changed=false;
     Object.keys(NET.buzzers).forEach(function(k){
-      var b=NET.buzzers[k];
-      sendConn(b.conn,{type:"ping"});
-      if(now-(b.conn._last||b.last)>11000){
-        try{b.conn.close();}catch(e){}
-        delete NET.buzzers[k]; changed=true;
-      }
+      if(now-NET.buzzers[k].last>35000){delete NET.buzzers[k];changed=true;}
     });
     if(changed) broadcastPresence();
-    if(NET.screenConn&&NET.screenConn.open&&now-(NET.screenConn._last||now)>11000){
-      try{NET.screenConn.close();}catch(e){}
-    }
+    if(NET.tick%2===0) busPublish({type:"hello"},{signH:true,signR:true});
+    if(NET.tick%3===0) broadcastState(); /* re-sincroniza a quien reconecte */
   }else if(NET.role==="screen"){
-    sendConn(NET.hostConn,{type:"ping"});
-    if(NET.hostConnected&&NET.lastHostMsg&&now-NET.lastHostMsg>11000){
+    if(NET.hostConnected&&NET.lastHostMsg&&now-NET.lastHostMsg>30000){
       NET.hostConnected=false;
       setStatus("Esperando conductor…","wait");
-      updateLobbyDynamic();
+      updateLobbyDynamic(); updateNetbar();
     }
+    if(NET.tick%2===0) screenHello();
   }else if(NET.role==="buzzer"){
-    sendConn(NET.hostConn,{type:"ping"});
-    if(NET.hostConn&&NET.hostConn.open&&NET.lastHostMsg&&now-NET.lastHostMsg>11000){
-      try{NET.hostConn.close();}catch(e){}
-    }
+    if(NET.tick%3===0) buzzerHello();
+    if(NET.tick%2===0) updateNetbar();
+  }
+  /* poda de ids vistos */
+  if(NET.tick%15===0){
+    Object.keys(NET.seen).forEach(function(k){
+      if(now-NET.seen[k]>120000) delete NET.seen[k];
+    });
   }
 },4000);
 /* ===== Pantalla grande: lobby y espejo público ===== */
@@ -2089,7 +2142,7 @@ function renderMirror(){
       (stealing
         ? '<p class="banner steal">🚨 ¡ROBO! '+esc(famName(turnTeam))+' tiene una sola respuesta para llevarse los '+S.bank+' puntos del banco.</p>'
         : '<p class="banner turn">🎤 Juega '+esc(famName(turnTeam))+'</p>')+
-      '<div class="tiles">'+mirrorTiles(q)+'</div>'+
+      '<div class="tiles'+(q.a.length>5?" many":"")+'">'+mirrorTiles(q)+'</div>'+
     '</section>';
   }else if(S.screen==="roundend"&&q){
     var winner=S.lastWinner==null?0:S.lastWinner;
@@ -2177,7 +2230,7 @@ function renderMirror(){
 /* ===== Pulsador del jugador ===== */
 function renderBuzzer(){
   scorebar.innerHTML="";
-  var connOk=!!(NET.hostConn&&NET.hostConn.open);
+  var connOk=!!(NET.lastHostMsg&&Date.now()-NET.lastHostMsg<30000);
   var q=(S.questions&&S.questions[S.roundIdx])||null;
   var armed=S.screen==="face"&&S.armed&&S.buzzed===null;
   if(!armed&&S.buzzed===null) NET.buzzSent=false;
@@ -2229,7 +2282,7 @@ function renderBuzzer(){
     if(NET.buzzSent) return;
     NET.buzzSent=true;
     if(navigator.vibrate) navigator.vibrate(60);
-    sendConn(NET.hostConn,{type:"buzz",team:NET.myTeam,name:NET.myName});
+    busPublish({type:"buzz",team:NET.myTeam,name:NET.myName});
     renderBuzzer();
   });
 }
@@ -2240,12 +2293,16 @@ function initRoles(){
   var rol=qparam("rol");
   var sala=normCode(qparam("sala"));
   var clave=String(qparam("clave")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+  var secreto=String(qparam("s")||"");
+  if(!/^[A-Za-z0-9_-]{16,64}$/.test(secreto)) secreto=null;
   if(rol==="pantalla"){
-    startScreenFlow(sala.length===4?sala:null,clave.length>=6?clave:null);
+    startScreenFlow(sala.length===4?sala:null,clave.length>=6?clave:null,secreto);
   }else if(rol==="conductor"){
-    if(sala.length===4&&clave.length>=6) startHostFlow(sala,clave);
-    else screenJoin("conductor",sala.length===4?sala:null);
+    if(sala.length===4&&clave.length>=6) startHostFlow(sala,clave,secreto);
+    else{NET.pendingSecret=secreto;NET.pendingCode=sala.length===4?sala:null;
+      screenJoin("conductor",sala.length===4?sala:null);}
   }else if(rol==="pulsador"){
+    NET.pendingSecret=secreto;NET.pendingCode=sala.length===4?sala:null;
     screenJoin("buzzer",sala.length===4?sala:null);
   }else{
     screenRoles();
