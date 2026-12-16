@@ -448,6 +448,105 @@ html[data-hatch-target="tv"] .qrbox{width:138px;padding:8px}
 html[data-hatch-target="tv"] .qrcard p{margin-bottom:8px;font-size:12.5px}
 html[data-hatch-target="tv"] .linktxt{font-size:11px;margin-top:8px}
 html[data-hatch-target="tv"] .qrcard .btn{display:none}
+
+/* ===== Revelado con suspenso + pantalla grande/fullscreen ===== */
+.tile.just{animation:flip .55s ease; box-shadow:0 0 0 3px rgba(255,255,255,.55),0 18px 40px rgba(0,0,0,.35)}
+.suspense-box{margin-top:20px;background:rgba(7,26,20,.55);border:1.5px dashed rgba(242,193,78,.55);
+  border-radius:18px;padding:16px;text-align:left}
+body.homirent .suspense-box{border-color:rgba(255,90,95,.6)}
+.suspense-box>p{margin:0 0 6px;font-weight:800;color:var(--gold2)}
+.suspense-box .note{margin:0 0 12px}
+.suspense-list{display:grid;gap:9px}
+.susp-row{display:flex;align-items:center;gap:12px;background:rgba(255,250,240,.06);
+  border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700}
+.susp-row .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(242,193,78,.18);color:var(--gold2);font-family:"Bricolage Grotesque",sans-serif}
+.susp-row .ans{flex:1;overflow-wrap:anywhere}
+.susp-row .p{flex:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--gold2);font-size:20px}
+.susp-row .btn{flex:none;padding:10px 18px;font-size:15px}
+.susp-row.done{opacity:.75}
+@media(max-width:640px){.susp-row{flex-wrap:wrap}.susp-row .btn{flex:1 1 100%}}
+#fsBtn{display:none;position:fixed;right:14px;bottom:14px;z-index:70;
+  background:rgba(7,26,20,.78);color:var(--cream);border:1.5px solid var(--line);
+  border-radius:999px;padding:11px 18px;font-weight:800;font-size:15px;
+  box-shadow:0 14px 34px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+#fsBtn:hover{background:rgba(7,26,20,.95);border-color:var(--gold)}
+body.role-screen #fsBtn{display:inline-flex;align-items:center;gap:8px}
+html:fullscreen #fsBtn{opacity:.35}
+html:fullscreen #fsBtn:hover{opacity:1}
+body.role-screen .wrap{max-width:none;width:100%;padding:10px clamp(12px,2vw,30px) 16px}
+body.role-screen .foot{display:none}
+body.role-screen .top{padding:2px 0 8px;gap:12px}
+body.role-screen .mark{width:40px;height:40px;border-radius:12px;font-size:23px}
+body.role-screen .brand h1{font-size:clamp(20px,2.6vw,30px)}
+body.role-screen .brand p{font-size:13px}
+body.role-screen .iconbtn{padding:7px 13px;font-size:13px;min-height:38px}
+body.role-screen .netbar{margin-bottom:9px;padding:7px 13px;font-size:13.5px}
+body.role-screen .scorebar{margin-bottom:10px}
+body.role-screen .team{padding:7px 16px}
+body.role-screen .team .pts{font-size:clamp(24px,4.4vh,38px)}
+body.role-screen .card{padding:clamp(14px,2.6vh,30px) clamp(18px,3vw,44px)}
+body.role-screen h2.big{font-size:clamp(30px,6vh,58px)}
+body.role-screen .boardhead{margin-bottom:10px}
+body.role-screen .boardhead .qq{font-size:clamp(30px,5.6vh,56px);max-width:30ch}
+body.role-screen .boardhead .src{margin-top:6px}
+body.role-screen .strikes{margin:10px 0 2px}
+body.role-screen .strikes span{width:44px;height:44px;font-size:25px}
+body.role-screen .banner{padding:11px 18px;margin-bottom:12px;font-size:clamp(17px,2.8vh,24px)}
+body.role-screen .tiles{gap:clamp(8px,1.4vh,14px);margin:12px 0}
+body.role-screen .tile{min-height:clamp(56px,8.6vh,88px);font-size:clamp(19px,2.5vw,30px);padding:12px 20px}
+body.role-screen .tiles.many .tile{min-height:clamp(52px,8.2vh,84px);font-size:clamp(18px,2.4vw,29px);padding:10px 18px}
+body.role-screen .tile .n{width:44px;height:44px;font-size:21px}
+body.role-screen .tile .p{font-size:clamp(22px,3.4vh,34px)}
+body.role-screen .faceq .qq{font-size:clamp(34px,6.4vh,64px)}
+body.role-screen .buzzers{margin-top:18px}
+body.role-screen .buzzer{padding:clamp(20px,4.5vh,44px) 14px}
+body.role-screen .roomcode{font-size:clamp(54px,10vh,96px)}
+body.role-screen .qrgrid{margin:14px 0}
+body.role-screen .qrbox{width:min(25vh,240px)}
+body.role-screen .qrcard{padding:14px 18px}
+body.role-screen .qrcard p{margin-bottom:9px}
+body.role-screen .linktxt{margin-top:9px;font-size:11.5px}
+body.role-screen .qrcard .btn{margin-top:9px;padding:9px 20px}
+body.role-screen .presence{margin:9px 0 0}
+body.role-screen .lede{margin-bottom:12px}
+body.role-screen .fmrow{padding:11px 16px;font-size:clamp(16px,2.4vh,21px)}
+body.role-screen .finalscore{margin:14px 0}
+body.role-screen .finalscore .fs{padding:12px 10px}
+body.role-screen .finalscore .fs .pts{font-size:clamp(36px,7vh,62px)}
+html:fullscreen .wrap{height:100dvh;display:flex;flex-direction:column;padding:14px clamp(16px,2.4vw,40px) 18px}
+html:fullscreen .top,html:fullscreen .netbar,html:fullscreen .foot{display:none!important}
+html:fullscreen #app{flex:1;min-height:0;display:flex}
+html:fullscreen #app>.card{flex:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+html:fullscreen .scorebar{margin-bottom:12px}
+html:fullscreen .tile{min-height:clamp(58px,9.5vh,96px)}
+html:fullscreen .tiles.many .tile{min-height:clamp(56px,9vh,92px)}
+html:fullscreen .boardhead .qq{font-size:clamp(34px,6.2vh,64px)}
+html:fullscreen .faceq .qq{font-size:clamp(38px,7vh,72px)}
+html:fullscreen .qrbox{width:min(34vh,280px)}
+@media(max-height:820px) and (min-width:900px){
+  body.role-screen .brand p{display:none}
+  body.role-screen .wrap{padding-top:7px;padding-bottom:10px}
+  body.role-screen .top{padding-bottom:4px}
+  body.role-screen .mark{width:34px;height:34px;font-size:20px}
+  body.role-screen .brand h1{font-size:21px}
+  body.role-screen .netbar{margin-bottom:7px;padding:5px 12px}
+  body.role-screen .scorebar{margin-bottom:8px}
+  body.role-screen .team{padding:5px 14px}
+  body.role-screen .card{padding-top:12px;padding-bottom:14px}
+  body.role-screen .boardhead{margin-bottom:6px}
+  body.role-screen .boardhead .qq{font-size:clamp(27px,4.8vh,42px)}
+  body.role-screen .boardhead .src{margin-top:4px;font-size:13px}
+  body.role-screen .strikes{margin:7px 0 0}
+  body.role-screen .strikes span{width:36px;height:36px;font-size:21px}
+  body.role-screen .banner{padding:8px 16px;margin-bottom:9px;font-size:17px}
+  body.role-screen .tiles{gap:8px;margin:9px 0}
+  body.role-screen .tile{min-height:clamp(48px,7.4vh,66px);padding:8px 16px}
+  body.role-screen .tiles.many .tile{min-height:clamp(46px,7.1vh,62px);padding:8px 16px}
+  body.role-screen h2.big{font-size:clamp(28px,5.4vh,46px)}
+  body.role-screen .faceq .qq{font-size:clamp(32px,5.8vh,52px)}
+  body.role-screen .buzzer{padding:clamp(16px,3.6vh,32px) 12px}
+}
 </style>
 </head>
 <body>
@@ -469,6 +568,7 @@ html[data-hatch-target="tv"] .qrcard .btn{display:none}
   <p class="foot" id="footNote">Puntos editoriales estimados: se calibran con las respuestas reales de Stories.<br>
   Juega en la TV o en el celular · apps.mikeruiz.com.mx/que-dijeron/</p>
 </div>
+<button type="button" id="fsBtn" aria-pressed="false">⛶ Pantalla completa</button>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -589,7 +689,7 @@ function freshState(){
     names:"Abuela, Tío Beto, Mamá, Papá, Fer, Sofi",
     rounds:(ed==="homirent"?8:4), mode:(ed==="homirent"?"homirent":"mixto"),
     scores:[0,0], roundIdx:0, questions:[], usedIds:{}, playedIds:{}, nextPickId:null,
-    control:null, buzzed:null, buzzName:null, armed:false, revealed:{}, bank:0, strikes:0, phase:"face",
+    control:null, buzzed:null, buzzName:null, armed:false, revealed:{}, suspense:{}, suspenseLast:null, bank:0, strikes:0, phase:"face",
     lastWinner:null, fm:{qs:[],idx:0,answers:[],total:0,left:75,timer:null,team:null},
     bonus:{team:null,hits:{},done:false,penalty:0,champ:null,left:75,timer:null},
     prizeApp:null, email:"", sound:true};
@@ -938,7 +1038,7 @@ function applyPick(mode,q){
   S.questions[S.roundIdx]=q;
   S.playedIds[q.id]=true;
   if(S.nextPickId===q.id) S.nextPickId=null;
-  S.revealed={}; S.bank=0; S.strikes=0;
+  S.revealed={}; S.suspense={}; S.suspenseLast=null; S.bank=0; S.strikes=0;
   if(S.phase==="steal") S.phase="play";
   computeSchedule(S.roundIdx+1);
   beep(880,.14,"triangle",.14);
@@ -950,7 +1050,7 @@ function applyPick(mode,q){
 /* ===== Cara a cara ===== */
 function screenFace(armed){
   S.screen="face"; S.buzzed=null; S.buzzName=null; S.armed=!!armed; S.control=null;
-  S.revealed={}; S.bank=0; S.strikes=0; S.phase="face";
+  S.revealed={}; S.suspense={}; S.suspenseLast=null; S.bank=0; S.strikes=0; S.phase="face";
   var cq=curQ();
   if(isHomi()&&cq&&cq.id){
     S.playedIds[cq.id]=true;
@@ -1109,14 +1209,40 @@ function endRound(winner,stolen){
   endRoundRender();
   window.scrollTo({top:0,behavior:"smooth"});
 }
+function suspensePending(q){
+  var out=[];
+  q.a.forEach(function(pair,i){ if(!S.revealed[i]&&!(S.suspense&&S.suspense[i])) out.push(i); });
+  return out;
+}
+function revealSuspense(i){
+  if(S.screen!=="roundend"||S.revealed[i]) return;
+  if(!S.suspense) S.suspense={};
+  if(S.suspense[i]) return;
+  S.suspense[i]=true;
+  S.suspenseLast=i;
+  sndReveal();
+  if(navigator.vibrate) navigator.vibrate(40);
+  renderScorebar(); /* difunde el estado si es conductor; no suma puntos */
+  endRoundRender();
+}
 function endRoundRender(){
   var winner=S._roundWinner==null?0:S._roundWinner;
   var stolen=!!S._roundStolen;
   var q=curQ();
-  var rest=q.a.map(function(pair,i){
-    return '<div class="fmrow"><span>'+(S.revealed[i]?"✅":"▫️")+' '+esc(pair[0])+'</span><span class="p">'+pair[1]+'</span></div>';
+  var pending=suspensePending(q);
+  var rows=q.a.map(function(pair,i){
+    var hit=!!S.revealed[i], shown=hit||!!(S.suspense&&S.suspense[i]);
+    return '<div class="susp-row'+(shown?" done":"")+'">'+
+      '<span class="n">'+(i+1)+'</span>'+
+      '<span class="ans">'+(hit?"✅ ":shown?"👀 ":"")+esc(pair[0])+'</span>'+
+      '<span class="p">'+pair[1]+'</span>'+
+      (shown?"":'<button type="button" class="btn btn-gold" data-susp="'+i+'">Revelar la '+(i+1)+'</button>')+
+    '</div>';
   }).join("");
   var isLast=S.roundIdx>=S.rounds-1;
+  var nextLabel=isLast
+    ? (isHomi()?"🏠 Al bonus de principios":"🏆 Al Premio rápido")
+    : "Ronda "+(S.roundIdx+2)+" →";
   app.innerHTML=
   '<section class="card center">'+
     '<p class="eyebrow">Fin de la ronda '+(S.roundIdx+1)+'</p>'+
@@ -1126,16 +1252,24 @@ function endRoundRender(){
       '<div class="vs">—</div>'+
       '<div class="fs b"><div class="nm">'+esc(S.famB)+'</div><div class="pts">'+S.scores[1]+'</div></div>'+
     '</div>'+
-    '<p class="note">El tablero completo de «'+esc(q.q)+'»:</p>'+
-    '<div class="fmrows" style="text-align:left">'+rest+'</div>'+
+    (pending.length
+      ? '<div class="suspense-box"><p>🤫 Solo tú, conductor — revelado con suspenso</p>'+
+        '<p class="note">Las que faltan siguen <b>ocultas en la pantalla</b>. Haz suspenso («nosotros pensamos que la respuesta 3 es…») y revela de a una. '+
+        'Estas reveladas <b>no suman puntos</b>: el banco ya se lo llevó '+esc(famName(winner))+'.</p>'+
+        '<div class="suspense-list">'+rows+'</div></div>'
+      : '<p class="note">Tablero completo de «'+esc(q.q)+'» ✅</p>'+
+        '<div class="suspense-box"><div class="suspense-list">'+rows+'</div></div>')+
     '<div class="row mt">'+
-      (isLast
-        ? '<button class="btn btn-gold" id="nextBtn" type="button">'+(isHomi()?"🏠 Al bonus de principios":"🏆 Al Premio rápido")+'</button>'
-        : '<button class="btn btn-gold" id="nextBtn" type="button">Ronda '+(S.roundIdx+2)+' →</button>')+
+      '<button class="btn '+(pending.length?"btn-ghost":"btn-gold")+'" id="nextBtn" type="button">'+
+        (pending.length?("Saltar "+(isLast?"al bonus":"a la ronda "+(S.roundIdx+2))+" →"):nextLabel)+
+      '</button>'+
     '</div>'+
     hostToolsHTML()+
   '</section>';
   wireHostTools();
+  Array.prototype.forEach.call(app.querySelectorAll("[data-susp]"),function(b){
+    b.addEventListener("click",function(){revealSuspense(parseInt(b.dataset.susp,10));});
+  });
   document.getElementById("nextBtn").addEventListener("click",function(){
     if(isLast) screenFmIntro();
     else {
@@ -1630,12 +1764,14 @@ function updateNetbar(){
       '<button type="button" id="nbExit">Salir</button>';
     sig=["host",NET.code,NET.screenConnected,NET.status,c.join(",")].join("|");
   }else if(NET.role==="screen"){
+    var hostOk=NET.hostConnected||!!(NET.lastHostMsg&&Date.now()-NET.lastHostMsg<45000);
     html='<span>📺 Pantalla grande</span><span>Sala <span class="code">'+esc(NET.code||"")+'</span></span>'+
-      '<span class="dotst '+(NET.hostConnected?"ok":NET.statusKind==="bad"?"bad":"")+'"></span>'+
-      '<span>'+esc(NET.hostConnected?"Conductor conectado":(NET.status||"Esperando conductor…"))+'</span>'+
+      '<span class="dotst '+(hostOk?"ok":NET.statusKind==="bad"?"bad":"")+'"></span>'+
+      '<span>'+esc(hostOk?"Conductor conectado":(NET.status||"Esperando conductor…"))+'</span>'+
       '<span>'+counts+'</span><span class="sp"></span>'+
+      '<button type="button" id="nbFS">⛶ Pantalla completa</button>'+
       '<button type="button" id="nbExit">Salir</button>';
-    sig=["screen",NET.code,NET.hostConnected,NET.status,c.join(",")].join("|");
+    sig=["screen",NET.code,hostOk,NET.status,c.join(","),!!document.fullscreenElement].join("|");
   }else if(NET.role==="buzzer"){
     var connOk=!!(NET.lastHostMsg&&Date.now()-NET.lastHostMsg<30000);
     html='<span>🔔 Pulsador</span><span>Sala <span class="code">'+esc(NET.code||"")+'</span></span>'+
@@ -1655,8 +1791,10 @@ function updateNetbar(){
   b=document.getElementById("nbExit"); if(b)b.addEventListener("click",goRoles);
   b=document.getElementById("nbQR"); if(b)b.addEventListener("click",showQROverlay);
   b=document.getElementById("nbChange"); if(b)b.addEventListener("click",function(){screenJoin("buzzer",NET.code);});
+  b=document.getElementById("nbFS"); if(b)b.addEventListener("click",toggleFullscreen);
 }
 function teardownNet(){
+  document.body.classList.remove("role-screen");
   NET.brokers.forEach(function(c){c.dead=true;clearTimeout(c.retryTimer);clearInterval(c.pingTimer);
     if(c.ws){try{c.ws.close();}catch(e){}}});
   NET.brokers=[]; NET.topics=[]; NET.codeTopic=null; NET.seen={}; NET.manualSeen=false;
@@ -1883,10 +2021,10 @@ function publicState(){
   if(c.bonus) delete c.bonus.timer;
   c.questions=(S.questions||[]).map(function(q,i){
     var isCur=i===S.roundIdx;
-    var showFull=isCur&&S.screen==="roundend";
     return {q:isCur?q.q:"",cat:q.cat||"",generic:!!q.generic,id:q.id||"",
       a:(q.a||[]).map(function(p,j){
-        return (showFull||(isCur&&S.revealed&&S.revealed[j]))?p:["",0];})};
+        var shown=isCur&&((S.revealed&&S.revealed[j])||(S.suspense&&S.suspense[j]));
+        return shown?p:["",0];})};
   });
   if(c.fm&&c.fm.qs)
     c.fm.qs=c.fm.qs.map(function(q,i){
@@ -1965,6 +2103,12 @@ function sanitizeState(raw){
   if(raw.revealed&&typeof raw.revealed==="object")
     Object.keys(raw.revealed).slice(0,20).forEach(function(k){
       if(/^\d+$/.test(k)&&raw.revealed[k]) base.revealed[k]=true;});
+  base.suspense={};
+  if(raw.suspense&&typeof raw.suspense==="object")
+    Object.keys(raw.suspense).slice(0,20).forEach(function(k){
+      if(/^\d+$/.test(k)&&raw.suspense[k]) base.suspense[k]=true;});
+  base.suspenseLast=(typeof raw.suspenseLast==="number"&&raw.suspenseLast>=0&&raw.suspenseLast<12)
+    ? Math.round(raw.suspenseLast) : null;
   base.bank=numOr(raw.bank,0);
   base.strikes=Math.max(0,Math.min(3,Math.round(numOr(raw.strikes,0))));
   base.phase=["face","play","steal"].indexOf(raw.phase)>=0?raw.phase:"face";
@@ -2013,6 +2157,10 @@ function applyRemoteState(msg){
   S.sound=snd;
   if(msg.presence) NET.presence=sanitizePresence(msg.presence);
   NET.lastHostMsg=Date.now();
+  if(NET.role==="screen"){
+    NET.hostConnected=true;
+    NET.status="Conductor conectado"; NET.statusKind="ok";
+  }
   applyEdition();
   if(NET.role==="screen") renderMirror();
   else if(NET.role==="buzzer") renderBuzzer();
@@ -2215,6 +2363,7 @@ function busStatusCheck(){
 /* --- Pantalla grande --- */
 function startScreenFlow(code,key,secret){
   NET.role="screen";
+  document.body.classList.add("role-screen");
   NET.autoCode=!code;
   NET.code=code||genCode();
   NET.hostKey=key||genKey();
@@ -2241,9 +2390,9 @@ function handleScreenMsg(env){
     /* Un solo conductor manda: el primero que se autentica, salvo que desaparezca */
     if(NET.hostSid&&NET.hostSid!==env.from&&Date.now()-NET.lastHostMsg<20000) return;
     NET.hostSid=env.from;
-    var was=NET.hostConnected;
     NET.hostConnected=true; NET.lastHostMsg=Date.now();
-    if(!was){setStatus("Conductor conectado","ok");updateLobbyDynamic();updateNetbar();}
+    NET.status="Conductor conectado"; NET.statusKind="ok";
+    updateLobbyDynamic(); updateNetbar();
     if(env.type==="ping"){busPublish({type:"pong"},{signH:true});return;}
     if(env.type==="hello"){screenHello();return;}
     if(env.type==="state"){applyRemoteState(env);return;}
@@ -2389,7 +2538,7 @@ setInterval(function(){
     if(NET.tick%2===0) busPublish({type:"hello"},{signH:true,signR:true});
     if(NET.tick%3===0) broadcastState(); /* re-sincroniza a quien reconecte */
   }else if(NET.role==="screen"){
-    if(NET.hostConnected&&NET.lastHostMsg&&now-NET.lastHostMsg>30000){
+    if(NET.hostConnected&&NET.lastHostMsg&&now-NET.lastHostMsg>45000){
       NET.hostConnected=false;
       setStatus("Esperando conductor…","wait");
       updateLobbyDynamic(); updateNetbar();
@@ -2428,8 +2577,11 @@ function renderLobby(force){
     '<div class="presence" id="lobbyPresence"></div>'+
     '<p class="note mt">El conductor configura los equipos desde su teléfono y aquí aparece el tablero. '+
     'Las respuestas ocultas nunca se ven en esta pantalla.</p>'+
+    '<div class="row mt"><button type="button" class="btn btn-gold" id="lobbyFS">⛶ Pantalla completa</button></div>'+
   '</section>';
   wireQRCards("Lobby");
+  var lfs=document.getElementById("lobbyFS");
+  if(lfs) lfs.addEventListener("click",toggleFullscreen);
   updateLobbyDynamic();
   updateNetbar();
 }
@@ -2448,8 +2600,11 @@ function updateLobbyDynamic(){
 }
 function mirrorTiles(q){
   return q.a.map(function(pair,i){
-    var rev=!!S.revealed[i];
-    return '<div class="tile '+(rev?"revealed":"hidden-tile")+'">'+
+    var hit=!!S.revealed[i];
+    var susp=!!(S.suspense&&S.suspense[i]);
+    var rev=hit||susp;
+    var just=susp&&S.suspenseLast===i;
+    return '<div class="tile '+(rev?"revealed":"hidden-tile")+(just?" just":"")+'">'+
       '<span class="n">'+(i+1)+'</span>'+
       '<span class="ans">'+(rev?esc(pair[0]):"· · · · · ·")+'</span>'+
       '<span class="p">'+(rev?pair[1]:"")+'</span></div>';
@@ -2504,21 +2659,15 @@ function renderMirror(){
     '</section>';
   }else if(S.screen==="roundend"&&q){
     var winner=S.lastWinner==null?0:S.lastWinner;
-    var rest=q.a.map(function(pair,i){
-      return '<div class="fmrow"><span>'+(S.revealed[i]?"✅":"▫️")+' '+esc(pair[0])+'</span><span class="p">'+pair[1]+'</span></div>';
-    }).join("");
+    var pendingMirror=suspensePending(q).length;
     app.innerHTML=
     '<section class="card center">'+
-      '<p class="eyebrow">Fin de la ronda '+(S.roundIdx+1)+'</p>'+
+      '<p class="eyebrow">Fin de la ronda '+(S.roundIdx+1)+' · '+esc(q.q)+'</p>'+
       '<h2 class="big">¡'+esc(famName(winner))+' se lleva '+S.bank+' puntos!</h2>'+
-      '<div class="finalscore">'+
-        '<div class="fs a"><div class="nm">'+esc(S.famA)+'</div><div class="pts">'+S.scores[0]+'</div></div>'+
-        '<div class="vs">—</div>'+
-        '<div class="fs b"><div class="nm">'+esc(S.famB)+'</div><div class="pts">'+S.scores[1]+'</div></div>'+
-      '</div>'+
-      '<p class="note">El tablero completo de «'+esc(q.q)+'»:</p>'+
-      '<div class="fmrows" style="text-align:left">'+rest+'</div>'+
-      '<p class="mirror-note">El conductor sigue desde su teléfono 📱</p>'+
+      '<div class="tiles'+(q.a.length>5?" many":"")+'" style="text-align:left">'+mirrorTiles(q)+'</div>'+
+      '<p class="mirror-note">'+(pendingMirror
+        ? "🤫 Quedan "+pendingMirror+" por revelar… el conductor hace suspenso 📱"
+        : "Tablero completo ✅ · El conductor sigue desde su teléfono 📱")+'</p>'+
     '</section>';
   }else if(S.screen==="fmintro"&&isHomi()){
     app.innerHTML=
@@ -2663,6 +2812,8 @@ function renderBuzzer(){
     }
   }else if(S.screen==="board"){
     label="Ronda en juego"; sub="Mira la pantalla grande y apoya a tu equipo";
+  }else if(S.screen==="roundend"){
+    label="Fin de la ronda"; sub="Mira la pantalla grande: revelado con suspenso 🤫";
   }else if(S.screen==="fm"||S.screen==="fmintro"){
     if(isHomi()){ label="🏠 Bonus de principios"; sub="Nómbrenlos en voz alta si les toca defender"; }
     else { label="⭐ Premio rápido"; sub="Responde en voz alta si te toca"; }
@@ -2697,6 +2848,42 @@ function renderBuzzer(){
     renderBuzzer();
   });
 }
+
+/* ===== Pantalla completa (rol pantalla grande) ===== */
+function toggleFullscreen(){
+  try{
+    if(document.fullscreenElement){
+      var p=document.exitFullscreen&&document.exitFullscreen();
+      if(p&&p.catch)p.catch(function(){});
+    }else{
+      var el=document.documentElement;
+      var req=el.requestFullscreen||el.webkitRequestFullscreen;
+      if(req){
+        var p2=req.call(el);
+        if(p2&&p2.catch)p2.catch(function(){});
+      }
+    }
+  }catch(e){}
+}
+function syncFsBtn(){
+  var b=document.getElementById("fsBtn");
+  var on=!!document.fullscreenElement;
+  if(b){
+    b.textContent=on?"⛶ Salir de pantalla completa":"⛶ Pantalla completa";
+    b.setAttribute("aria-pressed",String(on));
+  }
+  NET.netbarSig=""; updateNetbar();
+}
+document.getElementById("fsBtn").addEventListener("click",toggleFullscreen);
+document.addEventListener("fullscreenchange",syncFsBtn);
+document.addEventListener("webkitfullscreenchange",syncFsBtn);
+document.addEventListener("keydown",function(e){
+  if(NET.role!=="screen") return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  var t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable)) return;
+  if(e.key&&e.key.toLowerCase()==="f") toggleFullscreen();
+});
 
 /* ===== Arranque según enlace ===== */
 function initRoles(){
