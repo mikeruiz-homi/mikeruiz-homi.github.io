@@ -2,9 +2,8 @@
 document.documentElement.classList.add("js");
 
 /* ===== CONFIGURACIÓN: lo único que hay que llenar antes de publicar ===== */
-// TODO(App Store): URL real de la ficha, p. ej. "https://apps.apple.com/mx/app/mikeclipboard/idXXXXXXXXXX".
-// Mientras esté vacía, los botones se quedan como vienen en el HTML: «Muy pronto en el App Store», sin link.
-const APP_STORE_URL = "";
+// Ficha real verificada el 2026-12-16; los botones ya traen el link en el HTML y esto lo refuerza.
+const APP_STORE_URL = "https://apps.apple.com/mx/app/id6842184880";
 const CTA_CON_LINK = "Descárgala en el App Store";
 /* ======================================================================= */
 

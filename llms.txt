@@ -2,7 +2,7 @@
 
 > AppsMike es la marca de apps para iPhone de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México. Sus apps hacen una cosa, no piden cuenta y guardan tus datos en tu teléfono.
 >
-> Catálogo de 8 apps, estado al 16 de diciembre de 2026: ya en el App Store MikeVoice, MikeFecha, MikeFrames, Super Mamá y EKA; en proceso de publicación en Apple MikeCash, MikePack y MikeClipboard. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
+> Catálogo de 8 apps, estado al 16 de diciembre de 2026: ya en el App Store MikeVoice, MikeFecha, MikeFrames, Super Mamá, EKA y MikeClipboard; en proceso de publicación en Apple MikeCash y MikePack. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
 
 ## Apps
 
@@ -88,7 +88,7 @@
 
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de cabeza, con un método y pistas para recordar, qué día de la semana cae una fecha.
 
-- [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone (iOS 17+) que guarda lo que copias, lee el texto de tus capturas y, con Pro, te deja pegarlo desde un teclado propio y sincronizar con tu Mac de forma privada. Sin cuenta. En proceso de publicación en Apple al 15 de diciembre de 2026: aún no está en el App Store.
+- [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone (iOS 17+) que guarda lo que copias, lee el texto de tus capturas y, con Pro, te deja pegarlo desde un teclado propio y sincronizar con tu Mac de forma privada. Sin cuenta. Ya disponible en el App Store desde el 16 de diciembre de 2026: https://apps.apple.com/mx/app/id6842184880 (gratis, con compras dentro de la app).
 
   Precio (MXN): Gratis, los últimos 10 copiados, OCR, 3 tableros y 10 textos fijados dentro de la app, sin teclado. Pro $39 al mes con compromiso de 12 meses ($468 en total), $349 al año con 1 mes de prueba, $49 al mes sin compromiso, o $799 de por vida.
 
