@@ -27,17 +27,14 @@
   <meta name="twitter:description" content="Juego de cartas para iPhone y iPad para niños de 3 a 8 años: encuentra el par, en 5 idiomas y 5 mundos. Habla en voz alta y funciona sin internet.">
   <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/eka/assets/og.jpg?v=20261214">
 
-  <!-- TODO(App Store): poner solo cuando exista el ID de App Store
-       <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
+  <meta name="apple-itunes-app" content="app-id=6845751804">
   <!-- llms.txt vive solo en el paraguas (apps.mikeruiz.com.mx/llms.txt); la entrada de EKA está en README.md. -->
 
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/avisame.css">
   <link rel="stylesheet" href="css/paginas.css">
   <script src="js/site.js" defer></script>
-  <script src="js/avisame.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,10 +66,14 @@
         "https://apps.mikeruiz.com.mx/eka/assets/img/inicio.jpg",
         "https://apps.mikeruiz.com.mx/eka/assets/img/detective.jpg"
       ],
+      "installUrl": "https://apps.apple.com/mx/app/id6845751804",
+      "downloadUrl": "https://apps.apple.com/mx/app/id6845751804",
       "offers": {
         "@type": "Offer",
         "price": "299",
-        "priceCurrency": "MXN"
+        "priceCurrency": "MXN",
+        "availability": "https://schema.org/InStock",
+        "url": "https://apps.apple.com/mx/app/id6845751804"
       },
       "publisher": {
         "@id": "https://apps.mikeruiz.com.mx/#appsmike"
@@ -192,6 +193,14 @@
         },
         {
           "@type": "Question",
+          "name": "¿Ya está en el App Store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. EKA ya está en el App Store desde el 16 de diciembre de 2026, para iPhone y iPad, por $299 MXN en un solo pago."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Hay versión para Android?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -253,15 +262,14 @@
   <section class="hero" id="inicio">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow">Para niñas y niños de 3 a 8 años</span>
+        <span class="eyebrow">Ya disponible en App Store · Para niñas y niños de 3 a 8 años</span>
         <h1>Juego de cartas para encontrar el par, en iPhone y iPad.</h1>
         <p class="sub" id="definicion"><strong>EKA es un juego de cartas para iPhone y iPad para niñas y niños de 3 a 8 años</strong> en el que cada par de cartas comparte exactamente un personaje. Dice todo en voz alta, viene en 5 idiomas y 5 mundos, y funciona sin internet.</p>
         <div class="actions" id="cta-hero">
-          <span class="btn" data-cta role="link" aria-disabled="true" aria-label="EKA en el App Store: muy pronto">
-            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
-          </span>
-          <p class="note">Para iPhone y iPad · iOS 16 o posterior · En proceso de publicación, aún no disponible · <span class="nowrap">Actualizado: <time datetime="2026-12-12">12 de diciembre de 2026</time></span></p>
-          <!-- avisame:enlace --><a class="av-link" href="#avisame">Avísame cuando salga</a><!-- /avisame:enlace -->
+          <a class="btn" data-cta href="https://apps.apple.com/mx/app/id6845751804" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Descargar EKA en App Store · $299 MXN</span>
+          </a>
+          <p class="note">Ya disponible · Para iPhone y iPad · iOS 16 o posterior · Pago único, sin suscripción · <span class="nowrap">Actualizado: <time datetime="2026-12-16">16 de diciembre de 2026</time></span></p>
         </div>
       </div>
       <div class="hero-phone">
@@ -474,7 +482,7 @@
         <p>La zona de <strong>Adultos</strong> se abre manteniendo presionado el candado 2 segundos. Ahí se agregan niños, se ve su progreso de los últimos 7 días y se apaga la voz o los patrones.</p>
         <a href="privacidad/">Leer privacidad para familias</a>
       </div>
-      <p class="note">Esto trata de la app. El formulario «Avísame» de esta página sí recoge el nombre y el correo del adulto que lo envía.</p>
+      <p class="note">Esto trata de la app: EKA no pide cuenta ni correo y no recoge datos.</p>
       <p class="note">La app solo pide permiso a Fotos si decides guardar la imagen del Reto del día.</p>
     </div>
   </section>
@@ -497,39 +505,13 @@
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>5 idiomas, para jugar y escuchar</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin suscripción ni compras dentro de la app</li>
           </ul>
-          <span class="btn" data-cta role="link" aria-disabled="true" aria-label="EKA en el App Store: muy pronto"><span>Muy pronto en el App Store</span></span>
+          <a class="btn" data-cta href="https://apps.apple.com/mx/app/id6845751804" rel="noopener"><span>Descargar EKA en App Store</span></a>
         </article>
       </div>
-      <p class="fine" id="letra-chica">Precio en MXN. EKA está en proceso de publicación y aún no está disponible; el precio final y las condiciones se confirman en el App Store antes de pagar.</p>
+      <p class="fine" id="letra-chica">Precio confirmado en el App Store de México el 16 de diciembre de 2026: $299 MXN en un solo pago, sin suscripción ni compras dentro de la app.</p>
     </div>
   </section>
 
-  <!-- avisame:inicio (generado por tools/avisame/insertar.py del hub) -->
-  <section class="avisame block" id="avisame" aria-labelledby="avisame-h">
-    <div class="wrap">
-      <div class="av-caja">
-        <div class="av-texto">
-          <span class="eyebrow">Aún no está en el App Store</span>
-          <h2 class="h2" id="avisame-h">Te avisamos cuando salga.</h2>
-          <p>Déjanos tu correo; tu nombre solo si quieres. El día que EKA esté en el App Store, te escribimos.</p>
-          <p class="av-nota">El correo que dejas aquí es para esta lista de la web y es independiente de las apps. EKA no recopila datos ni pide correo.</p>
-        </div>
-        <form class="av-form" data-avisame data-app="eka" novalidate>
-          <div class="av-campos">
-            <div class="av-grupo"><label for="av-nombre">Tu nombre (opcional)</label><input id="av-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="80" aria-invalid="false" aria-describedby="av-nombre-err"><span class="av-err" id="av-nombre-err" data-av-err="nombre"></span></div>
-            <div class="av-grupo"><label for="av-correo">Tu correo</label><input id="av-correo" name="correo" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="nombre@ejemplo.com" required aria-invalid="false" aria-describedby="av-correo-err"><span class="av-err" id="av-correo-err" data-av-err="correo"></span></div>
-          </div>
-          <label class="av-check"><input type="checkbox" name="aviso" required aria-describedby="av-aviso-err"><span>Quiero que me avisen por correo cuando EKA esté publicada. Acepto el <a href="/privacidad/#lista-de-aviso">aviso de privacidad</a>.</span></label>
-          <span class="av-err" id="av-aviso-err" data-av-err="aviso"></span>
-          <label class="av-check"><input type="checkbox" name="mailing"><span>También quiero recibir por correo novedades de AppsMike y de sus otras apps. Es opcional y puedo darme de baja cuando quiera.</span></label>
-          <div class="av-hp" aria-hidden="true"><label>No llenes este campo <input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn av-enviar" type="submit" data-av-enviar><span>Avísame</span></button>
-          <p class="av-estado" role="status" aria-live="polite" data-av-estado></p>
-        </form>
-      </div>
-    </div>
-  </section>
-  <!-- avisame:fin -->
 
   <!-- 10 · PREGUNTAS (idénticas al FAQPage del JSON-LD; tests/run.mjs lo comprueba) -->
   <section class="faq block" id="preguntas">
@@ -581,6 +563,10 @@
           <p>EKA cuesta $299 MXN en un solo pago al comprar la app. No tiene suscripción ni compras dentro de la app.</p>
         </details>
         <details>
+          <summary>¿Ya está en el App Store?</summary>
+          <p>Sí. EKA ya está en el App Store desde el 16 de diciembre de 2026, para iPhone y iPad, por $299 MXN en un solo pago. <a href="https://apps.apple.com/mx/app/id6845751804" rel="noopener">Descargar EKA en App Store</a>.</p>
+        </details>
+        <details>
           <summary>¿Hay versión para Android?</summary>
           <p>No. EKA es solo para iPhone y iPad.</p>
         </details>
@@ -607,10 +593,14 @@
     <div class="wrap reveal">
       <img loading="lazy" decoding="async" src="assets/img/icono-192-176.webp" srcset="assets/img/icono-192-88.webp 88w, assets/img/icono-192-176.webp 176w" sizes="88px" alt="" width="88" height="88">
       <h2 class="h2">Encuentra el par, en 5 idiomas y sin internet.</h2>
-      <span class="btn" data-cta role="link" aria-disabled="true" aria-label="EKA en el App Store: muy pronto">
-        <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Muy pronto en el App Store</span>
-      </span>
-      <p class="note">Para iPhone y iPad · iOS 16 o posterior</p>
+      <a class="btn" data-cta href="https://apps.apple.com/mx/app/id6845751804" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Descargar EKA en App Store · $299 MXN</span>
+      </a>
+      <p class="note">Ya disponible · Para iPhone y iPad · iOS 16 o posterior · Pago único</p>
+      <figure style="margin:32px auto 0;max-width:220px;text-align:center">
+        <img src="assets/qr-instalacion.png" width="180" height="248" loading="lazy" decoding="async" style="width:180px;height:auto;border-radius:16px;margin:0 auto" alt="Tarjeta con código QR para abrir EKA en el App Store">
+        <figcaption style="margin-top:10px;font-size:14px">Escanea para abrir EKA en el App Store</figcaption>
+      </figure>
     </div>
   </section>
 <p class="entidad-appsmike" style="text-align:center;padding:1rem 1.25rem 0;font-size:.95rem;opacity:.85">EKA es una app de AppsMike, la marca de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México.</p>
@@ -632,7 +622,7 @@
       <li><a href="/mikeclipboard/"><img loading="lazy" decoding="async" src="assets/img/apps/mikeclipboard-88.webp" srcset="assets/img/apps/mikeclipboard-44.webp 44w, assets/img/apps/mikeclipboard-88.webp 88w" sizes="44px" alt="" width="44" height="44"><span><b>MikeClipboard</b><small>Guarda lo que copias y pégalo desde su teclado.</small></span></a></li>
     </ul>
     <footer class="pie">
-      <span>© 2026 AppsMike · EKA es una app para iPhone y iPad · Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></span>
+      <span>© 2026 AppsMike · EKA es una app para iPhone y iPad · Actualizado el <time datetime="2026-12-16">16 de diciembre de 2026</time></span>
       <nav aria-label="Legal y soporte">
         <a href="privacidad/">Privacidad para familias</a>
         <a href="/privacidad/">Privacidad de AppsMike</a>

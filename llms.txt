@@ -2,13 +2,13 @@
 
 > AppsMike es la marca de apps para iPhone de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México. Sus apps hacen una cosa, no piden cuenta y guardan tus datos en tu teléfono.
 >
-> Catálogo de 8 apps, estado al 15 de diciembre de 2026: ya en el App Store MikeVoice, MikeFecha, MikeFrames y Super Mamá; en proceso de publicación en Apple MikeCash, MikePack, EKA y MikeClipboard. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
+> Catálogo de 8 apps, estado al 16 de diciembre de 2026: ya en el App Store MikeVoice, MikeFecha, MikeFrames, Super Mamá y EKA; en proceso de publicación en Apple MikeCash, MikePack y MikeClipboard. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
 
 ## Apps
 
 - [EKA](https://apps.mikeruiz.com.mx/eka/): juego de cartas para iPhone y iPad para niñas y niños de 3 a 8 años; en cada par de cartas hay exactamente un personaje repetido. 7 juegos, 5 mundos (Animales, Profesiones, Países, Estados de México, Verbos), 5 idiomas (es, en, pt-BR, fr, ru), todo en voz alta; iOS/iPadOS 16 o posterior.
 
-  Precio: $299 MXN, pago único. Sin suscripción y sin compras dentro de la app. En proceso de publicación (diciembre de 2026): aún no está disponible en el App Store; la liga se publicará en su página cuando se pueda comprar.
+  Precio: $299 MXN, pago único. Sin suscripción y sin compras dentro de la app. Ya disponible en el App Store desde el 16 de diciembre de 2026: https://apps.apple.com/mx/app/id6845751804
 
   Qué no hace: no se conecta a internet, no tiene cuenta, anuncios ni analítica, no recoge datos; sin Android ni Atajos de Siri.
 
