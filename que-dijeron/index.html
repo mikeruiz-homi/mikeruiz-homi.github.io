@@ -324,6 +324,98 @@ html[data-hatch-target="tv"] textarea{min-height:34px;padding:7px 12px;font-size
 html[data-hatch-target="tv"] .grid2{gap:10px}
 html[data-hatch-target="tv"] .btn{padding:10px 24px;font-size:15px}
 html[data-hatch-target="tv"] .mt{margin-top:10px}
+/* ===== Sincronización entre dispositivos ===== */
+.netbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;
+  background:rgba(7,26,20,.6);border:1px solid var(--line);border-radius:16px;padding:9px 14px;
+  font-weight:700;font-size:14px}
+.netbar.on{display:flex}
+.netbar .dotst{width:11px;height:11px;border-radius:50%;flex:none;background:#f2c14e}
+.netbar .dotst.ok{background:#a3e635}.netbar .dotst.bad{background:#ff6b5e}
+.netbar .code{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.14em;color:var(--gold2)}
+.netbar .sp{flex:1}
+.netbar button{background:rgba(255,246,227,.09);color:var(--cream);border:1.5px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px;min-height:38px}
+.netbar button:hover{background:rgba(255,246,227,.18)}
+.rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.rolecard{text-align:left;border-radius:22px;padding:20px;background:rgba(7,26,20,.6);
+  border:2px solid var(--line);color:var(--cream);width:100%}
+.rolecard:hover{border-color:var(--gold)}
+.rolecard .ric{font-size:38px;line-height:1;display:block;margin-bottom:10px}
+.rolecard h3{margin:0 0 6px;font-size:20px;font-family:"Bricolage Grotesque",sans-serif}
+.rolecard p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
+.steps div{background:rgba(7,26,20,.5);border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+  font-weight:600;font-size:14px;line-height:1.5;color:var(--mut)}
+.steps b{color:var(--gold2)}
+@media(max-width:640px){.rolegrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+.roomcode{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-align:center;
+  font-size:clamp(52px,11vw,92px);letter-spacing:.18em;line-height:1;color:var(--gold2);margin:6px 0 2px}
+.qrgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:640px){.qrgrid{grid-template-columns:1fr}}
+.qrcard{background:rgba(7,26,20,.55);border:1px solid var(--line);border-radius:22px;padding:20px;
+  text-align:center;overflow:hidden;min-width:0}
+.qrcard h3{margin:0 0 4px;font-size:19px;font-family:"Bricolage Grotesque",sans-serif}
+.qrcard p{margin:0 0 14px;color:var(--mut);font-weight:600;font-size:14px;line-height:1.45}
+.qrbox{background:#fff;padding:12px;border-radius:16px;width:196px;max-width:100%;margin:0 auto}
+.qrbox img,.qrbox canvas,.qrbox table{width:100%!important;height:auto!important;display:block;margin:0 auto}
+.linktxt{display:block;margin-top:14px;font-size:12.5px;font-weight:700;color:var(--gold2);
+  overflow-wrap:anywhere;word-break:break-all;line-height:1.5}
+.qrcard .btn{margin-top:14px;padding:11px 22px;font-size:15px}
+.presence{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 2px}
+.presence span{background:rgba(255,246,227,.09);border:1px solid var(--line);border-radius:999px;
+  padding:6px 13px;font-weight:700;font-size:13.5px}
+.presence .pa{border-color:rgba(242,193,78,.6)}.presence .pb{border-color:rgba(94,200,230,.6)}
+body.homirent .presence .pa{border-color:rgba(255,90,95,.7)}
+.hostpreview{margin-top:22px;background:rgba(7,26,20,.65);border:1.5px dashed rgba(242,193,78,.55);
+  border-radius:18px;padding:16px 20px;text-align:left}
+body.homirent .hostpreview{border-color:rgba(255,90,95,.6)}
+.hostpreview p{margin:0 0 10px;font-weight:800;color:var(--gold2)}
+.hostpreview ol{margin:0;padding-left:24px;line-height:1.75;font-weight:700;font-size:16.5px}
+.hostpreview .hp{color:var(--gold2);font-family:"Bricolage Grotesque",sans-serif}
+.tile.host-hidden{border-style:dashed;border-color:rgba(242,193,78,.55);color:var(--cream)}
+body.homirent .tile.host-hidden{border-color:rgba(255,90,95,.6)}
+.tile .oculta{flex:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.tile.host-hidden .p{color:var(--mut)}
+input.codeinput{text-transform:uppercase;letter-spacing:.35em;text-align:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:800;padding:16px}
+.bigbuzz{width:100%;min-height:44dvh;border:0;border-radius:34px;color:#241a02;text-align:center;
+  padding:28px 18px;transition:transform .08s ease,opacity .2s ease,filter .15s ease}
+.bigbuzz .bw{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:clamp(34px,9vw,56px);line-height:1.08;overflow-wrap:anywhere}
+.bigbuzz .bs{display:block;margin-top:12px;font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.bigbuzz.a{background:radial-gradient(120% 140% at 50% 0%,#ffe29a,var(--a) 60%,#d99a1f);
+  box-shadow:0 24px 48px rgba(242,193,78,.3),inset 0 -10px 0 rgba(0,0,0,.18)}
+.bigbuzz.b{background:radial-gradient(120% 140% at 50% 0%,#bdeaff,var(--b) 60%,#2f93b8);color:#04222e;
+  box-shadow:0 24px 48px rgba(94,200,230,.28),inset 0 -10px 0 rgba(0,0,0,.18)}
+body.homirent .bigbuzz.a{background:radial-gradient(120% 140% at 50% 0%,#ff9a9e,#ff5a5f 60%,#d93a3f);color:#fff}
+.bigbuzz:active{transform:translateY(4px) scale(.99)}
+.bigbuzz[disabled]{opacity:.45;filter:grayscale(.45);cursor:not-allowed}
+.bigbuzz.won{outline:6px solid #fff;outline-offset:3px;opacity:1;filter:none}
+.overlay{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;
+  background:rgba(4,14,10,.72);overflow-y:auto}
+.overlay.on{display:grid}
+.overlay .sheet{background:linear-gradient(180deg,#123f31,#0b2e24);border:1px solid var(--line);
+  border-radius:26px;padding:26px;max-width:760px;width:100%;max-height:92dvh;overflow-y:auto;
+  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+body.homirent .overlay .sheet{background:linear-gradient(180deg,#4a4a4a,#2c2c2c)}
+.mirror-note{text-align:center;color:var(--mut);font-weight:700;margin-top:16px;font-size:15px}
+div.buzzer{cursor:default}
+html[data-hatch-target="tv"] .netbar{padding:5px 12px;font-size:12.5px;margin-bottom:8px}
+html[data-hatch-target="tv"] .netbar button{min-height:30px;padding:4px 11px;font-size:12px}
+html[data-hatch-target="tv"] .rolegrid{gap:9px;margin:10px 0}
+html[data-hatch-target="tv"] .rolecard{padding:12px 16px;border-radius:16px}
+html[data-hatch-target="tv"] .rolecard .ric{font-size:24px;margin-bottom:4px;display:inline-block;margin-right:8px}
+html[data-hatch-target="tv"] .rolecard h3{display:inline;font-size:17px}
+html[data-hatch-target="tv"] .rolecard p{font-size:12.5px;margin-top:4px}
+html[data-hatch-target="tv"] .steps{display:none}
+html[data-hatch-target="tv"] .roomcode{font-size:52px}
+html[data-hatch-target="tv"] .qrgrid{margin:10px 0;gap:10px}
+html[data-hatch-target="tv"] .qrcard{padding:12px}
+html[data-hatch-target="tv"] .qrbox{width:138px;padding:8px}
+html[data-hatch-target="tv"] .qrcard p{margin-bottom:8px;font-size:12.5px}
+html[data-hatch-target="tv"] .linktxt{font-size:11px;margin-top:8px}
+html[data-hatch-target="tv"] .qrcard .btn{display:none}
 </style>
 </head>
 <body>
@@ -339,11 +431,15 @@ html[data-hatch-target="tv"] .mt{margin-top:10px}
     <div class="sp"></div>
     <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true">🔊 Sonido</button>
   </header>
+  <div class="netbar" id="netbar" role="status"></div>
   <div id="scorebar"></div>
   <main id="app" aria-live="polite"></main>
   <p class="foot" id="footNote">Puntos editoriales estimados: se calibran con las respuestas reales de Stories.<br>
   Juega en la TV o en el celular · apps.mikeruiz.com.mx/que-dijeron/</p>
 </div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 "use strict";
 /* ===== Banco editorial semilla (tal cual) + plantillas genéricas ===== */
@@ -450,11 +546,16 @@ function freshState(){
     names:"Abuela, Tío Beto, Mamá, Papá, Fer, Sofi",
     rounds:4, mode:(ed==="homirent"?"homirent":"mixto"),
     scores:[0,0], roundIdx:0, questions:[], usedIds:{},
-    control:null, buzzed:null, armed:false, revealed:{}, bank:0, strikes:0, phase:"face",
+    control:null, buzzed:null, buzzName:null, armed:false, revealed:{}, bank:0, strikes:0, phase:"face",
     lastWinner:null, fm:{qs:[],idx:0,answers:[],total:0,left:75,timer:null,team:null},
     prizeApp:null, email:"", sound:true};
 }
 S=freshState();
+var NET={role:null,code:null,peer:null,peerOpen:false,screenConn:null,hostConn:null,
+  buzzers:{},presence:[],hostConnected:false,screenConnected:false,myName:"",myTeam:0,
+  joinTeam:0,status:"",statusKind:"wait",buzzSent:false,prevScreen:null,lastHostMsg:0,
+  hostKey:null,hostAuthed:false,authFailed:false,authTimer:null,
+  connectTimer:null,attemptTimer:null,autoCode:false,codeTries:0,netbarSig:"",fatalRetry:null};
 var app=document.getElementById("app");
 var scorebar=document.getElementById("scorebar");
 
@@ -479,10 +580,10 @@ function beep(freq,dur,type,vol,when){
     o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02);
   }catch(e){}
 }
-function sndBuzz(){beep(880,.22,"square",.10);beep(1320,.3,"square",.08,.06);}
-function sndReveal(){beep(660,.16,"triangle",.18);beep(990,.28,"triangle",.16,.09);}
-function sndX(){beep(160,.4,"sawtooth",.16);beep(120,.45,"sawtooth",.14,.05);}
-function sndWin(){[523,659,784,1046].forEach(function(f,i){beep(f,.4,"triangle",.18,i*.14);});}
+function sndBuzz(){beep(880,.22,"square",.10);beep(1320,.3,"square",.08,.06);netSfx("buzz");}
+function sndReveal(){beep(660,.16,"triangle",.18);beep(990,.28,"triangle",.16,.09);netSfx("reveal");}
+function sndX(){beep(160,.4,"sawtooth",.16);beep(120,.45,"sawtooth",.14,.05);netSfx("x");}
+function sndWin(){[523,659,784,1046].forEach(function(f,i){beep(f,.4,"triangle",.18,i*.14);});netSfx("win");}
 document.getElementById("soundBtn").addEventListener("click",function(){
   S.sound=!S.sound;
   this.textContent=S.sound?"🔊 Sonido":"🔇 Silencio";
@@ -503,6 +604,7 @@ document.getElementById("soundBtn").addEventListener("click",function(){
 })();
 
 function renderScorebar(){
+  if(NET.role==="host") scheduleBroadcast();
   if(S.screen==="setup"){scorebar.innerHTML="";return;}
   var inRound=(S.screen==="face"||S.screen==="board");
   var turn=S.screen==="board"?(S.phase==="steal"?1-S.control:S.control):S.buzzed;
@@ -603,6 +705,9 @@ function screenSetup(){
     (homi?'':'<div class="field"><label class="f" for="names">Integrantes '+
       '<span class="hint">Para las rondas «El más ___ de la familia». Sepáralos con comas, mínimo 4.</span></label>'+
       '<textarea id="names" rows="2">'+esc(S.names)+'</textarea></div>')+
+    (NET.role==="host"
+      ? '<p class="banner turn">📱 Eres el <b>conductor</b> de la sala <b>'+esc(NET.code||"")+'</b>: la pantalla grande muestra el tablero público y tú ves <b>todas las respuestas</b> aquí. Configura y dale «¡A jugar!».</p>'
+      : '')+
     '<div class="row"><button class="btn btn-gold" id="startBtn" type="button">▶ ¡A jugar!</button></div>'+
     (homi
       ? '<p class="note mt">🏆 <b>Premios del evento:</b> el equipo ganador juega el Premio rápido; '+
@@ -621,6 +726,17 @@ function screenSetup(){
   wireSeg("segRounds","rounds",true);
   wireSeg("segMode","mode",false);
   document.getElementById("startBtn").addEventListener("click",startGame);
+  if(NET.role==="host"){
+    ["famA","famB","names"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.addEventListener("input",function(){
+        S.famA=document.getElementById("famA").value;
+        S.famB=document.getElementById("famB").value;
+        var n=document.getElementById("names"); if(n) S.names=n.value;
+        scheduleBroadcast();
+      });
+    });
+  }
   if(document.documentElement.dataset.hatchTarget==="tv"){
     document.getElementById("startBtn").focus();
   }
@@ -661,7 +777,7 @@ function startGame(){
 
 /* ===== Cara a cara ===== */
 function screenFace(armed){
-  S.screen="face"; S.buzzed=null; S.armed=!!armed; S.control=null;
+  S.screen="face"; S.buzzed=null; S.buzzName=null; S.armed=!!armed; S.control=null;
   S.revealed={}; S.bank=0; S.strikes=0; S.phase="face";
   renderScorebar();
   var q=curQ();
@@ -679,6 +795,11 @@ function screenFace(armed){
           buzzerHTML(0)+buzzerHTML(1)+
         '</div><p class="buzzmsg" id="buzzMsg"></p><div id="buzzActions"></div>'
       : '<div class="row mt"><button class="btn btn-red" id="armBtn" type="button">🔔 Mostrar pregunta y armar pulsadores</button></div>')+
+    (NET.role==="host"
+      ? '<div class="hostpreview"><p>👀 Solo tú, conductor — «'+esc(q.q)+'»</p><ol>'+
+        q.a.map(function(p){return '<li>'+esc(p[0])+' — <span class="hp">'+p[1]+'</span></li>';}).join("")+
+        '</ol></div>'
+      : '')+
   '</section>';
   if(!S.armed){
     document.getElementById("armBtn").addEventListener("click",function(){
@@ -695,24 +816,27 @@ function buzzerHTML(i){
     '<span class="press">¡Pulsa primero!</span>'+
     '<span class="key">Tecla '+(i===0?"A":"L")+'</span></button>';
 }
-function buzz(i){
-  if(S.screen!=="face"||!S.armed||S.buzzed!==null) return;
-  S.buzzed=i; sndBuzz();
+function buzz(i,name){
+  if(S.screen!=="face"||!S.armed||S.buzzed!==null) return false;
+  S.buzzed=i; S.buzzName=name||null; sndBuzz();
   if(navigator.vibrate) navigator.vibrate(60);
   var mine=document.getElementById("buzz"+i), other=document.getElementById("buzz"+(1-i));
   mine.classList.add("won"); other.disabled=true;
   document.getElementById("buzzMsg").innerHTML=
-    '🔔 ¡<span class="'+(i===0?"a":"b")+'">'+esc(famName(i))+'</span> pulsa primero!';
+    '🔔 ¡<span class="'+(i===0?"a":"b")+'">'+esc(S.buzzName?S.buzzName+" ("+famName(i)+")":famName(i))+'</span> pulsa primero!';
   document.getElementById("buzzActions").innerHTML=
     '<p class="note center">Conductor: pregúntale su respuesta. Si está en el tablero, su equipo juega la ronda. '+
     'Si no está, marca la ✕ en el tablero o cede el control.</p>'+
     '<div class="row mt">'+
       '<button class="btn btn-gold" id="playBtn" type="button">Juega '+esc(famName(i))+'</button>'+
       '<button class="btn btn-ghost" id="cedeBtn" type="button">Cede el tablero a '+esc(famName(1-i))+'</button>'+
+      '<button class="btn btn-ghost" id="rebuzzBtn" type="button">↻ Repetir pulsada</button>'+
     '</div>';
   document.getElementById("playBtn").addEventListener("click",function(){beginBoard(i);});
   document.getElementById("cedeBtn").addEventListener("click",function(){beginBoard(1-i);});
+  document.getElementById("rebuzzBtn").addEventListener("click",function(){screenFace(true);});
   renderScorebar();
+  return true;
 }
 document.addEventListener("keydown",function(e){
   if(S.screen!=="face"||!S.armed||S.buzzed!==null) return;
@@ -733,10 +857,12 @@ function renderBoard(){
   var turnTeam=stealing?1-S.control:S.control;
   var tiles=q.a.map(function(pair,i){
     var rev=!!S.revealed[i];
-    return '<button type="button" class="tile '+(rev?"revealed":"hidden-tile")+'" data-i="'+i+'" '+(rev?"disabled":"")+'>'+
+    var hostView=NET.role==="host"&&!rev;
+    return '<button type="button" class="tile '+(rev?"revealed":(hostView?"host-hidden":"hidden-tile"))+'" data-i="'+i+'" '+(rev?"disabled":"")+'>'+
       '<span class="n">'+(i+1)+'</span>'+
-      '<span class="ans">'+(rev?esc(pair[0]):"· · · · · ·")+'</span>'+
-      '<span class="p">'+(rev?pair[1]:"")+'</span></button>';
+      '<span class="ans">'+((rev||hostView)?esc(pair[0]):"· · · · · ·")+'</span>'+
+      (hostView?'<span class="oculta">oculta</span>':'')+
+      '<span class="p">'+((rev||hostView)?pair[1]:"")+'</span></button>';
   }).join("");
   var strikes=[0,1,2].map(function(i){
     return '<span class="'+(i<S.strikes?"on":"")+'">✕</span>';}).join("");
@@ -860,6 +986,7 @@ function startFm(){
     var bar=document.getElementById("fmBar"), num=document.getElementById("fmNum");
     if(bar) bar.style.width=Math.max(0,S.fm.left/75*100)+"%";
     if(num) num.textContent=Math.ceil(Math.max(0,S.fm.left));
+    netFmTick();
     if(S.fm.left<=10.25&&S.fm.left>0&&Math.abs(S.fm.left-Math.round(S.fm.left))<0.13) beep(1046,.08,"square",.06);
     if(S.fm.left<=0){
       clearInterval(S.fm.timer);
@@ -1089,7 +1216,1043 @@ function screenDone(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-screenSetup();
+/* ===== Sincronización: roles, sala, QR ===== */
+function qparam(name){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get(name)) return q.get(name);
+    var h=new URLSearchParams(location.hash.replace(/^#\??/,""));
+    return h.get(name);
+  }catch(e){return null;}
+}
+function normCode(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4);}
+function genCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", out="";
+  for(var i=0;i<4;i++) out+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return out;
+}
+function peerIdScreen(code){return "quedijeron1-"+String(code).toLowerCase()+"-pantalla";}
+function peerIdHost(code){return "quedijeron1-"+String(code).toLowerCase()+"-conductor";}
+function roomLink(rol){
+  var p=[];
+  if(isHomi()) p.push("edicion=homirent");
+  p.push("rol="+rol);
+  p.push("sala="+encodeURIComponent(NET.code||""));
+  if(rol==="conductor"&&NET.hostKey) p.push("clave="+encodeURIComponent(NET.hostKey));
+  return SHARE_URL+"?"+p.join("&");
+}
+function genKey(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", out="";
+  for(var i=0;i<8;i++) out+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return out;
+}
+function presenceList(){
+  if(NET.role==="host")
+    return Object.keys(NET.buzzers).map(function(k){
+      return {name:NET.buzzers[k].name,team:NET.buzzers[k].team};});
+  return NET.presence||[];
+}
+function buzzCounts(){
+  var c=[0,0];
+  presenceList().forEach(function(p){if(p.team===0||p.team===1)c[p.team]++;});
+  return c;
+}
+function setStatus(txt,kind){
+  NET.status=txt; NET.statusKind=kind||"wait"; updateNetbar();
+}
+function updateNetbar(){
+  var bar=document.getElementById("netbar");
+  if(!bar) return;
+  if(!NET.role){bar.className="netbar";bar.innerHTML="";NET.netbarSig="";return;}
+  var c=buzzCounts();
+  var counts='🔔 Pulsadores 🟡 '+c[0]+' · 🔵 '+c[1];
+  var html="", sig="";
+  if(NET.role==="solo"){
+    html='<span>🖥️ Una sola pantalla</span><span class="sp"></span>'+
+      '<button type="button" id="nbRoles">Cambiar rol</button>';
+    sig="solo";
+  }else if(NET.role==="host"){
+    html='<span>📱 Conductor</span><span>Sala <span class="code">'+esc(NET.code||"")+'</span></span>'+
+      '<span class="dotst '+(NET.screenConnected?"ok":NET.statusKind==="bad"?"bad":"")+'"></span>'+
+      '<span>'+esc(NET.screenConnected?"Pantalla conectada":(NET.status||"Esperando pantalla…"))+'</span>'+
+      '<span>'+counts+'</span><span class="sp"></span>'+
+      '<button type="button" id="nbQR">QR de la sala</button>'+
+      '<button type="button" id="nbExit">Salir</button>';
+    sig=["host",NET.code,NET.screenConnected,NET.status,c.join(",")].join("|");
+  }else if(NET.role==="screen"){
+    html='<span>📺 Pantalla grande</span><span>Sala <span class="code">'+esc(NET.code||"")+'</span></span>'+
+      '<span class="dotst '+(NET.hostConnected?"ok":NET.statusKind==="bad"?"bad":"")+'"></span>'+
+      '<span>'+esc(NET.hostConnected?"Conductor conectado":(NET.status||"Esperando conductor…"))+'</span>'+
+      '<span>'+counts+'</span><span class="sp"></span>'+
+      '<button type="button" id="nbExit">Salir</button>';
+    sig=["screen",NET.code,NET.hostConnected,NET.status,c.join(",")].join("|");
+  }else if(NET.role==="buzzer"){
+    var connOk=!!(NET.hostConn&&NET.hostConn.open);
+    html='<span>🔔 Pulsador</span><span>Sala <span class="code">'+esc(NET.code||"")+'</span></span>'+
+      '<span class="dotst '+(connOk?"ok":NET.statusKind==="bad"?"bad":"")+'"></span>'+
+      '<span>'+esc(connOk?"Conectado":(NET.status||"Conectando…"))+'</span>'+
+      '<span>'+esc(NET.myName)+' · '+esc(famName(NET.myTeam))+'</span><span class="sp"></span>'+
+      '<button type="button" id="nbChange">Cambiar equipo</button>'+
+      '<button type="button" id="nbExit">Salir</button>';
+    sig=["buzzer",NET.code,connOk,NET.status,NET.myName,NET.myTeam,S.famA,S.famB].join("|");
+  }
+  if(sig===NET.netbarSig&&bar.className.indexOf("on")>=0) return;
+  NET.netbarSig=sig;
+  bar.className="netbar on";
+  bar.innerHTML=html;
+  var b;
+  b=document.getElementById("nbRoles"); if(b)b.addEventListener("click",goRoles);
+  b=document.getElementById("nbExit"); if(b)b.addEventListener("click",goRoles);
+  b=document.getElementById("nbQR"); if(b)b.addEventListener("click",showQROverlay);
+  b=document.getElementById("nbChange"); if(b)b.addEventListener("click",function(){screenJoin("buzzer",NET.code);});
+}
+function teardownNet(){
+  clearTimeout(NET.connectTimer); clearTimeout(NET.attemptTimer);
+  if(NET.peer){try{NET.peer.destroy();}catch(e){}}
+  NET.peer=null; NET.peerOpen=false; NET.screenConn=null; NET.hostConn=null;
+  NET.buzzers={}; NET.presence=[]; NET.hostConnected=false; NET.screenConnected=false;
+  NET.buzzSent=false; NET.prevScreen=null; NET.hostAuthed=false; NET.authFailed=false; clearTimeout(NET.authTimer); NET.netbarSig=""; NET.status=""; NET.statusKind="wait";
+}
+function goRoles(){
+  var ed=S.edition;
+  teardownNet(); NET.role=null; NET.code=null;
+  S=freshState(); S.edition=ed; S.mode=(ed==="homirent"?"homirent":"mixto");
+  closeOverlay(); screenRoles();
+}
+function goSolo(){
+  var ed=S.edition;
+  teardownNet(); NET.role="solo"; NET.code=null;
+  S=freshState(); S.edition=ed; S.mode=(ed==="homirent"?"homirent":"mixto");
+  closeOverlay(); applyEdition(); screenSetup(); updateNetbar();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function showOverlay(html){
+  var ov=document.getElementById("overlay");
+  ov.innerHTML='<div class="sheet">'+html+'</div>';
+  ov.classList.add("on");
+  ov.onclick=function(e){if(e.target===ov)closeOverlay();};
+}
+function closeOverlay(){
+  var ov=document.getElementById("overlay");
+  if(ov){ov.classList.remove("on");ov.innerHTML="";}
+}
+function qrCardsHTML(suffix){
+  var hostLink=roomLink("conductor"), buzzLink=roomLink("pulsador");
+  return '<div class="qrgrid">'+
+    '<div class="qrcard"><h3>📱 Conductor</h3>'+
+      '<p>Escanea con tu teléfono: tú llevas las preguntas y ves todas las respuestas.'+
+      (NET.hostKey?'<br>Clave del conductor: <b style="color:var(--gold2);letter-spacing:.12em">'+esc(NET.hostKey)+'</b>':'')+'</p>'+
+      '<div class="qrbox" id="qrHost'+suffix+'" aria-label="QR para el conductor"></div>'+
+      '<span class="linktxt">'+esc(hostLink)+'</span>'+
+      '<button type="button" class="btn btn-ghost" data-copy="'+esc(hostLink)+'">📋 Copiar enlace</button></div>'+
+    '<div class="qrcard"><h3>🔔 Pulsadores</h3>'+
+      '<p>Cada jugador escanea, elige su equipo y su botón queda listo para el cara a cara.</p>'+
+      '<div class="qrbox" id="qrBuzz'+suffix+'" aria-label="QR para pulsadores"></div>'+
+      '<span class="linktxt">'+esc(buzzLink)+'</span>'+
+      '<button type="button" class="btn btn-ghost" data-copy="'+esc(buzzLink)+'">📋 Copiar enlace</button></div>'+
+  '</div><p class="note center" id="copyMsg'+suffix+'"></p>';
+}
+function makeQR(el,text){
+  if(!el) return;
+  el.innerHTML="";
+  if(typeof QRCode!=="undefined"){
+    try{new QRCode(el,{text:text,width:196,height:196,correctLevel:QRCode.CorrectLevel.M});return;}catch(e){}
+  }
+  el.innerHTML='<p style="color:#333;font-weight:800;padding:18px 6px">Usa el enlace de abajo 👇</p>';
+}
+function wireQRCards(suffix){
+  makeQR(document.getElementById("qrHost"+suffix),roomLink("conductor"));
+  makeQR(document.getElementById("qrBuzz"+suffix),roomLink("pulsador"));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){
+    if(b._wired) return; b._wired=true;
+    b.addEventListener("click",function(){
+      var msg=document.getElementById("copyMsg"+suffix);
+      function done(){if(msg)msg.textContent="✅ Enlace copiado.";}
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(b.dataset.copy).then(done,function(){if(msg)msg.textContent=b.dataset.copy;});
+      else if(msg) msg.textContent=b.dataset.copy;
+    });
+  });
+}
+function showQROverlay(){
+  showOverlay('<p class="eyebrow center">Sala '+esc(NET.code||"")+'</p>'+
+    '<h2 class="big center">Escanea para entrar</h2>'+qrCardsHTML("Ov")+
+    '<div class="row mt"><button type="button" class="btn btn-gold" id="ovClose">Cerrar</button></div>');
+  wireQRCards("Ov");
+  document.getElementById("ovClose").addEventListener("click",closeOverlay);
+}
+function fatalSync(title,msg,retryLabel,retryFn){
+  setStatus("Sin conexión","bad");
+  showOverlay('<p class="eyebrow center">⚠️ Conexión entre dispositivos</p>'+
+    '<h2 class="big center">'+esc(title)+'</h2>'+
+    '<p class="lede" style="margin-left:auto;margin-right:auto;text-align:center">'+esc(msg)+'</p>'+
+    '<div class="row mt">'+
+      (retryFn?'<button type="button" class="btn btn-gold" id="fatalRetry">'+esc(retryLabel||"Reintentar")+'</button>':'')+
+      '<button type="button" class="btn btn-ghost" id="fatalSolo">🖥️ Jugar en una sola pantalla</button>'+
+      '<button type="button" class="btn btn-ghost" id="fatalRoles">Elegir otro rol</button>'+
+    '</div>');
+  if(retryFn) document.getElementById("fatalRetry").addEventListener("click",function(){closeOverlay();retryFn();});
+  document.getElementById("fatalSolo").addEventListener("click",goSolo);
+  document.getElementById("fatalRoles").addEventListener("click",goRoles);
+}
+
+/* ===== Elegir rol / entrar a sala ===== */
+function screenRoles(){
+  S.screen="roles"; applyEdition(); scorebar.innerHTML=""; updateNetbar();
+  var homi=isHomi();
+  app.innerHTML=
+  '<section class="card">'+
+    '<p class="eyebrow">'+(homi?'🏠 Homirent · Viajes y hospedaje':'🎄 Navidad AppsMike')+'</p>'+
+    '<h2 class="big">¿Cómo lo vas a llevar hoy?</h2>'+
+    '<p class="lede">Pantalla grande en la Mac o TV, <b>tú conduces desde el teléfono</b> con las respuestas a la vista, '+
+    'y cada jugador pulsa desde su celular. Se sincroniza solo con un código y QR: sin cuentas y sin instalar nada.</p>'+
+    '<div class="field"><label class="f">Edición</label><div class="seg" id="segEditionRoles">'+
+      segBtn("edition","appsmike","🎄 Navidad AppsMike","Navidad y celular")+
+      segBtn("edition","homirent","🏠 Homirent","Viajes y hospedaje")+
+    '</div></div>'+
+    '<div class="rolegrid">'+
+      '<button type="button" class="rolecard" id="roleScreen"><span class="ric">📺</span><h3>Pantalla grande</h3>'+
+      '<p>En la Mac o TV conectada. Crea la sala y muestra el tablero que ven todos.</p></button>'+
+      '<button type="button" class="rolecard" id="roleHost"><span class="ric">📱</span><h3>Conductor</h3>'+
+      '<p>En tu teléfono. Entras con el código de la pantalla, ves preguntas y respuestas completas, revelas y marcas ✕.</p></button>'+
+      '<button type="button" class="rolecard" id="roleBuzz"><span class="ric">🔔</span><h3>Pulsador</h3>'+
+      '<p>Para cada jugador. Elige equipo y a pulsar primero en el cara a cara.</p></button>'+
+      '<button type="button" class="rolecard" id="roleSolo"><span class="ric">🖥️</span><h3>Una sola pantalla</h3>'+
+      '<p>Todo en este dispositivo, como hasta ahora. Ideal para probar o jugar en familia.</p></button>'+
+    '</div>'+
+    '<div class="steps">'+
+      '<div><b>1.</b> Abre <b>Pantalla grande</b> en la Mac: aparece un código y dos QR.</div>'+
+      '<div><b>2.</b> Escanea el QR de <b>Conductor</b> con tu teléfono y configura los equipos.</div>'+
+      '<div><b>3.</b> Los jugadores escanean el QR de <b>Pulsadores</b> y eligen equipo.</div>'+
+    '</div>'+
+    (typeof Peer==="undefined"
+      ? '<p class="banner steal mt">⚠️ No cargó la conexión entre dispositivos (revisa internet y recarga). '+
+        'El modo <b>Una sola pantalla</b> funciona igual.</p>'
+      : '<p class="note mt">La pantalla grande nunca muestra respuestas ocultas ni correos de premio: eso solo lo ve el conductor.</p>')+
+  '</section>';
+  wireSeg("segEditionRoles","edition",false,function(){
+    S.mode=isHomi()?"homirent":"mixto"; screenRoles();
+  });
+  document.getElementById("roleScreen").addEventListener("click",function(){beep(660,.12,"triangle",.12);startScreenFlow(null);});
+  document.getElementById("roleHost").addEventListener("click",function(){screenJoin("conductor",null);});
+  document.getElementById("roleBuzz").addEventListener("click",function(){screenJoin("buzzer",null);});
+  document.getElementById("roleSolo").addEventListener("click",goSolo);
+  if(document.documentElement.dataset.hatchTarget==="tv")
+    document.getElementById("roleScreen").focus();
+}
+function screenJoin(kind,prefillCode){
+  S.screen="join"; applyEdition(); scorebar.innerHTML="";
+  if(NET.role!=="buzzer") updateNetbar();
+  var isBuzz=kind==="buzzer";
+  app.innerHTML=
+  '<section class="card">'+
+    '<p class="eyebrow">'+(isBuzz?'🔔 Pulsador del jugador':'📱 Conductor')+'</p>'+
+    '<h2 class="big">'+(isBuzz?'Tu botón, listo':'Lleva el juego desde tu teléfono')+'</h2>'+
+    '<p class="lede">'+(isBuzz
+      ? 'Escribe el <b>código de la sala</b> que se ve en la pantalla grande, tu nombre y tu equipo.'
+      : 'Escribe el <b>código de la sala</b> que se ve en la pantalla grande. Verás las preguntas y respuestas completas; la pantalla solo muestra el tablero público.')+'</p>'+
+    '<div class="err" id="joinErr" role="alert"></div>'+
+    '<div class="field"><label class="f" for="joinCode">Código de la sala</label>'+
+    '<input type="text" id="joinCode" class="codeinput" maxlength="4" autocomplete="off" autocapitalize="characters" '+
+      'placeholder="AB12" value="'+esc(prefillCode||NET.code||"")+'"></div>'+
+    (!isBuzz
+      ? '<div class="field"><label class="f" for="joinKey">Clave del conductor '+
+        '<span class="hint">Está en la tarjeta «Conductor» de la pantalla grande. Si escaneaste el QR, ya viene incluida.</span></label>'+
+        '<input type="text" id="joinKey" class="codeinput" maxlength="12" autocomplete="off" autocapitalize="characters" '+
+        'placeholder="CLAVE123" value="'+esc(NET.hostKey||"")+'"></div>'
+      : '')+
+    (isBuzz
+      ? '<div class="field"><label class="f" for="joinName">Tu nombre <span class="hint">Así te anuncia la pantalla si pulsas primero.</span></label>'+
+        '<input type="text" id="joinName" maxlength="24" autocomplete="off" placeholder="Ej. Fer" value="'+esc(NET.myName||"")+'"></div>'+
+        '<div class="field"><label class="f">Tu equipo</label><div class="seg" id="segJoinTeam">'+
+          '<button type="button" data-team="0" aria-pressed="'+(NET.joinTeam===0)+'">🟡 '+esc(S.famA)+'</button>'+
+          '<button type="button" data-team="1" aria-pressed="'+(NET.joinTeam===1)+'">🔵 '+esc(S.famB)+'</button>'+
+        '</div></div>'
+      : '')+
+    '<div class="row"><button type="button" class="btn btn-gold" id="joinBtn">'+
+      (isBuzz?'🔔 Entrar como pulsador':'📱 Entrar como conductor')+'</button></div>'+
+    '<div class="row mt"><button type="button" class="btn btn-ghost" id="joinBack">← Elegir otro rol</button></div>'+
+  '</section>';
+  if(isBuzz){
+    var seg=document.getElementById("segJoinTeam");
+    seg.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b)return;
+      NET.joinTeam=parseInt(b.dataset.team,10);
+      Array.prototype.forEach.call(seg.children,function(c){
+        c.setAttribute("aria-pressed",String(c===b));});
+      beep(740,.1,"triangle",.1);
+    });
+  }
+  document.getElementById("joinBack").addEventListener("click",goRoles);
+  document.getElementById("joinBtn").addEventListener("click",function(){
+    var code=normCode(document.getElementById("joinCode").value);
+    var err=document.getElementById("joinErr");
+    function fail(m){err.textContent=m;err.classList.add("on");sndX();}
+    if(code.length!==4){fail("El código tiene 4 letras o números, como AB12. Revísalo en la pantalla grande.");return;}
+    beep(660,.12,"triangle",.12);
+    if(isBuzz){
+      var name=document.getElementById("joinName").value.trim();
+      if(!name){fail("Pon tu nombre para que la pantalla te anuncie si pulsas primero.");return;}
+      if(NET.role==="buzzer"&&NET.peer&&NET.code===code){
+        NET.myName=name; NET.myTeam=NET.joinTeam;
+        sendConn(NET.hostConn,{type:"hello",role:"buzzer",name:name,team:NET.myTeam});
+        renderBuzzer(); updateNetbar(); return;
+      }
+      teardownNet();
+      startBuzzerFlow(code,name,NET.joinTeam);
+    }else{
+      var key=String(document.getElementById("joinKey").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+      if(key.length<6){fail("Escribe la clave del conductor que se ve en la pantalla grande (o escanea su QR).");return;}
+      teardownNet();
+      startHostFlow(code,key);
+    }
+  });
+  var focusEl=document.getElementById(prefillCode&&isBuzz?"joinName":"joinCode");
+  if(focusEl&&document.documentElement.dataset.hatchTarget!=="tv") focusEl.focus();
+}
+/* ===== Sincronización: conexión PeerJS/WebRTC ===== */
+function sendConn(conn,msg){
+  try{if(conn&&conn.open)conn.send(msg);}catch(e){}
+}
+function publicState(){
+  var c=JSON.parse(JSON.stringify(S));
+  delete c.email; delete c.prizeApp;
+  if(c.fm) delete c.fm.timer;
+  c.questions=(S.questions||[]).map(function(q,i){
+    var isCur=i===S.roundIdx;
+    var showFull=isCur&&S.screen==="roundend";
+    return {q:isCur?q.q:"",cat:q.cat||"",generic:!!q.generic,id:q.id||"",
+      a:(q.a||[]).map(function(p,j){
+        return (showFull||(isCur&&S.revealed&&S.revealed[j]))?p:["",0];})};
+  });
+  if(c.fm&&c.fm.qs)
+    c.fm.qs=c.fm.qs.map(function(q,i){
+      return {q:i===S.fm.idx?q.q:"",cat:q.cat||"",a:[]};});
+  return c;
+}
+var broadcastTimer=null;
+function scheduleBroadcast(){
+  if(NET.role!=="host") return;
+  clearTimeout(broadcastTimer);
+  broadcastTimer=setTimeout(broadcastState,40);
+}
+function broadcastState(){
+  if(NET.role!=="host") return;
+  var msg={type:"state",state:publicState(),presence:presenceList()};
+  sendConn(NET.screenConn,msg);
+  Object.keys(NET.buzzers).forEach(function(k){sendConn(NET.buzzers[k].conn,msg);});
+  updateNetbar();
+}
+function broadcastPresence(){
+  if(NET.role!=="host") return;
+  var msg={type:"presence",presence:presenceList()};
+  sendConn(NET.screenConn,msg);
+  Object.keys(NET.buzzers).forEach(function(k){sendConn(NET.buzzers[k].conn,msg);});
+  updateNetbar();
+}
+function netSfx(name){
+  if(NET.role!=="host") return;
+  sendConn(NET.screenConn,{type:"sfx",name:name});
+  if(name==="buzz")
+    Object.keys(NET.buzzers).forEach(function(k){
+      sendConn(NET.buzzers[k].conn,{type:"sfx",name:name});});
+}
+function netFmTick(){
+  if(NET.role!=="host") return;
+  sendConn(NET.screenConn,{type:"fm-tick",left:S.fm.left,total:S.fm.total,idx:S.fm.idx});
+}
+function playSfx(name){
+  if(name==="x") flashX();
+  if(NET.role==="buzzer"){
+    if(name==="buzz"&&navigator.vibrate) navigator.vibrate(80);
+    return;
+  }
+  if(name==="buzz") sndBuzz();
+  else if(name==="reveal") sndReveal();
+  else if(name==="x") sndX();
+  else if(name==="win") sndWin();
+}
+function numOr(v,d){var n=Number(v);return isFinite(n)?n:d;}
+function strOr(v,d){return typeof v==="string"?v.slice(0,300):d;}
+function sanitizeState(raw){
+  var base=freshState();
+  if(!raw||typeof raw!=="object") return base;
+  var screens=["setup","face","board","roundend","fmintro","fm","winner","prize","done"];
+  base.screen=screens.indexOf(raw.screen)>=0?raw.screen:"setup";
+  base.edition=raw.edition==="homirent"?"homirent":"appsmike";
+  base.famA=strOr(raw.famA,"Equipo 1")||"Equipo 1";
+  base.famB=strOr(raw.famB,"Equipo 2")||"Equipo 2";
+  base.names=strOr(raw.names,"");
+  base.rounds=Math.max(1,Math.min(9,Math.round(numOr(raw.rounds,4))));
+  base.mode=strOr(raw.mode,"mixto");
+  base.scores=[numOr(raw.scores&&raw.scores[0],0),numOr(raw.scores&&raw.scores[1],0)];
+  base.roundIdx=Math.max(0,Math.round(numOr(raw.roundIdx,0)));
+  base.questions=(Array.isArray(raw.questions)?raw.questions:[]).slice(0,12).map(function(q){
+    q=(q&&typeof q==="object")?q:{};
+    return {q:strOr(q.q,""),cat:strOr(q.cat,""),generic:!!q.generic,id:strOr(q.id,""),
+      a:(Array.isArray(q.a)?q.a:[]).slice(0,10).map(function(p){
+        return [strOr(p&&p[0],""),numOr(p&&p[1],0)];})};
+  });
+  base.control=(raw.control===0||raw.control===1)?raw.control:null;
+  base.buzzed=(raw.buzzed===0||raw.buzzed===1)?raw.buzzed:null;
+  base.buzzName=typeof raw.buzzName==="string"?raw.buzzName.slice(0,40):null;
+  base.armed=!!raw.armed;
+  base.revealed={};
+  if(raw.revealed&&typeof raw.revealed==="object")
+    Object.keys(raw.revealed).slice(0,20).forEach(function(k){
+      if(/^\d+$/.test(k)&&raw.revealed[k]) base.revealed[k]=true;});
+  base.bank=numOr(raw.bank,0);
+  base.strikes=Math.max(0,Math.min(3,Math.round(numOr(raw.strikes,0))));
+  base.phase=["face","play","steal"].indexOf(raw.phase)>=0?raw.phase:"face";
+  base.lastWinner=(raw.lastWinner===0||raw.lastWinner===1)?raw.lastWinner:null;
+  var fm=(raw.fm&&typeof raw.fm==="object")?raw.fm:{};
+  base.fm={
+    qs:(Array.isArray(fm.qs)?fm.qs:[]).slice(0,8).map(function(q){
+      q=(q&&typeof q==="object")?q:{};
+      return {q:strOr(q.q,""),cat:strOr(q.cat,""),a:[]};}),
+    idx:Math.max(0,Math.round(numOr(fm.idx,0))),
+    answers:(Array.isArray(fm.answers)?fm.answers:[]).slice(0,8).map(function(r){
+      r=(r&&typeof r==="object")?r:{};
+      return {q:strOr(r.q,""),ans:strOr(r.ans,""),pts:numOr(r.pts,0)};}),
+    total:numOr(fm.total,0),
+    left:Math.max(0,Math.min(300,numOr(fm.left,75))),
+    timer:null,
+    team:(fm.team===0||fm.team===1)?fm.team:null
+  };
+  base.prizeApp=null; base.email="";
+  return base;
+}
+function sanitizePresence(list){
+  if(!Array.isArray(list)) return [];
+  return list.slice(0,60).map(function(p){
+    p=(p&&typeof p==="object")?p:{};
+    return {name:strOr(p.name,"Jugador").slice(0,40)||"Jugador",team:p.team===1?1:0};
+  });
+}
+function applyRemoteState(msg){
+  var snd=S.sound;
+  S=sanitizeState(msg.state);
+  S.sound=snd;
+  if(msg.presence) NET.presence=sanitizePresence(msg.presence);
+  NET.lastHostMsg=Date.now();
+  applyEdition();
+  if(NET.role==="screen") renderMirror();
+  else if(NET.role==="buzzer") renderBuzzer();
+  updateNetbar();
+}
+function peerMissing(retryFn){
+  fatalSync("No cargó la conexión entre dispositivos",
+    "Revisa que haya internet y recarga la página. Mientras tanto puedes jugar en una sola pantalla, sin perder nada.",
+    "Reintentar",retryFn);
+}
+function peerNetError(err,retryFn){
+  var t=err&&err.type;
+  if(t==="unavailable-id"||t==="peer-unavailable") return false;
+  if(t==="browser-incompatible"){
+    fatalSync("Este navegador no soporta la sincronización",
+      "Prueba con Chrome, Safari o Edge actualizado, o juega en una sola pantalla.",
+      null,null);
+    return true;
+  }
+  setStatus("Reconectando…","bad");
+  if(NET.peer&&NET.peer.disconnected){try{NET.peer.reconnect();}catch(e){}}
+  return true;
+}
+
+/* --- Pantalla grande --- */
+function startScreenFlow(code,key){
+  NET.role="screen";
+  NET.autoCode=!code;
+  NET.code=code||genCode();
+  NET.hostKey=key||genKey();
+  NET.hostAuthed=false;
+  NET.codeTries=0;
+  NET.hostConnected=false;
+  setStatus("Creando sala…","wait");
+  renderLobby();
+  initScreenPeer();
+}
+function initScreenPeer(){
+  if(typeof Peer==="undefined"){peerMissing(function(){startScreenFlow(NET.code,NET.hostKey);});return;}
+  var peer;
+  try{peer=new Peer(peerIdScreen(NET.code));}
+  catch(e){peerMissing(function(){startScreenFlow(NET.code,NET.hostKey);});return;}
+  NET.peer=peer; NET.peerOpen=false;
+  peer.on("open",function(){
+    NET.peerOpen=true;
+    if(!NET.hostConnected) setStatus("Esperando conductor…","wait");
+    updateLobbyDynamic();
+  });
+  peer.on("connection",function(conn){
+    if(conn.peer!==peerIdHost(NET.code)){try{conn.close();}catch(e){}return;}
+    if(NET.hostConn&&NET.hostConn!==conn){try{NET.hostConn.close();}catch(e){}}
+    NET.hostConn=conn; NET.hostAuthed=false;
+    clearTimeout(NET.authTimer);
+    NET.authTimer=setTimeout(function(){
+      if(NET.hostConn===conn&&!NET.hostAuthed){try{conn.close();}catch(e){}}
+    },6000);
+    conn.on("open",function(){
+      NET.lastHostMsg=Date.now();
+      sendConn(conn,{type:"hello",role:"screen"});
+    });
+    conn.on("data",function(msg){handleScreenData(conn,msg);});
+    conn.on("close",function(){
+      if(NET.hostConn===conn){
+        NET.hostConn=null; NET.hostConnected=false; NET.hostAuthed=false;
+        setStatus("Esperando conductor…","wait");
+        updateLobbyDynamic(); updateNetbar();
+      }
+    });
+    conn.on("error",function(){});
+  });
+  peer.on("disconnected",function(){
+    setStatus("Reconectando…","bad");
+    try{peer.reconnect();}catch(e){}
+  });
+  peer.on("error",function(err){
+    if(err&&err.type==="unavailable-id"){
+      if(NET.autoCode&&NET.codeTries<6){
+        NET.codeTries++;
+        try{peer.destroy();}catch(e){}
+        NET.code=genCode();
+        setStatus("Creando sala…","wait");
+        renderLobby(true);
+        initScreenPeer();
+      }else{
+        fatalSync("Esa sala ya tiene pantalla grande",
+          "El código "+NET.code+" ya está en uso. Crea una sala nueva o entra como conductor o pulsador.",
+          "Crear sala nueva",function(){teardownNet();startScreenFlow(null);});
+      }
+      return;
+    }
+    peerNetError(err);
+  });
+}
+function handleScreenData(conn,msg){
+  if(!msg||!msg.type) return;
+  if(conn.peer!==peerIdHost(NET.code)) return;
+  if(!NET.hostAuthed){
+    if(msg.type==="hello"&&msg.role==="host"&&msg.key===NET.hostKey){
+      NET.hostAuthed=true; NET.hostConnected=true; NET.lastHostMsg=Date.now();
+      clearTimeout(NET.authTimer);
+      setStatus("Conductor conectado","ok");
+      updateLobbyDynamic(); updateNetbar();
+    }else if(msg.type==="hello"){
+      sendConn(conn,{type:"auth-fail"});
+      setTimeout(function(){try{conn.close();}catch(e){}},150);
+    }
+    return;
+  }
+  NET.lastHostMsg=Date.now();
+  if(msg.type==="ping"){sendConn(conn,{type:"pong"});return;}
+  if(msg.type==="hello"){NET.hostConnected=true;setStatus("Conductor conectado","ok");updateLobbyDynamic();return;}
+  if(msg.type==="state"){NET.hostConnected=true;applyRemoteState(msg);return;}
+  if(msg.type==="presence"){NET.presence=sanitizePresence(msg.presence);updateLobbyDynamic();updateNetbar();return;}
+  if(msg.type==="sfx"){playSfx(msg.name);return;}
+  if(msg.type==="fm-tick"){
+    var bar=document.getElementById("fmBar"),num=document.getElementById("fmNum"),
+        tot=document.getElementById("fmTotal");
+    if(bar)bar.style.width=Math.max(0,msg.left/75*100)+"%";
+    if(num)num.textContent=Math.ceil(Math.max(0,msg.left));
+    if(tot)tot.textContent=msg.total;
+    return;
+  }
+}
+
+/* --- Conductor --- */
+function startHostFlow(code,key){
+  NET.role="host"; NET.code=code; NET.hostKey=key||null;
+  NET.screenConnected=false; NET.authFailed=false;
+  setStatus("Conectando…","wait");
+  screenSetup(); updateNetbar();
+  initHostPeer();
+}
+function initHostPeer(){
+  if(typeof Peer==="undefined"){peerMissing(function(){startHostFlow(NET.code,NET.hostKey);});return;}
+  var peer;
+  try{peer=new Peer(peerIdHost(NET.code));}
+  catch(e){peerMissing(function(){startHostFlow(NET.code,NET.hostKey);});return;}
+  NET.peer=peer; NET.peerOpen=false;
+  peer.on("open",function(){
+    NET.peerOpen=true;
+    if(!NET.screenConnected) setStatus("Esperando pantalla…","wait");
+    ensureScreenConn();
+    broadcastState();
+  });
+  peer.on("connection",function(conn){
+    conn._last=Date.now();
+    conn.on("data",function(msg){handleHostData(conn,msg);});
+    conn.on("close",function(){
+      if(NET.buzzers[conn.peer]&&NET.buzzers[conn.peer].conn===conn){
+        delete NET.buzzers[conn.peer];
+        broadcastPresence();
+      }
+    });
+    conn.on("error",function(){});
+  });
+  peer.on("disconnected",function(){
+    setStatus("Reconectando…","bad");
+    try{peer.reconnect();}catch(e){}
+  });
+  peer.on("error",function(err){
+    if(err&&err.type==="unavailable-id"){
+      fatalSync("Ya hay un conductor en esta sala",
+        "La sala "+NET.code+" ya tiene quien la lleve. Puedes entrar como pulsador o revisar el código en la pantalla grande.",
+        "Entrar como pulsador",function(){teardownNet();screenJoin("buzzer",NET.code);});
+      return;
+    }
+    if(err&&err.type==="peer-unavailable"){
+      if(NET.screenConn&&NET.screenConn._pending){
+        try{NET.screenConn.close();}catch(e){}
+        NET.screenConn=null;
+        scheduleScreenRetry();
+      }
+      return;
+    }
+    peerNetError(err);
+  });
+}
+function scheduleScreenRetry(){
+  clearTimeout(NET.connectTimer);
+  NET.connectTimer=setTimeout(ensureScreenConn,2500);
+}
+function ensureScreenConn(){
+  if(NET.role!=="host"||!NET.peer||!NET.peerOpen||NET.authFailed) return;
+  if(NET.screenConn&&(NET.screenConn.open||NET.screenConn._pending)) return;
+  var conn;
+  try{conn=NET.peer.connect(peerIdScreen(NET.code),{reliable:true});}
+  catch(e){scheduleScreenRetry();return;}
+  NET.screenConn=conn; conn._pending=true; conn._last=Date.now();
+  clearTimeout(NET.attemptTimer);
+  NET.attemptTimer=setTimeout(function(){
+    if(NET.screenConn===conn&&!conn.open){
+      try{conn.close();}catch(e){}
+      NET.screenConn=null;
+      scheduleScreenRetry();
+    }
+  },9000);
+  conn.on("open",function(){
+    conn._pending=false; conn._last=Date.now();
+    NET.screenConnected=true;
+    setStatus("Pantalla conectada","ok");
+    sendConn(conn,{type:"hello",role:"host",key:NET.hostKey});
+    broadcastState();
+  });
+  conn.on("data",function(msg){
+    conn._last=Date.now();
+    if(msg&&msg.type==="ping") sendConn(conn,{type:"pong"});
+    if(msg&&msg.type==="auth-fail"&&!NET.authFailed){
+      NET.authFailed=true; NET.screenConnected=false;
+      fatalSync("Clave del conductor incorrecta",
+        "La pantalla de la sala "+NET.code+" no aceptó tu clave. Revisa la clave en la tarjeta «Conductor» de la pantalla grande o escanea su QR.",
+        "Corregir código y clave",function(){teardownNet();screenJoin("conductor",NET.code);});
+    }
+  });
+  conn.on("close",function(){
+    if(NET.screenConn===conn){
+      NET.screenConn=null; NET.screenConnected=false;
+      setStatus("Esperando pantalla…","wait");
+      scheduleScreenRetry();
+    }
+  });
+  conn.on("error",function(){});
+}
+function handleHostData(conn,msg){
+  if(!msg||!msg.type) return;
+  conn._last=Date.now();
+  if(msg.type==="ping"){sendConn(conn,{type:"pong"});return;}
+  if(msg.type==="hello"&&msg.role==="buzzer"){
+    var team=(msg.team===1)?1:0;
+    var name=String(msg.name||"Jugador").slice(0,24);
+    Object.keys(NET.buzzers).forEach(function(k){
+      if(k!==conn.peer&&NET.buzzers[k].name===name&&NET.buzzers[k].team===team)
+        delete NET.buzzers[k];
+    });
+    NET.buzzers[conn.peer]={name:name,team:team,last:Date.now(),conn:conn};
+    sendConn(conn,{type:"state",state:publicState(),presence:presenceList()});
+    broadcastPresence();
+    return;
+  }
+  if(msg.type==="buzz"){
+    var reg=NET.buzzers[conn.peer];
+    var team2=reg?reg.team:((msg.team===1)?1:0);
+    var name2=reg?reg.name:String(msg.name||"Jugador").slice(0,24);
+    var ok=buzz(team2,name2);
+    if(!ok) sendConn(conn,{type:"state",state:publicState(),presence:presenceList()});
+    return;
+  }
+}
+
+/* --- Pulsador --- */
+function startBuzzerFlow(code,name,team){
+  NET.role="buzzer"; NET.code=code; NET.myName=name; NET.myTeam=team; NET.joinTeam=team;
+  setStatus("Conectando…","wait");
+  renderBuzzer(); updateNetbar();
+  initBuzzerPeer();
+}
+function initBuzzerPeer(){
+  if(typeof Peer==="undefined"){peerMissing(function(){startBuzzerFlow(NET.code,NET.myName,NET.myTeam);});return;}
+  var peer;
+  try{peer=new Peer();}
+  catch(e){peerMissing(function(){startBuzzerFlow(NET.code,NET.myName,NET.myTeam);});return;}
+  NET.peer=peer; NET.peerOpen=false;
+  peer.on("open",function(){
+    NET.peerOpen=true;
+    setStatus("Buscando la sala…","wait");
+    ensureHostConn();
+  });
+  peer.on("disconnected",function(){
+    setStatus("Reconectando…","bad");
+    try{peer.reconnect();}catch(e){}
+  });
+  peer.on("error",function(err){
+    if(err&&err.type==="peer-unavailable"){
+      if(NET.hostConn&&NET.hostConn._pending){
+        try{NET.hostConn.close();}catch(e){}
+        NET.hostConn=null;
+        setStatus("Esperando al conductor…","wait");
+        scheduleHostRetry();
+      }
+      return;
+    }
+    peerNetError(err);
+  });
+}
+function scheduleHostRetry(){
+  clearTimeout(NET.connectTimer);
+  NET.connectTimer=setTimeout(ensureHostConn,2500);
+}
+function ensureHostConn(){
+  if(NET.role!=="buzzer"||!NET.peer||!NET.peerOpen) return;
+  if(NET.hostConn&&(NET.hostConn.open||NET.hostConn._pending)) return;
+  var conn;
+  try{conn=NET.peer.connect(peerIdHost(NET.code),{reliable:true});}
+  catch(e){scheduleHostRetry();return;}
+  NET.hostConn=conn; conn._pending=true;
+  clearTimeout(NET.attemptTimer);
+  NET.attemptTimer=setTimeout(function(){
+    if(NET.hostConn===conn&&!conn.open){
+      try{conn.close();}catch(e){}
+      NET.hostConn=null;
+      scheduleHostRetry();
+    }
+  },9000);
+  conn.on("open",function(){
+    conn._pending=false; NET.lastHostMsg=Date.now();
+    setStatus("Conectado","ok");
+    sendConn(conn,{type:"hello",role:"buzzer",name:NET.myName,team:NET.myTeam});
+    renderBuzzer(); updateNetbar();
+  });
+  conn.on("data",function(msg){handleBuzzerData(conn,msg);});
+  conn.on("close",function(){
+    if(NET.hostConn===conn){
+      NET.hostConn=null;
+      setStatus("Reconectando…","bad");
+      renderBuzzer(); updateNetbar();
+      scheduleHostRetry();
+    }
+  });
+  conn.on("error",function(){});
+}
+function handleBuzzerData(conn,msg){
+  if(!msg||!msg.type) return;
+  NET.lastHostMsg=Date.now();
+  if(msg.type==="ping"){sendConn(conn,{type:"pong"});return;}
+  if(msg.type==="state"){applyRemoteState(msg);return;}
+  if(msg.type==="presence"){NET.presence=sanitizePresence(msg.presence);updateNetbar();return;}
+  if(msg.type==="sfx"){playSfx(msg.name);return;}
+}
+
+/* --- Latido y reconexión --- */
+setInterval(function(){
+  var now=Date.now();
+  if(NET.role==="host"){
+    sendConn(NET.screenConn,{type:"ping"});
+    var changed=false;
+    Object.keys(NET.buzzers).forEach(function(k){
+      var b=NET.buzzers[k];
+      sendConn(b.conn,{type:"ping"});
+      if(now-(b.conn._last||b.last)>11000){
+        try{b.conn.close();}catch(e){}
+        delete NET.buzzers[k]; changed=true;
+      }
+    });
+    if(changed) broadcastPresence();
+    if(NET.screenConn&&NET.screenConn.open&&now-(NET.screenConn._last||now)>11000){
+      try{NET.screenConn.close();}catch(e){}
+    }
+  }else if(NET.role==="screen"){
+    sendConn(NET.hostConn,{type:"ping"});
+    if(NET.hostConnected&&NET.lastHostMsg&&now-NET.lastHostMsg>11000){
+      NET.hostConnected=false;
+      setStatus("Esperando conductor…","wait");
+      updateLobbyDynamic();
+    }
+  }else if(NET.role==="buzzer"){
+    sendConn(NET.hostConn,{type:"ping"});
+    if(NET.hostConn&&NET.hostConn.open&&NET.lastHostMsg&&now-NET.lastHostMsg>11000){
+      try{NET.hostConn.close();}catch(e){}
+    }
+  }
+},4000);
+/* ===== Pantalla grande: lobby y espejo público ===== */
+function presenceHTML(){
+  var list=presenceList();
+  if(!list.length) return '<span>🔔 Aún sin pulsadores</span>';
+  return list.map(function(p){
+    return '<span class="'+(p.team===0?"pa":"pb")+'">'+(p.team===0?"🟡":"🔵")+" "+esc(p.name)+'</span>';
+  }).join("");
+}
+function renderLobby(force){
+  scorebar.innerHTML="";
+  var existing=document.getElementById("lobbyRoot");
+  if(existing&&!force){updateLobbyDynamic();updateNetbar();return;}
+  app.innerHTML=
+  '<section class="card center" id="lobbyRoot">'+
+    '<p class="eyebrow">📺 Pantalla grande · Sala</p>'+
+    '<div class="roomcode" aria-label="Código de sala '+esc(NET.code||"")+'">'+esc(NET.code||"")+'</div>'+
+    '<p class="lede" style="margin-left:auto;margin-right:auto" id="lobbyStatus"></p>'+
+    qrCardsHTML("Lobby")+
+    '<p class="note"><b id="lobbyTeams"></b></p>'+
+    '<div class="presence" id="lobbyPresence"></div>'+
+    '<p class="note mt">El conductor configura los equipos desde su teléfono y aquí aparece el tablero. '+
+    'Las respuestas ocultas nunca se ven en esta pantalla.</p>'+
+  '</section>';
+  wireQRCards("Lobby");
+  updateLobbyDynamic();
+  updateNetbar();
+}
+function updateLobbyDynamic(){
+  var st=document.getElementById("lobbyStatus");
+  if(!st) return;
+  st.innerHTML=NET.hostConnected
+    ? '✅ <b>Conductor conectado.</b> Está configurando la partida en su teléfono…'
+    : 'Escanea el QR de <b>Conductor</b> con tu teléfono, o escribe el código <b>'+esc(NET.code||"")+'</b>.';
+  var tm=document.getElementById("lobbyTeams");
+  if(tm) tm.textContent=NET.hostConnected
+    ? "🟡 "+S.famA+"  vs  🔵 "+S.famB
+    : "Esperando al conductor…";
+  var pr=document.getElementById("lobbyPresence");
+  if(pr) pr.innerHTML=presenceHTML();
+}
+function mirrorTiles(q){
+  return q.a.map(function(pair,i){
+    var rev=!!S.revealed[i];
+    return '<div class="tile '+(rev?"revealed":"hidden-tile")+'">'+
+      '<span class="n">'+(i+1)+'</span>'+
+      '<span class="ans">'+(rev?esc(pair[0]):"· · · · · ·")+'</span>'+
+      '<span class="p">'+(rev?pair[1]:"")+'</span></div>';
+  }).join("");
+}
+function renderMirror(){
+  var changed=NET.prevScreen!==S.screen;
+  NET.prevScreen=S.screen;
+  if(S.screen==="setup"||S.screen==="roles"||S.screen==="join"){renderLobby();return;}
+  renderScorebar();
+  var q=curQ();
+  if(S.screen==="face"&&q){
+    var buzzed=S.buzzed;
+    app.innerHTML=
+    '<section class="card">'+
+      '<p class="eyebrow center">Ronda '+(S.roundIdx+1)+' de '+S.rounds+' · Cara a cara</p>'+
+      '<div class="faceq">'+
+        (S.armed
+          ? '<p class="qq">'+esc(q.q)+'</p><p class="src">'+srcLine(q)+'</p>'
+          : '<p class="qq">¿Listos?</p><p class="src">Un jugador de cada equipo, mano sobre su pulsador. Cuando aparezca la pregunta, el primero que pulse manda.</p>')+
+      '</div>'+
+      '<div class="buzzers">'+
+        [0,1].map(function(i){
+          var won=buzzed===i, lost=buzzed!==null&&buzzed!==i;
+          return '<div class="buzzer '+(i===0?"a":"b")+(won?" won":"")+'"'+(lost?' style="opacity:.32;filter:grayscale(.5)"':'')+'>'+
+            '<span class="who">'+esc(famName(i))+'</span>'+
+            '<span class="press">'+(won?"🔔 ¡Pulsó primero!":(S.armed?"¡Pulsa primero!":"Prepárense…"))+'</span></div>';
+        }).join("")+
+      '</div>'+
+      (buzzed!==null
+        ? '<p class="buzzmsg">🔔 ¡<span class="'+(buzzed===0?"a":"b")+'">'+
+          esc(S.buzzName?S.buzzName+" ("+famName(buzzed)+")":famName(buzzed))+'</span> pulsa primero!</p>'
+        : '<p class="mirror-note">'+(S.armed?"Pulsadores armados 🔔":"El conductor mostrará la pregunta…")+'</p>')+
+    '</section>';
+  }else if(S.screen==="board"&&q){
+    var stealing=S.phase==="steal";
+    var turnTeam=stealing?1-S.control:S.control;
+    var strikes=[0,1,2].map(function(i){
+      return '<span class="'+(i<S.strikes?"on":"")+'">✕</span>';}).join("");
+    app.innerHTML=
+    '<section class="card">'+
+      '<div class="boardhead">'+
+        '<p class="eyebrow">Ronda '+(S.roundIdx+1)+' de '+S.rounds+'</p>'+
+        '<p class="qq">'+esc(q.q)+'</p>'+
+        '<p class="src">'+srcLine(q)+' · Banco: <b style="color:var(--gold2)">'+S.bank+' puntos</b></p>'+
+        '<div class="strikes">'+strikes+'</div>'+
+      '</div>'+
+      (stealing
+        ? '<p class="banner steal">🚨 ¡ROBO! '+esc(famName(turnTeam))+' tiene una sola respuesta para llevarse los '+S.bank+' puntos del banco.</p>'
+        : '<p class="banner turn">🎤 Juega '+esc(famName(turnTeam))+'</p>')+
+      '<div class="tiles">'+mirrorTiles(q)+'</div>'+
+    '</section>';
+  }else if(S.screen==="roundend"&&q){
+    var winner=S.lastWinner==null?0:S.lastWinner;
+    var rest=q.a.map(function(pair,i){
+      return '<div class="fmrow"><span>'+(S.revealed[i]?"✅":"▫️")+' '+esc(pair[0])+'</span><span class="p">'+pair[1]+'</span></div>';
+    }).join("");
+    app.innerHTML=
+    '<section class="card center">'+
+      '<p class="eyebrow">Fin de la ronda '+(S.roundIdx+1)+'</p>'+
+      '<h2 class="big">¡'+esc(famName(winner))+' se lleva '+S.bank+' puntos!</h2>'+
+      '<div class="finalscore">'+
+        '<div class="fs a"><div class="nm">'+esc(S.famA)+'</div><div class="pts">'+S.scores[0]+'</div></div>'+
+        '<div class="vs">—</div>'+
+        '<div class="fs b"><div class="nm">'+esc(S.famB)+'</div><div class="pts">'+S.scores[1]+'</div></div>'+
+      '</div>'+
+      '<p class="note">El tablero completo de «'+esc(q.q)+'»:</p>'+
+      '<div class="fmrows" style="text-align:left">'+rest+'</div>'+
+      '<p class="mirror-note">El conductor sigue desde su teléfono 📱</p>'+
+    '</section>';
+  }else if(S.screen==="fmintro"){
+    app.innerHTML=
+    '<section class="card center">'+
+      '<p class="eyebrow">⭐ Premio rápido</p>'+
+      '<h2 class="big">¡'+esc(famName(S.fm.team==null?0:S.fm.team))+' juega por el premio mayor!</h2>'+
+      '<p class="lede" style="margin-left:auto;margin-right:auto">Un jugador responde <b>5 preguntas en 75 segundos</b>. '+
+      'Si llegan a <b>100 puntos</b>, se llevan el premio mayor del evento.</p>'+
+      '<p class="mirror-note">Prepárense… el conductor arranca el reloj 📱</p>'+
+    '</section>';
+  }else if(S.screen==="fm"){
+    var fq=S.fm.qs[S.fm.idx]||{q:""};
+    app.innerHTML=
+    '<section class="card">'+
+      '<p class="eyebrow center">⭐ Premio rápido · Pregunta '+(S.fm.idx+1)+' de 5 · Llevan <span id="fmTotal">'+S.fm.total+'</span> puntos</p>'+
+      '<div class="timernum"><span id="fmNum">'+Math.ceil(Math.max(0,S.fm.left))+'</span><span style="font-size:.45em;color:var(--mut)"> seg</span></div>'+
+      '<div class="timerwrap"><div class="timerbar" id="fmBar" style="width:'+Math.max(0,S.fm.left/75*100)+'%"></div></div>'+
+      '<div class="faceq"><p class="qq">'+esc(fq.q)+'</p>'+
+      '<p class="src">Responde en voz alta, '+esc(famName(S.fm.team==null?0:S.fm.team))+' 🎤</p></div>'+
+    '</section>';
+  }else if(S.screen==="winner"){
+    var champ=fmTeam();
+    var fmWon=S.fm.total>=100;
+    var rows=S.fm.answers.map(function(r){
+      return '<div class="fmrow"><span>'+esc(r.q)+'<br><b style="color:var(--gold2)">'+esc(r.ans)+'</b></span><span class="p">'+r.pts+'</span></div>';
+    }).join("");
+    app.innerHTML=
+    '<section class="card">'+
+      '<div class="trophy"><div class="cup">🏆</div>'+
+      '<p class="eyebrow">Equipo campeón</p>'+
+      '<h2 class="big">¡'+esc(famName(champ))+'!</h2></div>'+
+      '<div class="finalscore">'+
+        '<div class="fs a"><div class="nm">'+esc(S.famA)+'</div><div class="pts">'+S.scores[0]+'</div></div>'+
+        '<div class="vs">—</div>'+
+        '<div class="fs b"><div class="nm">'+esc(S.famB)+'</div><div class="pts">'+S.scores[1]+'</div></div>'+
+      '</div>'+
+      '<p class="banner '+(fmWon?"turn":"steal")+'">'+
+        (fmWon
+          ? "⭐ ¡Premio rápido ganado con "+S.fm.total+" puntos! Se llevan el premio mayor del evento."
+          : "⭐ Premio rápido: "+S.fm.total+" de 100 puntos. ¡Estuvo cerca! El premio de participante sigue en pie.")+
+      '</p>'+
+      '<div class="fmrows">'+rows+'</div>'+
+      '<p class="mirror-note">🎁 Cada participante elige su premio con el conductor. ¡Gracias por jugar!</p>'+
+    '</section>';
+    if(changed) confetti();
+  }else if(S.screen==="prize"||S.screen==="done"){
+    app.innerHTML=
+    '<section class="card center">'+
+      '<div class="trophy"><div class="cup">🎁</div>'+
+      '<h2 class="big">'+(S.screen==="done"?"¡Premio apartado!":"Elige tu premio")+'</h2></div>'+
+      '<p class="lede" style="margin-left:auto;margin-right:auto">Cada participante elige su premio y deja su correo '+
+      '<b>en privado con el conductor</b>: nunca aparece en esta pantalla.</p>'+
+      '<div class="finalscore">'+
+        '<div class="fs a"><div class="nm">'+esc(S.famA)+'</div><div class="pts">'+S.scores[0]+'</div></div>'+
+        '<div class="vs">—</div>'+
+        '<div class="fs b"><div class="nm">'+esc(S.famB)+'</div><div class="pts">'+S.scores[1]+'</div></div>'+
+      '</div>'+
+    '</section>';
+    if(changed&&S.screen==="done") confetti();
+  }else{
+    renderLobby();
+    return;
+  }
+  if(changed) window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ===== Pulsador del jugador ===== */
+function renderBuzzer(){
+  scorebar.innerHTML="";
+  var connOk=!!(NET.hostConn&&NET.hostConn.open);
+  var q=(S.questions&&S.questions[S.roundIdx])||null;
+  var armed=S.screen==="face"&&S.armed&&S.buzzed===null;
+  if(!armed&&S.buzzed===null) NET.buzzSent=false;
+  var label,sub,disabled=true,won=false;
+  if(!connOk){
+    label="Conectando…"; sub="Sala "+(NET.code||"")+" · espera un momento";
+  }else if(S.screen==="setup"||S.screen==="roles"||S.screen==="join"){
+    label="¡Ya estás dentro!"; sub="Esperando a que el conductor arranque la partida";
+  }else if(S.screen==="face"&&!S.armed){
+    label="Prepárate…"; sub="Mano lista: la pregunta viene";
+  }else if(armed&&NET.buzzSent){
+    label="¡Pulsado!"; sub="Confirmando quién fue primero…";
+  }else if(armed){
+    label="¡PULSA!"; sub="El primero que pulse manda"; disabled=false;
+  }else if(S.screen==="face"&&S.buzzed!==null){
+    if(S.buzzed===NET.myTeam&&S.buzzName===NET.myName){
+      label="🏆 ¡Pulsaste primero!"; sub="Tu equipo manda en esta ronda"; won=true;
+    }else if(S.buzzed===NET.myTeam){
+      label="¡Tu equipo pulsó primero!"; sub=(S.buzzName||"Un compañero")+" fue el más rápido"; won=true;
+    }else{
+      label="Pulsó el otro equipo"; sub=(S.buzzName?S.buzzName+" · ":"")+famName(S.buzzed)+" manda esta ronda";
+    }
+  }else if(S.screen==="board"){
+    label="Ronda en juego"; sub="Mira la pantalla grande y apoya a tu equipo";
+  }else if(S.screen==="fm"||S.screen==="fmintro"){
+    label="⭐ Premio rápido"; sub="Responde en voz alta si te toca";
+  }else if(S.screen==="winner"||S.screen==="prize"||S.screen==="done"){
+    label="🏆 ¡Fin del juego!"; sub="Elige tu premio con el conductor";
+  }else{
+    label="Espera…"; sub="El conductor sigue desde su teléfono";
+  }
+  var question="";
+  if(q&&(S.screen==="board"||(S.screen==="face"&&S.armed)))
+    question='<p class="lede center" style="margin:0 auto 16px"><b>'+esc(q.q)+'</b></p>';
+  else if(S.screen==="fm"&&S.fm.qs[S.fm.idx])
+    question='<p class="lede center" style="margin:0 auto 16px"><b>'+esc(S.fm.qs[S.fm.idx].q)+'</b></p>';
+  var c=buzzCounts();
+  app.innerHTML=
+  '<section class="card center">'+
+    '<p class="eyebrow">'+(NET.myTeam===0?"🟡":"🔵")+' '+esc(famName(NET.myTeam))+' · '+esc(NET.myName)+'</p>'+
+    question+
+    '<button type="button" class="bigbuzz '+(NET.myTeam===0?"a":"b")+(won?" won":"")+'" id="bigBuzz" '+(disabled?"disabled":"")+'>'+
+      '<span class="bw">'+esc(label)+'</span><span class="bs">'+esc(sub)+'</span></button>'+
+    '<p class="note mt">🟡 '+esc(S.famA)+' '+S.scores[0]+' — '+S.scores[1]+' '+esc(S.famB)+' 🔵<br>'+
+    '🔔 Pulsadores en sala: 🟡 '+c[0]+' · 🔵 '+c[1]+'</p>'+
+  '</section>';
+  var btn=document.getElementById("bigBuzz");
+  if(btn&&!disabled) btn.addEventListener("click",function(){
+    if(NET.buzzSent) return;
+    NET.buzzSent=true;
+    if(navigator.vibrate) navigator.vibrate(60);
+    sendConn(NET.hostConn,{type:"buzz",team:NET.myTeam,name:NET.myName});
+    renderBuzzer();
+  });
+}
+
+/* ===== Arranque según enlace ===== */
+function initRoles(){
+  applyEdition();
+  var rol=qparam("rol");
+  var sala=normCode(qparam("sala"));
+  var clave=String(qparam("clave")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+  if(rol==="pantalla"){
+    startScreenFlow(sala.length===4?sala:null,clave.length>=6?clave:null);
+  }else if(rol==="conductor"){
+    if(sala.length===4&&clave.length>=6) startHostFlow(sala,clave);
+    else screenJoin("conductor",sala.length===4?sala:null);
+  }else if(rol==="pulsador"){
+    screenJoin("buzzer",sala.length===4?sala:null);
+  }else{
+    screenRoles();
+  }
+  updateNetbar();
+}
+initRoles();
 </script>
 </body>
 </html>
