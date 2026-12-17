@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
+  <channel>
+    <title>MikePack Originals</title>
+    <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+    <description>Síntesis accionable diaria de tecnología, productividad, finanzas personales y familia: un tema claro en pocos minutos, con capítulos y transcript. Presentado por las apps de AppsMike.</description>
+    <language>es-MX</language>
+    <copyright>© 2026 AppsMike · Mike Ruiz</copyright>
+    <lastBuildDate>Thu, 17 Dec 2026 14:31:50 -0600</lastBuildDate>
+    <atom:link href="https://apps.mikeruiz.com.mx/mikepack/originals/feed.xml" rel="self" type="application/rss+xml" />
+    <podcast:guid>e7b49b6c-9c1e-5a8b-8f2d-4c8e2a1b6d90</podcast:guid>
+    <podcast:locked owner="soporte@mikeruiz.com.mx">yes</podcast:locked>
+    <itunes:author>Mike Ruiz · AppsMike</itunes:author>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/assets/mikepack-originals-cover-3000.jpg" />
+    <itunes:owner>
+      <itunes:name>Mike Ruiz</itunes:name>
+      <itunes:email>soporte@mikeruiz.com.mx</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Business">
+      <itunes:category text="Entrepreneurship" />
+    </itunes:category>
+    <itunes:category text="Technology" />
+    <item>
+      <title>Gratis que gusta, Pro que se paga: cómo decidir qué cobrar</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/gratis-que-gusta-pro-que-se-paga/</link>
+      <guid isPermaLink="false">mikepack-original:gratis-que-gusta-pro-que-se-paga</guid>
+      <pubDate>Thu, 17 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Qué dejar gratis y qué cobrar en tu app o negocio: gratis funcional para probar y gustar, Pro valioso que se usa cada semana y paywall con la lista completa.
+
+MikePack Hoy · Semana 1 · presentado por MikeClipboard
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/gratis-que-gusta-pro-que-se-paga/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1xevYHKGPFC0DOuXgwIR5IKSgppwZ6rzM&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/gratis-que-gusta-pro-que-se-paga.mp3" length="5254701" type="audio/mpeg" />
+      <itunes:duration>328</itunes:duration>
+      <itunes:episode>14</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/gratis-que-gusta-pro-que-se-paga.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/gratis-que-gusta-pro-que-se-paga.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/gratis-que-gusta-pro-que-se-paga.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Pago mínimo contra pago para no generar intereses: la diferencia que sí importa</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/pago-minimo-contra-pago-para-no-generar-intereses/</link>
+      <guid isPermaLink="false">mikepack-original:pago-minimo-contra-pago-para-no-generar-intereses</guid>
+      <pubDate>Wed, 16 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Educación general: qué pasa si solo pagas el mínimo de tu tarjeta, ejemplo numérico con la misma deuda por dos caminos, meses sin intereses y visibilidad del gasto.
+
+Franquicia MikeCash · Semana 1 · presentado por MikeCash
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/pago-minimo-contra-pago-para-no-generar-intereses/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1omnxvRH9IcQpVxXd74YRaGfBAEH8dFZq&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/pago-minimo-contra-pago-para-no-generar-intereses.mp3" length="11185965" type="audio/mpeg" />
+      <itunes:duration>699</itunes:duration>
+      <itunes:episode>13</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/pago-minimo-contra-pago-para-no-generar-intereses.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/pago-minimo-contra-pago-para-no-generar-intereses.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Una persona, muchos agentes: el brief de mañana y noche</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/una-persona-muchos-agentes/</link>
+      <guid isPermaLink="false">mikepack-original:una-persona-muchos-agentes</guid>
+      <pubDate>Tue, 15 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Delegar responsabilidades, no tareas sueltas: el brief de mañana en tres líneas y el brief de noche para dirigir agentes de IA sin estar pegado a la pantalla.
+
+MikePack Hoy · Semana 1 · presentado por MikeVoice
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/una-persona-muchos-agentes/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1_Do-e2NFtQ7Y1ov6UXGPheZvUHRBJK2a&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/una-persona-muchos-agentes.mp3" length="5775789" type="audio/mpeg" />
+      <itunes:duration>361</itunes:duration>
+      <itunes:episode>12</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/una-persona-muchos-agentes.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/una-persona-muchos-agentes.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Super Mamá eres tú: puntos de dolor y cómo soltar la carga mental</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/la-supermama-eres-tu/</link>
+      <guid isPermaLink="false">mikepack-original:la-supermama-eres-tu</guid>
+      <pubDate>Tue, 15 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Ella siempre es la Super Mamá. Lo único que le falta es la capa. Y hoy, ya la tiene. Seis puntos de dolor reales de una mamá —quién recoge hoy, el choque de horarios, la fiesta, el súper olvidado, el viaje y la emergencia— y cómo su capa le quita carga mental de la cabeza para que ella siga siendo la heroína.
+
+MikePack Hoy · presentado por Super Mamá
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/la-supermama-eres-tu/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1PA9rr2sPa6ktzGU995Urp5d8QS6U6_1I&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/la-supermama-eres-tu.mp3" length="4695981" type="audio/mpeg" />
+      <itunes:duration>293</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/la-supermama-eres-tu.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/la-supermama-eres-tu.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>La pereza es un préstamo</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+      <guid isPermaLink="false">mikepack-original:la-pereza-es-un-prestamo</guid>
+      <pubDate>Mon, 14 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Lo que hoy te da pereza hacer, pero puedes hacer, mañana te cuesta más caro: la pereza es un préstamo con intereses. Tres ejemplos reales, las tres formas en que cobra y la regla de las dos preguntas para hacer hoy la versión barata de la misma tarea.
+
+MikePack Hoy · Semana 1 · presentado por MikePack
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/catalogo/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1IRfXnQwEyq7RJ-ppXbJ_PN_bMsfVGqOY&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/la-pereza-es-un-prestamo.mp3" length="3538989" type="audio/mpeg" />
+      <itunes:duration>221</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/la-pereza-es-un-prestamo.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/la-pereza-es-un-prestamo.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>El negocio de que la IA te recomiende</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/el-negocio-de-que-la-ia-te-recomiende/</link>
+      <guid isPermaLink="false">mikepack-original:el-negocio-de-que-la-ia-te-recomiende</guid>
+      <pubDate>Mon, 14 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Cómo hacer que ChatGPT y Google recomienden tu negocio: respuesta directa en la primera línea, datos claros y consistentes, y una página por pregunta real de tu cliente.
+
+MikePack Hoy · Semana 1 · presentado por MikePack
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/el-negocio-de-que-la-ia-te-recomiende/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1F3xgSTcXDh17qflhwWVSASD7nupYEM1s&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/el-negocio-de-que-la-ia-te-recomiende.mp3" length="5563053" type="audio/mpeg" />
+      <itunes:duration>347</itunes:duration>
+      <itunes:episode>9</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/el-negocio-de-que-la-ia-te-recomiende.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/el-negocio-de-que-la-ia-te-recomiende.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Cerrar para empezar</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+      <guid isPermaLink="false">mikepack-original:cerrar-para-empezar</guid>
+      <pubDate>Mon, 14 Dec 2026 07:00:00 -0600</pubDate>
+      <description>La mayoría empieza lo nuevo sin haber cerrado lo que terminó, y empezar sin cerrar es construir sobre escombros. Introspección y autocrítica para saber dónde estás parado, revisar si tu dirección va a donde realmente quieres, e ingeniería inversa para que la receta y los pasos aparezcan caminando desde la meta hasta hoy.
+
+MikePack Hoy · Semana 1 · presentado por MikePack
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/catalogo/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1PMw_HzZSC0BuqQhAji9z9Yv0G67hl4wl&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/cerrar-para-empezar.mp3" length="4368045" type="audio/mpeg" />
+      <itunes:duration>273</itunes:duration>
+      <itunes:episode>8</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/cerrar-para-empezar.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/cerrar-para-empezar.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Al toro por los cuernos</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+      <guid isPermaLink="false">mikepack-original:al-toro-por-los-cuernos</guid>
+      <pubDate>Mon, 14 Dec 2026 07:00:00 -0600</pubDate>
+      <description>El toro no es tan grande como se ve desde la barrera: el problema que rodeas crece y la anticipación duele más que el golpe. Una escena real de un fin de semana, las dos partes de la lección y la regla para agarrar hoy el toro que llevas días rodeando.
+
+MikePack Hoy · Semana 1 · presentado por MikePack
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/catalogo/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1RFJFRnEXrNmd4YMtmaATDfwOpgf7CfqH&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/al-toro-por-los-cuernos.mp3" length="3317037" type="audio/mpeg" />
+      <itunes:duration>207</itunes:duration>
+      <itunes:episode>7</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/al-toro-por-los-cuernos.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/al-toro-por-los-cuernos.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Yo consumo todo, tú recibes lo que importa</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/yo-consumo-todo/</link>
+      <guid isPermaLink="false">mikepack-original:yo-consumo-todo</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Manifiesto del curador: consumir más de diez horas semanales de IA y negocios, filtrar el relleno y entregar solo lo importante con bajada práctica y una acción del día.
+
+MikePack Hoy · Semana 0 · presentado por MikePack
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/yo-consumo-todo/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1KIPWMKJ7Lg7st2xHijQ68zoUXOZvA1zK&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/yo-consumo-todo.mp3" length="5746221" type="audio/mpeg" />
+      <itunes:duration>359</itunes:duration>
+      <itunes:episode>6</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/yo-consumo-todo.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/yo-consumo-todo.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Tu primer empleado de IA: qué delegar y qué nunca delegar</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/tu-primer-empleado-de-ia/</link>
+      <guid isPermaLink="false">mikepack-original:tu-primer-empleado-de-ia</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Qué delegar a la IA, qué nunca delegar y cómo dirigirla con un brief de tres líneas y reporte diario.
+
+MikePack Hoy · Semana 0 · presentado por MikeVoice
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/tu-primer-empleado-de-ia/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=17cmKHni0E0ZD72MeN4lXAsBpRv-Z_Z26&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/tu-primer-empleado-de-ia.mp3" length="5877933" type="audio/mpeg" />
+      <itunes:duration>367</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/tu-primer-empleado-de-ia.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/tu-primer-empleado-de-ia.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Radar: 5 trucos de la semana</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos/</link>
+      <guid isPermaLink="false">mikepack-original:radar-5-trucos</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Cinco trucos accionables de la semana y recopilatorio de la Semana 0 de MikePack Originals.
+
+Radar · Semana 0 · presentado por MikePack
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1uEpbTNTKM8IJG1Dl6EqqvoMEJXWRfZI_&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos.mp3" length="4439085" type="audio/mpeg" />
+      <itunes:duration>277</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Pantallas sin guerra: que juegue sin saber que está aprendiendo</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/pantallas-sin-guerra/</link>
+      <guid isPermaLink="false">mikepack-original:pantallas-sin-guerra</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 -0600</pubDate>
+      <description>No definitivo contra no alternativo frente a las pantallas: mejor pantalla, juego primero y aprendizaje escondido, con la historia de origen de EKA.
+
+Franquicia EKA · Pack Profundo · Semana 0 · presentado por EKA
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/pantallas-sin-guerra/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1n6zRQM0nHwv695xyvcU2Y79HuZYIg50a&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/pantallas-sin-guerra.mp3" length="14431533" type="audio/mpeg" />
+      <itunes:duration>902</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/pantallas-sin-guerra.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/pantallas-sin-guerra.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Ideas de negocio obvias que nadie quiere hacer</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/ideas-de-negocio-obvias/</link>
+      <guid isPermaLink="false">mikepack-original:ideas-de-negocio-obvias</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Por qué los negocios obvios y aburridos funcionan, el arbitraje de lo poco glamoroso y copiar la receta, no el pastel.
+
+MikePack Hoy · Semana 0 · presentado por MikePack
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/ideas-de-negocio-obvias/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=11KSQ8TtD7Rz98HPXRFkBRhk2DszAu1-t&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/ideas-de-negocio-obvias.mp3" length="5457069" type="audio/mpeg" />
+      <itunes:duration>341</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/ideas-de-negocio-obvias.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/ideas-de-negocio-obvias.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Fecha de corte y fecha de pago: los 50 días que tu banco no te explica</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/fecha-de-corte-y-fecha-de-pago/</link>
+      <guid isPermaLink="false">mikepack-original:fecha-de-corte-y-fecha-de-pago</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Educación general sobre fecha de corte, fecha de pago, los 50 días sin intereses, pago mínimo, meses sin intereses y visibilidad del gasto.
+
+Franquicia MikeCash · Semana 0 · presentado por MikeCash
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/fecha-de-corte-y-fecha-de-pago/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1HAof8bECjihov9PEAR7zWFx5oZ_T4xZ8&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/fecha-de-corte-y-fecha-de-pago.mp3" length="10447533" type="audio/mpeg" />
+      <itunes:duration>653</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/fecha-de-corte-y-fecha-de-pago.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/fecha-de-corte-y-fecha-de-pago.vtt" type="text/vtt" language="es" />
+    </item>
+  </channel>
+</rss>
