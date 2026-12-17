@@ -161,3 +161,4 @@
 
 - Catálogo MikePack (70 packs: Originals, Clásicos y curados): https://apps.mikeruiz.com.mx/mikepack/catalogo/
   - [pago-minimo-contra-pago-para-no-generar-intereses](https://apps.mikeruiz.com.mx/mikepack/originals/pago-minimo-contra-pago-para-no-generar-intereses/)
+  - [gratis-que-gusta-pro-que-se-paga](https://apps.mikeruiz.com.mx/mikepack/originals/gratis-que-gusta-pro-que-se-paga/)
