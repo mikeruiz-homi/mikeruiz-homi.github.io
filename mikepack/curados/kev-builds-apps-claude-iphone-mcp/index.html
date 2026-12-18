@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Claude controlando un iPhone por MCP · MikePack Curados</title>
+  <meta name="description" content="Mini serie en español de 5 capítulos: Kev muestra a Claude controlando un iPhone físico vía MCP, los dos caminos para montarlo (open source con Mac y Appium, o su granja en la nube) y los workflows que recomienda vender: iMessage/SMS/WhatsApp, engagement y publicación en TikTok e Instagram,…">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikepack/curados/kev-builds-apps-claude-iphone-mcp/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#05070C">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Claude controlando un iPhone por MCP · MikePack Curados">
+  <meta property="og:description" content="Mini serie en español de 5 capítulos: Kev muestra a Claude controlando un iPhone físico vía MCP, los dos caminos para montarlo (open source con Mac y Appium, o su granja en la nube) y los workflows que recomienda vender: iMessage/SMS/WhatsApp, engagement y publicación en TikTok e Instagram,…">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikepack/curados/kev-builds-apps-claude-iphone-mcp/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikepack/curados/assets/og-kev-builds-apps-claude-iphone-mcp.png?v=20261218">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude controlando un iPhone por MCP · MikePack Curados">
+  <meta name="twitter:description" content="Mini serie en español de 5 capítulos: Kev muestra a Claude controlando un iPhone físico vía MCP, los dos caminos para montarlo (open source con Mac y Appium, o su granja en la nube) y los workflows que recomienda vender: iMessage/SMS/WhatsApp, engagement y publicación en TikTok e Instagram,…">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikepack/curados/assets/og-kev-builds-apps-claude-iphone-mcp.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../originals/originals.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://apps.mikeruiz.com.mx/mikepack/curados/kev-builds-apps-claude-iphone-mcp/#pagina",
+   "url": "https://apps.mikeruiz.com.mx/mikepack/curados/kev-builds-apps-claude-iphone-mcp/",
+   "name": "Claude controlando un iPhone por MCP · MikePack Curados",
+   "description": "Mini serie en español de 5 capítulos: Kev muestra a Claude controlando un iPhone físico vía MCP, los dos caminos para montarlo (open source con Mac y Appium, o su granja en la nube) y los workflows que recomienda vender: iMessage/SMS/WhatsApp, engagement y publicación en TikTok e Instagram,…",
+   "inLanguage": "es-MX",
+   "datePublished": "2026-12-18",
+   "dateModified": "2026-12-18",
+   "isPartOf": {
+    "@id": "https://apps.mikeruiz.com.mx/mikepack/#app"
+   },
+   "publisher": {
+    "@id": "https://apps.mikeruiz.com.mx/#org"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "name": "Capítulos de Claude controlando un iPhone por MCP",
+   "numberOfItems": 5,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Claude maneja un iPhone real"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Dos caminos para montarlo"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "iMessage, SMS y WhatsApp"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Engagement y publicación en TikTok e Instagram"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "LinkedIn, DMs en frío y preguntas para ti"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AppsMike",
+     "item": "https://apps.mikeruiz.com.mx/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MikePack",
+     "item": "https://apps.mikeruiz.com.mx/mikepack/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Catálogo",
+     "item": "https://apps.mikeruiz.com.mx/mikepack/catalogo/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Claude controlando un iPhone por MCP",
+     "item": "https://apps.mikeruiz.com.mx/mikepack/curados/kev-builds-apps-claude-iphone-mcp/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body class="originals">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="am-strip"><div class="wrap">
+  <a class="am-home" href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>AppsMike</a>
+  <span class="am-tag">MikePack Curados</span>
+</div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/mikepack/" aria-label="MikePack"><img src="../../assets/img/icon-192.png" alt="" width="32" height="32"><span>MikePack</span></a>
+  <nav class="nav-links" aria-label="Secciones"><a href="/mikepack/catalogo/">Catálogo</a><a href="/mikepack/originals/">Originals</a><a href="/mikepack/">La app</a><a href="/mikepack/preguntas/">Preguntas</a></nav>
+  <a class="btn" href="/mikepack/catalogo/">Catálogo</a>
+</div></header>
+<main id="contenido"><div class="wrap page">
+<div class="page-head"><span class="eyebrow">Pack curado por Mike · 10 min · 5 capítulos · IA y agentes · Producto y tecnología · Ventas y negociación</span>
+<h1>Claude controlando un iPhone por MCP</h1>
+<p class="lead">Mini serie en español de 5 capítulos: Kev muestra a Claude controlando un iPhone físico vía MCP, los dos caminos para montarlo (open source con Mac y Appium, o su granja en la nube) y los workflows que recomienda vender: iMessage/SMS/WhatsApp, engagement y publicación en TikTok e Instagram, LinkedIn y DMs en frío. Afirmaciones y cifras atribuidas a Kev, que promociona su propio servicio; incluye advertencias sobre políticas anti-spam y términos de las plataformas. Cierra con preguntas abiertas para quien escucha.</p>
+<p class="actions"><a class="btn btn-lg" href="https://youtu.be/6c9ctZNtyOA" target="_blank" rel="noopener">Ver fuente original ↗</a> <a class="btn btn-lg btn-secondary" href="/mikepack/catalogo/">Ver el catálogo</a></p>
+<p class="cta-note">Pack curado por Mike: lo que él consume, bajado a audio por capítulos en español en <a href="/mikepack/">MikePack</a> (muy pronto en el App Store). El contenido es de su autor: el botón te lleva a la fuente original.</p></div>
+<section class="bloque"><h2 class="h2">Lo que te llevas, capítulo por capítulo · 9:38 en total</h2><ol>
+<li><strong>Claude maneja un iPhone real</strong> · 1:45<p>Kev muestra a Claude controlando un iPhone físico desde un chat, sin API y sobre su plan, según él.</p></li>
+<li><strong>Dos caminos para montarlo</strong> · 1:49<p>Open source con Mac, Xcode, WebDriverAgent y Appium, o la granja en la nube con MCP listo en 60 segundos.</p></li>
+<li><strong>iMessage, SMS y WhatsApp</strong> · 2:02<p>Burbuja azul desde un iPhone real: 200 dólares de la competencia contra 5 de eSIM, según Kev, con advertencia anti-spam.</p></li>
+<li><strong>Engagement y publicación en TikTok e Instagram</strong> · 1:58<p>Calentar cuentas, enjambres de likes y publicación desde iPhone; con advertencia sobre términos de las plataformas.</p></li>
+<li><strong>LinkedIn, DMs en frío y preguntas para ti</strong> · 2:04<p>25 conexiones al día, enseñar cualquier flujo grabando pantalla y 200 DMs diarios; cierre con preguntas abiertas.</p></li>
+</ol></section>
+<section class="bloque"><h2 class="h2">Para quedarte pensando</h2><ul><li>¿Cómo se monta el método open source con WebDriverAgent y Appium según Kev?</li><li>¿Cuánto cobran Bluey y Sendblue por iMessage y cuánto cuesta la eSIM según el video?</li><li>¿Qué dos cosas necesita una cuenta de TikTok para calentarse según Kev?</li><li>¿Cuántas solicitudes de conexión al día permite LinkedIn según el video?</li></ul></section>
+<section class="bloque"><h2 class="h2">La fuente</h2><p>Kev Builds Apps muestra un iPhone real manejado por Claude y cuatro workflows para vender.</p><p><a href="https://youtu.be/6c9ctZNtyOA" target="_blank" rel="noopener">Ver fuente original ↗</a></p></section>
+<section class="bloque faq"><h2 class="h2">Preguntas frecuentes</h2><h3>¿Cuánto dura este pack?</h3><p>10 min en 5 capítulos (9:38 en total), para escuchar en el coche, caminando o con el teléfono guardado.</p><h3>¿Cómo lo escucho?</h3><p>En MikePack, muy pronto en el App Store: ahí se escucha por capítulos, offline y con notas en el minuto exacto. Mientras tanto, el contenido completo está en la fuente original enlazada en esta página.</p><h3>¿Dónde está el contenido original?</h3><p>En la fuente enlazada en esta página: Kev Builds Apps muestra un iPhone real manejado por Claude y cuatro workflows para vender. Este pack es la curaduría de Mike sobre ese contenido.</p></section>
+<section class="bloque"><h2 class="h2">También te puede interesar</h2><ul><li><a href="https://apps.mikeruiz.com.mx/mikepack/curados/brett-adcock-predicciones-ia-robots/">Brett Adcock: predicciones de IA y robots</a> · 14 min · Curados</li><li><a href="https://apps.mikeruiz.com.mx/mikepack/curados/riley-brown-window-feed-de-agentes/">Todos mis agentes en una sola app</a> · 11 min · Curados</li><li><a href="https://apps.mikeruiz.com.mx/mikepack/curados/anmol-chawla-agencia-ia-servicios/">Deja de construir apps: construye una agencia de IA</a> · 9 min · Curados</li></ul><p><a href="/mikepack/catalogo/">Ver el catálogo completo de MikePack</a></p></section>
+</div></main>
+<footer><div class="wrap">
+  <a class="logo" href="/mikepack/"><img src="../../assets/img/icon-192.png" alt="" width="32" height="32"><span>MikePack</span></a>
+  <nav class="links" aria-label="Legal y soporte"><a href="/mikepack/privacidad/">Aviso de privacidad</a><a href="/terminos/">Términos de uso</a><a href="/soporte/">Soporte</a></nav>
+  <nav class="links" aria-label="MikePack"><a href="/mikepack/catalogo/">Catálogo</a><a href="/mikepack/originals/">MikePack Originals</a><a href="/mikepack/que-es-un-pack/">Qué es un pack</a><a href="/mikepack/preguntas/">Preguntas</a></nav>
+  <p style="margin-top:8px">© 2026 AppsMike.</p>
+  <p class="pie-oficial" style="margin-top:8px">Soporte: <a href="mailto:soporte@mikeruiz.com.mx">soporte@mikeruiz.com.mx</a><br>iPhone, iPad y App Store son marcas registradas de Apple Inc.</p>
+</div></footer>
+</body>
+</html>
