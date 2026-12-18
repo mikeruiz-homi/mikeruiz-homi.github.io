@@ -6,8 +6,8 @@
     <description>Síntesis accionable diaria de tecnología, productividad, finanzas personales y familia: un tema claro en pocos minutos, con capítulos y transcript. Presentado por las apps de AppsMike.</description>
     <language>es-MX</language>
     <copyright>© 2026 AppsMike · Mike Ruiz</copyright>
-    <lastBuildDate>Thu, 17 Dec 2026 15:50:00 -0600</lastBuildDate>
-    <atom:link href="https://apps.mikeruiz.com.mx/mikepack/originals/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 18 Dec 2026 09:40:00 -0600</lastBuildDate>
+    <atom:link href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/feed.xml" rel="self" type="application/rss+xml" />
     <podcast:guid>e7b49b6c-9c1e-5a8b-8f2d-4c8e2a1b6d90</podcast:guid>
     <podcast:locked owner="soporte@mikeruiz.com.mx">yes</podcast:locked>
     <itunes:author>Mike Ruiz · AppsMike</itunes:author>
@@ -23,15 +23,55 @@
     </itunes:category>
     <itunes:category text="Technology" />
     <item>
+      <title>Idiomas jugando: que aprenda sin sentir que es clase</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/idiomas-jugando/</link>
+      <guid isPermaLink="false">mikepack-original:idiomas-jugando</guid>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Cómo puede un niño aprender otro idioma jugando: juego primero y aprendizaje escondido, escuchar y repetir en sesiones cortas sin examen, y la historia de origen de EKA.
+
+MikePack Hoy · Semana 1 · presentado por EKA
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/idiomas-jugando/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1HrWLqN5N7eermlHm6Nf-DYA5U2KLu0pp&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/idiomas-jugando.mp3" length="12501933" type="audio/mpeg" />
+      <itunes:duration>781</itunes:duration>
+      <itunes:episode>18</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/idiomas-jugando.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/idiomas-jugando.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/idiomas-jugando.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Rendirse sí asegura el fracaso</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/rendirse-si-asegura-el-fracaso/</link>
+      <guid isPermaLink="false">mikepack-original:rendirse-si-asegura-el-fracaso</guid>
+      <pubDate>Thu, 17 Dec 2026 20:00:00 -0600</pubDate>
+      <description>El éxito está asegurado a aquellos que están dispuestos a no rendirse… suena bonito, pero no es verdad del todo. Lo que sí es verdad es lo contrario: rendirse sí asegura el fracaso. La diferencia entre terquedad y perseverancia, la regla de no rendirte en la misión y rendirte en el método las veces que haga falta, y cuándo sí soltar.
+
+MikePack Hoy · Semana 1 · presentado por AppsMike
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/rendirse-si-asegura-el-fracaso/
+
+Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1jNpMv7A0JASuOmxp5zRC5Oe9_uQkDTpF&amp;export=download</description>
+      <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/rendirse-si-asegura-el-fracaso.mp3" length="6094125" type="audio/mpeg" />
+      <itunes:duration>381</itunes:duration>
+      <itunes:episode>17</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/rendirse-si-asegura-el-fracaso.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/rendirse-si-asegura-el-fracaso.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/rendirse-si-asegura-el-fracaso.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
       <title>El arte de la guerra de Sun Tzu</title>
-      <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+      <link>https://apps.mikeruiz.com.mx/mikepack/clasicos/el-arte-de-la-guerra-sun-tzu/</link>
       <guid isPermaLink="false">mikepack-clasico:el-arte-de-la-guerra-sun-tzu</guid>
       <pubDate>Thu, 17 Dec 2026 15:35:00 -0600</pubDate>
       <description>MikePack Clásicos · Dominio público (13 capítulos).
 
 Los trece capítulos de El arte de la guerra de Sun Tzu en síntesis propia en español, aterrizados a competencia, negociación y decisiones: calcular antes de pelear, el costo de las contiendas largas, ganar sin pelear, posición antes que oportunidad, energía y momento, puntos débiles, maniobras, variación de tácticas, lectura de señales, terreno, los nueve terrenos, ataque con fuego y el valor de la información. Basado en la traducción en dominio público de Lionel Giles (1910).
 
-Catálogo MikePack: https://apps.mikeruiz.com.mx/mikepack/catalogo/</description>
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/clasicos/el-arte-de-la-guerra-sun-tzu/</description>
       <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/el-arte-de-la-guerra-sun-tzu.mp3" length="63467949" type="audio/mpeg" />
       <itunes:duration>3967</itunes:duration>
       <itunes:episode>16</itunes:episode>
@@ -41,14 +81,14 @@ Catálogo MikePack: https://apps.mikeruiz.com.mx/mikepack/catalogo/</description
     </item>
     <item>
       <title>Meditaciones de Marco Aurelio</title>
-      <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+      <link>https://apps.mikeruiz.com.mx/mikepack/clasicos/meditaciones-marco-aurelio-clasicos/</link>
       <guid isPermaLink="false">mikepack-clasico:meditaciones-marco-aurelio</guid>
       <pubDate>Thu, 17 Dec 2026 15:30:00 -0600</pubDate>
       <description>MikePack Clásicos · Dominio público (12 capítulos).
 
 Los doce libros de las Meditaciones de Marco Aurelio, uno por capítulo de audio, en síntesis propia en español aterrizada al día a día: gratitud como fundamento, preparación para la gente difícil, el obstáculo como camino, la ciudadela interior, justicia en comunidad y salir bien del escenario. Basado en la traducción en dominio público de George Long (1862).
 
-Catálogo MikePack: https://apps.mikeruiz.com.mx/mikepack/catalogo/</description>
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/clasicos/meditaciones-marco-aurelio-clasicos/</description>
       <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/meditaciones-marco-aurelio.mp3" length="53381805" type="audio/mpeg" />
       <itunes:duration>3336</itunes:duration>
       <itunes:episode>15</itunes:episode>
@@ -135,14 +175,14 @@ Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1PA9rr2sPa6ktzG
     </item>
     <item>
       <title>La pereza es un préstamo</title>
-      <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/la-pereza-es-un-prestamo/</link>
       <guid isPermaLink="false">mikepack-original:la-pereza-es-un-prestamo</guid>
       <pubDate>Mon, 14 Dec 2026 07:00:00 -0600</pubDate>
       <description>Lo que hoy te da pereza hacer, pero puedes hacer, mañana te cuesta más caro: la pereza es un préstamo con intereses. Tres ejemplos reales, las tres formas en que cobra y la regla de las dos preguntas para hacer hoy la versión barata de la misma tarea.
 
 MikePack Hoy · Semana 1 · presentado por MikePack
 
-Página del episodio: https://apps.mikeruiz.com.mx/mikepack/catalogo/
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/la-pereza-es-un-prestamo/
 
 Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1IRfXnQwEyq7RJ-ppXbJ_PN_bMsfVGqOY&amp;export=download</description>
       <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/la-pereza-es-un-prestamo.mp3" length="3538989" type="audio/mpeg" />
@@ -173,14 +213,14 @@ Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1F3xgSTcXDh17qf
     </item>
     <item>
       <title>Cerrar para empezar</title>
-      <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/cerrar-para-empezar/</link>
       <guid isPermaLink="false">mikepack-original:cerrar-para-empezar</guid>
       <pubDate>Mon, 14 Dec 2026 07:00:00 -0600</pubDate>
       <description>La mayoría empieza lo nuevo sin haber cerrado lo que terminó, y empezar sin cerrar es construir sobre escombros. Introspección y autocrítica para saber dónde estás parado, revisar si tu dirección va a donde realmente quieres, e ingeniería inversa para que la receta y los pasos aparezcan caminando desde la meta hasta hoy.
 
 MikePack Hoy · Semana 1 · presentado por MikePack
 
-Página del episodio: https://apps.mikeruiz.com.mx/mikepack/catalogo/
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/cerrar-para-empezar/
 
 Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1PMw_HzZSC0BuqQhAji9z9Yv0G67hl4wl&amp;export=download</description>
       <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/cerrar-para-empezar.mp3" length="4368045" type="audio/mpeg" />
@@ -192,14 +232,14 @@ Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1PMw_HzZSC0BuqQ
     </item>
     <item>
       <title>Al toro por los cuernos</title>
-      <link>https://apps.mikeruiz.com.mx/mikepack/catalogo/</link>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/al-toro-por-los-cuernos/</link>
       <guid isPermaLink="false">mikepack-original:al-toro-por-los-cuernos</guid>
       <pubDate>Mon, 14 Dec 2026 07:00:00 -0600</pubDate>
       <description>El toro no es tan grande como se ve desde la barrera: el problema que rodeas crece y la anticipación duele más que el golpe. Una escena real de un fin de semana, las dos partes de la lección y la regla para agarrar hoy el toro que llevas días rodeando.
 
 MikePack Hoy · Semana 1 · presentado por MikePack
 
-Página del episodio: https://apps.mikeruiz.com.mx/mikepack/catalogo/
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/al-toro-por-los-cuernos/
 
 Descargar pack ZIP para MikePack: https://drive.google.com/uc?id=1RFJFRnEXrNmd4YMtmaATDfwOpgf7CfqH&amp;export=download</description>
       <enclosure url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/al-toro-por-los-cuernos.mp3" length="3317037" type="audio/mpeg" />
