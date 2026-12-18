@@ -221,6 +221,20 @@ html[data-hatch-target="tv"] .tiles.many .tile{min-height:42px;padding:7px 12px;
 .tile.revealed .n{background:rgba(58,39,3,.14); color:#3a2703}
 .tile.revealed .p{color:#b97a08}
 .tile[disabled]{cursor:default; opacity:1}
+/* v2d: editar respuestas en el aire (solo conductor) */
+.tilewrap{display:flex; gap:6px; align-items:stretch; min-width:0}
+.tilewrap .tile{flex:1; min-width:0}
+.fawrap{display:flex; gap:6px; align-items:stretch}
+.fawrap .fa{flex:1; min-width:0}
+.editbtn{flex:none; width:42px; min-height:42px; border-radius:14px; display:grid; place-items:center;
+  background:rgba(255,246,227,.08); border:1.5px dashed rgba(242,193,78,.5); color:var(--cream);
+  font-size:17px; cursor:pointer; padding:0}
+body.homirent .editbtn{border-color:rgba(255,90,95,.55)}
+.editbtn:hover{background:rgba(255,246,227,.18)}
+.editbtn.edited{border-style:solid; background:rgba(242,193,78,.22)}
+.hostpreview li .editbtn{display:inline-grid; width:36px; min-height:36px; margin-left:8px; vertical-align:middle; font-size:15px}
+.editor-pts{text-align:center; font-weight:800; color:var(--gold2); margin:12px 0 4px}
+.editor-err{color:#ff9a8e; font-weight:700; text-align:center; min-height:20px; margin:8px 0 0}
 @keyframes flip{0%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
 .banner{border-radius:18px; padding:16px 20px; font-weight:800; text-align:center;
   font-size:clamp(17px,3vw,23px); margin:0 0 16px; line-height:1.35}
@@ -1148,6 +1162,79 @@ function wireHostTools(){
   if(n&&!n.disabled) n.addEventListener("click",function(){openPicker("next");});
   if(c&&!c.disabled) c.addEventListener("click",function(){openPicker("change");});
 }
+/* ===== Editar respuestas en el aire (solo conductor, v2d) =====
+   El texto se puede cambiar en plena ronda; los puntos no. La edición es
+   de esta partida: al primer cambio la pregunta se clona, así el banco
+   original queda intacto y si la pregunta volviera a salir, sale original.
+   publicState sigue enmascarando las ocultas: editar una oculta no filtra
+   nada a pantalla/pulsadores; editar una revelada se difunde en vivo. */
+function editBtnHTML(i,text){
+  var q=curQ(), edited=!!(q&&q._edited&&q._edited[i]);
+  return '<button type="button" class="editbtn'+(edited?" edited":"")+'" data-edit="'+i+'" '+
+    'aria-label="Editar respuesta '+(i+1)+'" title="Editar respuesta '+(i+1)+(edited?" (editada)":"")+'">✏️</button>';
+}
+function wireEditBtns(scope){
+  if(!scope) return;
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-edit]"),function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      openAnswerEditor(parseInt(b.dataset.edit,10));
+    });
+  });
+}
+function ensureOwnQuestion(){
+  var q=curQ();
+  if(!q) return q;
+  var inBank=BANCO.indexOf(q)>=0||BANCO_HOMIRENT.indexOf(q)>=0||BANCO_ORIGINALES.indexOf(q)>=0;
+  if(inBank){
+    q=JSON.parse(JSON.stringify(q));
+    q._edited={};
+    S.questions[S.roundIdx]=q;
+  }
+  if(!q._edited) q._edited={};
+  return q;
+}
+function openAnswerEditor(i){
+  if(!isConductor()) return;
+  var q=curQ();
+  if(!q||!q.a[i]) return;
+  var base=q.a[i][1], mult=multRonda(), shown=ptsMult(base);
+  showOverlay(
+    '<p class="eyebrow center">✏️ Editar respuesta '+(i+1)+'</p>'+
+    '<h2 class="big center" style="font-size:clamp(22px,4.6vw,32px)">'+esc(q.q)+'</h2>'+
+    '<div class="field"><label class="f" for="editAns">Respuesta '+(i+1)+
+      '<span class="hint">Solo cambia el texto de esta ronda. '+
+      (S.revealed[i]?'Ya está revelada: la pantalla grande se actualiza al guardar.'
+                     :'Sigue oculta en la pantalla grande hasta que la reveles.')+'</span></label>'+
+    '<input type="text" id="editAns" maxlength="60" value="'+esc(q.a[i][0])+'" autocomplete="off"></div>'+
+    '<p class="editor-pts">Puntos: '+shown+(mult>1?' <span class="note">(base '+base+' ×'+mult+')</span>':'')+' · no cambian</p>'+
+    '<p class="editor-err" id="editErr"></p>'+
+    '<div class="row mt">'+
+      '<button type="button" class="btn btn-gold" id="editSave">Guardar</button>'+
+      '<button type="button" class="btn btn-ghost" id="editCancel">Cancelar</button>'+
+    '</div>');
+  var inp=document.getElementById("editAns");
+  inp.focus(); inp.select();
+  function save(){
+    var val=inp.value.replace(/\s+/g," ").trim().slice(0,60);
+    if(!val){
+      document.getElementById("editErr").textContent="La respuesta no puede quedar vacía.";
+      inp.focus();
+      return;
+    }
+    var own=ensureOwnQuestion();
+    own.a[i][0]=val;
+    own._edited[i]=true;
+    closeOverlay();
+    beep(880,.12,"triangle",.12);
+    if(S.screen==="board") renderBoard();
+    else if(S.screen==="face") renderFaceKeep();
+    scheduleBroadcast();
+  }
+  document.getElementById("editSave").addEventListener("click",save);
+  document.getElementById("editCancel").addEventListener("click",closeOverlay);
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")save();});
+}
 function pickerList(){
   var cur=curQ();
   return BANCO_HOMIRENT.concat(BANCO_ORIGINALES).filter(function(q){
@@ -1273,12 +1360,13 @@ function screenFace(armed,keep){
       : '<div class="row mt"><button class="btn btn-red" id="armBtn" type="button">🔔 Mostrar pregunta y armar pulsadores</button></div>')+
     (NET.role==="host"&&S.buzzed===null
       ? '<div class="hostpreview"><p>👀 Solo tú, conductor — «'+esc(q.q)+'»</p><ol>'+
-        q.a.map(function(p){return '<li>'+esc(p[0])+' — <span class="hp">'+ptsMult(p[1])+'</span></li>';}).join("")+
+        q.a.map(function(p,j){return '<li>'+esc(p[0])+' — <span class="hp">'+ptsMult(p[1])+'</span>'+
+          editBtnHTML(j,p[0])+'</li>';}).join("")+
         '</ol></div>'
       : '')+
     hostToolsHTML()+
   '</section>';
-  wireHostTools();
+  wireHostTools(); wireEditBtns(app);
   if(!S.armed){
     document.getElementById("armBtn").addEventListener("click",function(){
       beep(520,.15,"triangle",.14); screenFace(true,true);
@@ -1330,9 +1418,9 @@ function renderBuzzState(){
       '<div class="faceanswers">'+
       q.a.map(function(pair,j){
         var rev=!!S.revealed[j];
-        return '<button type="button" class="fa'+(rev?" revealed":"")+'" data-face="'+j+'" '+(rev?"disabled":"")+'>'+
+        return '<div class="fawrap"><button type="button" class="fa'+(rev?" revealed":"")+'" data-face="'+j+'" '+(rev?"disabled":"")+'>'+
           '<span class="n">'+(j+1)+'</span><span class="ans">'+esc(pair[0])+(rev?" ✅":"")+'</span>'+
-          '<span class="p">'+ptsMult(pair[1])+'</span></button>';
+          '<span class="p">'+ptsMult(pair[1])+'</span></button>'+editBtnHTML(j,pair[0])+'</div>';
       }).join("")+'</div>';
   }
   var actions="";
@@ -1360,6 +1448,7 @@ function renderBuzzState(){
       '</div>';
   }
   box.innerHTML=answers+actions;
+  wireEditBtns(box);
   Array.prototype.forEach.call(box.querySelectorAll("[data-face]:not([disabled])"),function(b){
     b.addEventListener("click",function(){faceReveal(parseInt(b.dataset.face,10));});
   });
@@ -1419,14 +1508,16 @@ function renderBoard(){
   var q=curQ();
   var stealing=S.phase==="steal";
   var turnTeam=stealing?1-S.control:S.control;
+  var canEdit=isConductor();
   var tiles=q.a.map(function(pair,i){
     var rev=!!S.revealed[i];
     var hostView=NET.role==="host"&&!rev;
-    return '<button type="button" class="tile '+(rev?"revealed":(hostView?"host-hidden":"hidden-tile"))+'" data-i="'+i+'" '+(rev?"disabled":"")+'>'+
+    var tile='<button type="button" class="tile '+(rev?"revealed":(hostView?"host-hidden":"hidden-tile"))+'" data-i="'+i+'" '+(rev?"disabled":"")+'>'+
       '<span class="n">'+(i+1)+'</span>'+
       '<span class="ans">'+((rev||hostView)?esc(pair[0]):"· · · · · ·")+'</span>'+
       (hostView?'<span class="oculta">oculta</span>':'')+
       '<span class="p">'+((rev||hostView)?ptsMult(pair[1]):"")+'</span></button>';
+    return canEdit?'<div class="tilewrap">'+tile+editBtnHTML(i,pair[0])+'</div>':tile;
   }).join("");
   var strikes=[0,1,2].map(function(i){
     return '<span class="'+(i<S.strikes?"on":"")+'">✕</span>';}).join("");
@@ -1452,7 +1543,7 @@ function renderBoard(){
     '</div>'+
     hostToolsHTML()+
   '</section>';
-  wireHostTools();
+  wireHostTools(); wireEditBtns(app);
   Array.prototype.forEach.call(app.querySelectorAll(".tile:not([disabled])"),function(t){
     t.addEventListener("click",function(){reveal(parseInt(t.dataset.i,10));});
   });
