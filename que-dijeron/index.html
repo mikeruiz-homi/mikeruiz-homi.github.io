@@ -178,8 +178,27 @@ textarea{resize:vertical; min-height:74px; line-height:1.45}
 .strikes span.on{background:var(--red); border:2px solid var(--red2); color:#fff;
   box-shadow:0 12px 28px rgba(226,72,61,.4)}
 .tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0}
-@media(max-width:640px){.tiles{grid-template-columns:1fr}}
-/* tableros de 6 a 8 respuestas: tiles compactos para que quepan sin romperse */
+/* v2: el tablero llena por columnas (8 respuestas: 1-5/2-6/3-7/4-8) */
+.tiles.board-tiles{grid-auto-flow:column}
+@media(max-width:640px){.tiles{grid-template-columns:1fr}
+  .tiles.board-tiles{grid-auto-flow:row; grid-template-rows:none !important}}
+.multbadge{display:inline-block; vertical-align:middle; margin-left:8px; padding:3px 12px;
+  border-radius:999px; font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  background:rgba(242,193,78,.18); color:var(--gold2); border:1.5px solid rgba(242,193,78,.55)}
+.multbadge.m2{background:rgba(255,138,61,.22); color:#ffb27a; border-color:rgba(255,138,61,.65)}
+.multbadge.m3{background:rgba(226,72,61,.25); color:#ffb3ab; border-color:rgba(255,107,94,.7)}
+.faceanswers{display:grid; gap:8px; margin:16px 0 4px; text-align:left}
+.faceanswers .fa{display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  background:rgba(7,26,20,.65); color:var(--cream); border:1.5px dashed rgba(242,193,78,.55);
+  border-radius:14px; padding:12px 16px; font-weight:800; font-size:16.5px}
+.faceanswers .fa .n{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(242,193,78,.18); color:var(--gold2); font-family:"Bricolage Grotesque",sans-serif; font-size:15px}
+.faceanswers .fa .ans{flex:1; overflow-wrap:anywhere}
+.faceanswers .fa .p{flex:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; color:var(--gold2); font-size:19px}
+.faceanswers .fa.revealed{background:linear-gradient(180deg,#fff3d6,#ffe3a1); color:#3a2703; border-style:solid; border-color:var(--gold)}
+.faceanswers .fa.revealed .p{color:#b97a08}
+.faceanswers .fa[disabled]{cursor:default; opacity:1}
+/* tableros de 8 respuestas: tiles compactos para que quepan sin romperse */
 .tiles.many{gap:9px}
 .tiles.many .tile{min-height:54px;padding:10px 14px;font-size:clamp(15px,2.2vw,19px);border-radius:14px}
 .tiles.many .tile .n{width:32px;height:32px;font-size:16px}
@@ -581,56 +600,85 @@ html:fullscreen .qrbox{width:min(34vh,280px)}
 "use strict";
 /* ===== Banco editorial semilla (tal cual) + plantillas genéricas ===== */
 var BANCO=[
-{id:"nav-01",cat:"Navidad",q:"Algo que nunca falta en una cena de Navidad mexicana",a:[["Tamales",28],["Ponche",22],["Romeritos",14],["Bacalao",12],["Ensalada de manzana",10],["Pavo",8],["Buñuelos",6]]},
-{id:"nav-02",cat:"Navidad",q:"El regalo que nadie quiere en el intercambio",a:[["Calcetines",30],["Una taza",22],["Perfume",16],["Una agenda",12],["Chocolates",10],["Una bufanda",10]]},
-{id:"nav-03",cat:"Familia",q:"Frase típica de mamá en Navidad",a:[["No comas tanto, falta la cena",26],["Ponte suéter",22],["Ayúdame a poner la mesa",18],["Ya van a llegar tus tíos",14],["No te duermas antes de las 12",12],["Guarda eso para mañana",8]]},
-{id:"nav-04",cat:"Navidad",q:"Algo que haces el 24 de diciembre sí o sí",a:[["Cenar en familia",32],["Abrazar a todos",20],["Abrir regalos",18],["Tomar ponche",12],["Tomar fotos",10],["Esperar las 12",8]]},
-{id:"nav-05",cat:"Familia",q:"Un lugar donde esconder los regalos de Navidad",a:[["El clóset",34],["Debajo de la cama",22],["El coche",18],["La casa de la abuela",14],["El cuarto de lavado",12]]},
-{id:"nav-06",cat:"Navidad",q:"Un villancico que todos se saben",a:[["Los peces en el río",30],["Campana sobre campana",24],["Noche de paz",20],["El burrito sabanero",16],["Arre borriquito",10]]},
-{id:"nav-07",cat:"Navidad",q:"Algo que se acaba primero en la posada",a:[["El ponche",28],["Los tamales",24],["Los dulces de la piñata",20],["Las velitas",16],["El aguinaldo",12]]},
-{id:"nav-08",cat:"Familia",q:"Una excusa para llegar tarde a la cena",a:[["Había tráfico",36],["No encontraba qué ponerme",20],["Se me hizo tarde en el trabajo",18],["No había dónde estacionar",16],["Me quedé dormido",10]]},
-{id:"tec-01",cat:"Celular",q:"Algo que siempre pierdes en tu celular",a:[["Una foto",28],["Una captura de pantalla",22],["Un contacto",18],["Una nota de voz",14],["Una contraseña",10],["Un archivo",8]]},
-{id:"tec-02",cat:"Dinero",q:"El gasto que más se dispara en diciembre",a:[["Regalos",34],["La cena",22],["Viajes",18],["Ropa",14],["Posadas",12]]},
-{id:"tec-03",cat:"Celular",q:"Algo que grabas en video en familia",a:[["El cumpleaños",30],["La piñata",24],["El brindis",18],["A los niños jugando",16],["El baile",12]]},
-{id:"tec-04",cat:"Familia",q:"Una fecha que siempre se te olvida",a:[["Un cumpleaños",36],["El aniversario",24],["La fecha de corte de la tarjeta",20],["Una cita",20]]},
-{id:"tec-05",cat:"Celular",q:"Algo que copias y pegas todo el tiempo",a:[["Una dirección",26],["Un número de cuenta",22],["Un enlace",20],["Un mensaje ya hecho",18],["Una contraseña",14]]},
-{id:"tec-06",cat:"Contenido",q:"Un video largo que quieres resumido",a:[["Un tutorial",32],["Una conferencia",24],["Un podcast en video",20],["Una clase",14],["Una entrevista",10]]},
-{id:"tec-07",cat:"Celular",q:"Lo primero que preguntas al llegar a una casa",a:[["La clave del WiFi",42],["Dónde está el baño",24],["Si hay café",18],["Dónde estacionar",16]]},
-{id:"fam-01",cat:"Familia",q:"Algo que hace el tío en todas las fiestas",a:[["Cuenta el mismo chiste",28],["Pide otra canción",22],["Se queda dormido",20],["Toma fotos a todos",16],["Pregunta por la novia o el novio",14]]},
-{id:"fam-02",cat:"Familia",q:"Algo que la abuela siempre te ofrece",a:[["Comida",40],["Un cafecito",22],["Dinero a escondidas",18],["Un dulce",12],["Un suéter",8]]},
-{id:"fam-03",cat:"Familia",q:"El tema que siempre sale en la sobremesa",a:[["Anécdotas de antes",30],["Fútbol",22],["Política",18],["Quién se va a casar",16],["El trabajo",14]]}
+{id:"nav-01",cat:"Navidad",q:"Algo que nunca falta en una cena de Navidad mexicana",a:[["Tamales",26],["Ponche",20],["Romeritos",14],["Bacalao",11],["Ensalada de manzana",9],["Pavo",8],["Buñuelos",7],["Pozole",5]]},
+{id:"nav-02",cat:"Navidad",q:"El regalo que nadie quiere en el intercambio",a:[["Calcetines",27],["Una taza",20],["Perfume",15],["Una agenda",12],["Chocolates",10],["Una bufanda",7],["Una corbata",5],["Un llavero",4]]},
+{id:"nav-03",cat:"Familia",q:"Frase típica de mamá en Navidad",a:[["No comas tanto, falta la cena",24],["Ponte suéter",20],["Ayúdame a poner la mesa",16],["Ya van a llegar tus tíos",13],["No te duermas antes de las 12",11],["Guarda eso para mañana",7],["¿Ya saludaste a tu tía?",5],["No te vayas a ensuciar",4]]},
+{id:"nav-04",cat:"Navidad",q:"Algo que haces el 24 de diciembre sí o sí",a:[["Cenar en familia",30],["Abrazar a todos",19],["Abrir regalos",17],["Tomar ponche",11],["Tomar fotos",9],["Esperar las 12",7],["Mandar mensajes de felicitación",4],["Ir a misa de gallo",3]]},
+{id:"nav-05",cat:"Familia",q:"Un lugar donde esconder los regalos de Navidad",a:[["El clóset",30],["Debajo de la cama",20],["El coche",16],["La casa de la abuela",12],["El cuarto de lavado",9],["La cajuela",6],["Atrás del sillón",4],["La oficina",3]]},
+{id:"nav-06",cat:"Navidad",q:"Un villancico que todos se saben",a:[["Los peces en el río",27],["Campana sobre campana",21],["Noche de paz",18],["El burrito sabanero",14],["Arre borriquito",10],["Blanca Navidad",5],["El niño del tambor",3],["Los pastores a Belén",2]]},
+{id:"nav-07",cat:"Navidad",q:"Algo que se acaba primero en la posada",a:[["El ponche",25],["Los tamales",21],["Los dulces de la piñata",18],["Las velitas",14],["El aguinaldo",10],["El café de olla",6],["Los buñuelos",4],["Las sillas",2]]},
+{id:"nav-08",cat:"Familia",q:"Una excusa para llegar tarde a la cena",a:[["Había tráfico",30],["No encontraba qué ponerme",18],["Se me hizo tarde en el trabajo",16],["No había dónde estacionar",14],["Me quedé dormido",9],["Se me olvidó un regalo",6],["La fila del súper",4],["Perdí las llaves",3]]},
+{id:"tec-01",cat:"Celular",q:"Algo que siempre pierdes en tu celular",a:[["Una foto",25],["Una captura de pantalla",20],["Un contacto",16],["Una nota de voz",13],["Una contraseña",10],["Un archivo",7],["Un meme guardado",5],["El código del WiFi",4]]},
+{id:"tec-02",cat:"Dinero",q:"El gasto que más se dispara en diciembre",a:[["Regalos",30],["La cena",20],["Viajes",16],["Ropa",13],["Posadas",10],["La tarjeta de crédito",5],["Los intercambios",4],["La foto con Santa",2]]},
+{id:"tec-03",cat:"Celular",q:"Algo que grabas en video en familia",a:[["El cumpleaños",27],["La piñata",21],["El brindis",16],["A los niños jugando",14],["El baile",10],["Abrir los regalos",6],["A la mascota",4],["El atardecer",2]]},
+{id:"tec-04",cat:"Familia",q:"Una fecha que siempre se te olvida",a:[["Un cumpleaños",30],["El aniversario",22],["La fecha de corte de la tarjeta",18],["Una cita",16],["Renovar la licencia",6],["La junta del trabajo",4],["Regar las plantas",3],["El pago del predial",1]]},
+{id:"tec-05",cat:"Celular",q:"Algo que copias y pegas todo el tiempo",a:[["Una dirección",24],["Un número de cuenta",20],["Un enlace",18],["Un mensaje ya hecho",16],["Una contraseña",12],["La CLABE",5],["Un emoji",3],["El código de verificación",2]]},
+{id:"tec-06",cat:"Contenido",q:"Un video largo que quieres resumido",a:[["Un tutorial",29],["Una conferencia",21],["Un podcast en video",18],["Una clase",14],["Una entrevista",10],["Una receta",4],["El resumen del partido",3],["Un discurso",1]]},
+{id:"tec-07",cat:"Celular",q:"Lo primero que preguntas al llegar a una casa",a:[["La clave del WiFi",36],["Dónde está el baño",22],["Si hay café",16],["Dónde estacionar",12],["La clave del portón",6],["Si hay agua caliente",4],["Dónde dejo mis cosas",3],["¿A qué hora nos vamos?",1]]},
+{id:"fam-01",cat:"Familia",q:"Algo que hace el tío en todas las fiestas",a:[["Cuenta el mismo chiste",24],["Pide otra canción",19],["Se queda dormido",17],["Toma fotos a todos",15],["Pregunta por la novia o el novio",12],["Repite la misma anécdota",6],["Pide que le sirvan más",4],["Se va sin despedirse",3]]},
+{id:"fam-02",cat:"Familia",q:"Algo que la abuela siempre te ofrece",a:[["Comida",34],["Un cafecito",19],["Dinero a escondidas",16],["Un dulce",11],["Un suéter",8],["Fruta para el camino",6],["Una bendición",4],["Un consejo",2]]},
+{id:"fam-03",cat:"Familia",q:"El tema que siempre sale en la sobremesa",a:[["Anécdotas de antes",27],["Fútbol",20],["Política",16],["Quién se va a casar",13],["El trabajo",11],["El precio de todo",6],["La salud",4],["Los nietos",3]]}
 ];
 var BANCO_HOMIRENT=[
 {"id":"hom-01","cat":"Huésped","dif":1,"difOrd":3,"q":"¿Qué es lo que más olvida un huésped al salir?","a":[["El cargador del celular",26],["Ropa en el clóset",20],["Artículos del baño",16],["La llave o tarjeta de acceso",12],["Comida en el refri",10],["Audífonos",7],["Medicinas",5],["El paraguas",4]]},
-{"id":"hom-02","cat":"Huésped","dif":1,"difOrd":4,"q":"¿Cuál es la solicitud más recurrente de un huésped?","a":[["La clave del WiFi",28],["Entrar antes (early check-in)",22],["Salir más tarde (late check-out)",17],["Más toallas",13],["Dónde estacionar",9],["Una cobija extra",6],["Recomendación para comer",5]]},
-{"id":"hom-03","cat":"Huésped","dif":2,"difOrd":16,"q":"¿Qué pregunta hace todo huésped antes de reservar?","a":[["¿Hay estacionamiento?",26],["¿Aceptan mascota?",20],["¿A qué hora es el check-in?",17],["¿Hay WiFi rápido?",14],["¿Puedo pagar al llegar?",10],["¿Está cerca del centro?",8],["¿Puedo cancelar gratis?",5]]},
-{"id":"hom-04","cat":"Huésped","dif":2,"difOrd":14,"q":"¿Qué deja un huésped en el refri?","a":[["Refresco o cerveza",30],["Leche",24],["Sobras de comida",18],["Fruta",13],["Salsas",9],["Un pastel a medias",6]]},
-{"id":"hom-05","cat":"Huésped","dif":2,"difOrd":15,"q":"¿Qué pide un huésped que viaja por trabajo?","a":[["WiFi rápido",28],["Escritorio",22],["Factura",17],["Café",13],["Silencio",9],["Entrar sin pasar a recepción",6],["Plancha",5]]},
-{"id":"hom-06","cat":"Huésped","dif":3,"difOrd":22,"q":"Algo que pide una familia que viaja con bebé","a":[["Cuna o corral",30],["Cocina para calentar leche",24],["Tina para bañarlo",18],["Planta baja o elevador",13],["Lavadora",9],["Blackout para la siesta",6]]},
-{"id":"hom-07","cat":"Huésped","dif":3,"difOrd":21,"q":"Algo que lleva quien viaja con su mascota","a":[["Su cama o cobija",30],["Plato para agua y comida",24],["Bolsas para desechos",18],["Juguete favorito",13],["Toalla para las patas",9],["Su cartilla de vacunación",6]]},
+{"id":"hom-02","cat":"Huésped","dif":1,"difOrd":4,"q":"¿Cuál es la solicitud más recurrente de un huésped?","a":[["La clave del WiFi",26],["Entrar antes (early check-in)",20],["Salir más tarde (late check-out)",16],["Más toallas",12],["Dónde estacionar",9],["Una cobija extra",7],["Recomendación para comer",6],["Que le guarden las maletas",4]]},
+{"id":"hom-03","cat":"Huésped","dif":2,"difOrd":16,"q":"¿Qué pregunta hace todo huésped antes de reservar?","a":[["¿Hay estacionamiento?",24],["¿Aceptan mascota?",19],["¿A qué hora es el check-in?",16],["¿Hay WiFi rápido?",13],["¿Puedo pagar al llegar?",10],["¿Está cerca del centro?",8],["¿Puedo cancelar gratis?",6],["¿Puedo llegar de madrugada?",4]]},
+{"id":"hom-04","cat":"Huésped","dif":2,"difOrd":14,"q":"¿Qué deja un huésped en el refri?","a":[["Refresco o cerveza",27],["Leche",21],["Sobras de comida",16],["Fruta",12],["Salsas",9],["Un pastel a medias",7],["Medicina que necesita frío",5],["Un limón partido",3]]},
+{"id":"hom-05","cat":"Huésped","dif":2,"difOrd":15,"q":"¿Qué pide un huésped que viaja por trabajo?","a":[["WiFi rápido",26],["Escritorio",20],["Factura",16],["Café",12],["Silencio",10],["Entrar sin pasar a recepción",7],["Plancha",5],["Una silla cómoda",4]]},
+{"id":"hom-06","cat":"Huésped","dif":3,"difOrd":22,"q":"Algo que pide una familia que viaja con bebé","a":[["Cuna o corral",27],["Cocina para calentar leche",21],["Tina para bañarlo",16],["Planta baja o elevador",12],["Lavadora",10],["Blackout para la siesta",7],["Un microondas para la mamila",4],["Platos y vasos de plástico",3]]},
+{"id":"hom-07","cat":"Huésped","dif":3,"difOrd":21,"q":"Algo que lleva quien viaja con su mascota","a":[["Su cama o cobija",27],["Plato para agua y comida",21],["Bolsas para desechos",16],["Juguete favorito",12],["Toalla para las patas",10],["Su cartilla de vacunación",7],["Comida y premios",4],["Una correa extra",3]]},
 {"id":"hom-08","cat":"Reserva y dinero","dif":2,"difOrd":9,"q":"¿Qué hace que un cliente reserve un hospedaje?","a":[["El precio",24],["La ubicación",20],["Las fotos",16],["Las reseñas",14],["Que acepte mascota",10],["Cancelación gratis",7],["Estacionamiento incluido",5],["Que responda rápido",4]]},
-{"id":"hom-09","cat":"Reserva y dinero","dif":1,"difOrd":1,"q":"¿Por dónde reserva más la gente?","a":[["Airbnb",32],["Booking",26],["Directo con el anfitrión",18],["Por recomendación",12],["Expedia",7],["Por WhatsApp",5]]},
-{"id":"hom-10","cat":"Reserva y dinero","dif":3,"difOrd":20,"q":"¿Cuándo reserva la gente sus vacaciones?","a":[["Una semana antes",28],["Un mes antes",26],["El mismo día",20],["Tres meses antes",14],["Cuando cae la quincena",7],["En el Buen Fin",5]]},
-{"id":"hom-11","cat":"Reserva y dinero","dif":4,"difOrd":23,"q":"Algo que un huésped revisa en las fotos antes de reservar","a":[["Que la cama se vea limpia",28],["El baño",22],["Que no sea foto de catálogo",17],["La cocina",13],["La vista",9],["El tamaño real del cuarto",6],["Que haya escritorio",5]]},
-{"id":"hom-12","cat":"Reserva y dinero","dif":4,"difOrd":24,"q":"Un motivo para cancelar una reserva","a":[["Cambiaron los planes del viaje",28],["Encontró algo más barato",22],["Se enfermó alguien",17],["El anfitrión tardó en responder",13],["Leyó una mala reseña",9],["Le movieron el vuelo",6],["Ya no va la mascota",5]]},
-{"id":"hom-13","cat":"Reserva y dinero","dif":4,"difOrd":25,"q":"Un gasto sorpresa de todo viaje","a":[["El estacionamiento",30],["La propina que no calculaste",24],["El taxi del aeropuerto",18],["Comprar lo que olvidaste",13],["El cargo por mascota",9],["El desayuno «incluido» que no era",6]]},
+{"id":"hom-09","cat":"Reserva y dinero","dif":1,"difOrd":1,"q":"¿Por dónde reserva más la gente?","a":[["Airbnb",29],["Booking",23],["Directo con el anfitrión",16],["Por recomendación",11],["Expedia",8],["Por WhatsApp",6],["Por teléfono",4],["En la página del hotel",3]]},
+{"id":"hom-10","cat":"Reserva y dinero","dif":3,"difOrd":20,"q":"¿Cuándo reserva la gente sus vacaciones?","a":[["Una semana antes",25],["Un mes antes",23],["El mismo día",18],["Tres meses antes",13],["Cuando cae la quincena",8],["En el Buen Fin",6],["Cuando hay una oferta",4],["Un año antes",3]]},
+{"id":"hom-11","cat":"Reserva y dinero","dif":4,"difOrd":23,"q":"Algo que un huésped revisa en las fotos antes de reservar","a":[["Que la cama se vea limpia",26],["El baño",20],["Que no sea foto de catálogo",16],["La cocina",12],["La vista",9],["El tamaño real del cuarto",7],["Que haya escritorio",6],["Que haya luz natural",4]]},
+{"id":"hom-12","cat":"Reserva y dinero","dif":4,"difOrd":24,"q":"Un motivo para cancelar una reserva","a":[["Cambiaron los planes del viaje",26],["Encontró algo más barato",20],["Se enfermó alguien",16],["El anfitrión tardó en responder",12],["Leyó una mala reseña",9],["Le movieron el vuelo",7],["Ya no va la mascota",6],["Le cambiaron las fechas del evento",4]]},
+{"id":"hom-13","cat":"Reserva y dinero","dif":4,"difOrd":25,"q":"Un gasto sorpresa de todo viaje","a":[["El estacionamiento",27],["La propina que no calculaste",21],["El taxi del aeropuerto",16],["Comprar lo que olvidaste",12],["El cargo por mascota",9],["El desayuno «incluido» que no era",7],["El roaming o los datos",5],["Una multa de tránsito",3]]},
 {"id":"hom-14","cat":"Hospedaje","dif":2,"difOrd":10,"q":"Lo primero que revisa un huésped al llegar","a":[["El WiFi",24],["La cama",20],["El baño",16],["El aire acondicionado",14],["La vista",10],["Que la puerta cierre bien",7],["El agua caliente",5],["El refri",4]]},
 {"id":"hom-15","cat":"Hospedaje","dif":3,"difOrd":19,"q":"Algo que arruina una estancia","a":[["Ruido de vecinos",24],["WiFi lento",20],["Agua fría en la regadera",16],["Cama incómoda",14],["Check-in complicado",10],["Mal olor al entrar",7],["Que no haya papel de baño",5],["Luz que entra toda la noche",4]]},
-{"id":"hom-16","cat":"Hospedaje","dif":3,"difOrd":18,"q":"Lo que más se busca en un departamento amueblado","a":[["Cocina equipada",26],["Lavadora",22],["Buen WiFi para trabajar",18],["Estacionamiento",14],["Gimnasio o alberca",9],["Aire acondicionado",6],["Seguridad 24/7",5]]},
-{"id":"hom-17","cat":"Hospedaje","dif":1,"difOrd":7,"q":"El amenity que más presume un hospedaje","a":[["Alberca",30],["Gimnasio",24],["Terraza o roof",18],["Jacuzzi",13],["Cowork",9],["Asadores",6]]},
-{"id":"hom-18","cat":"Hospedaje","dif":2,"difOrd":13,"q":"¿Qué hace que un huésped deje 5 estrellas?","a":[["Limpieza impecable",28],["Respuesta rápida del anfitrión",22],["Check-in fácil",17],["Detalles de bienvenida",13],["Que todo funcione",9],["Buena ubicación",6],["Precio justo",5]]},
-{"id":"hom-19","cat":"Hospedaje","dif":4,"difOrd":26,"q":"Algo que hace que un huésped deje mala reseña","a":[["Que no se parezca a las fotos",28],["Suciedad",24],["Que no contesten los mensajes",17],["Cobros sorpresa",13],["Ruido en la noche",9],["Cama dura",5],["Que le nieguen el late check-out",4]]},
-{"id":"hom-20","cat":"Hospedaje","dif":4,"difOrd":27,"q":"¿Qué busca quien se queda un mes completo?","a":[["Descuento por estancia larga",30],["Lavadora",24],["Cocina completa",18],["Buen internet",13],["Limpieza semanal",9],["Que acepten a su mascota",6]]},
+{"id":"hom-16","cat":"Hospedaje","dif":3,"difOrd":18,"q":"Lo que más se busca en un departamento amueblado","a":[["Cocina equipada",24],["Lavadora",20],["Buen WiFi para trabajar",17],["Estacionamiento",13],["Gimnasio o alberca",10],["Aire acondicionado",7],["Seguridad 24/7",5],["Que acepten mascota",4]]},
+{"id":"hom-17","cat":"Hospedaje","dif":1,"difOrd":7,"q":"El amenity que más presume un hospedaje","a":[["Alberca",27],["Gimnasio",21],["Terraza o roof",16],["Jacuzzi",12],["Cowork",9],["Asadores",7],["Vista bonita",5],["Desayuno incluido",3]]},
+{"id":"hom-18","cat":"Hospedaje","dif":2,"difOrd":13,"q":"¿Qué hace que un huésped deje 5 estrellas?","a":[["Limpieza impecable",26],["Respuesta rápida del anfitrión",20],["Check-in fácil",16],["Detalles de bienvenida",12],["Que todo funcione",9],["Buena ubicación",7],["Precio justo",6],["Que huela rico al entrar",4]]},
+{"id":"hom-19","cat":"Hospedaje","dif":4,"difOrd":26,"q":"Algo que hace que un huésped deje mala reseña","a":[["Que no se parezca a las fotos",26],["Suciedad",22],["Que no contesten los mensajes",16],["Cobros sorpresa",12],["Ruido en la noche",9],["Cama dura",6],["Que le nieguen el late check-out",5],["Que no haya agua caliente",4]]},
+{"id":"hom-20","cat":"Hospedaje","dif":4,"difOrd":27,"q":"¿Qué busca quien se queda un mes completo?","a":[["Descuento por estancia larga",27],["Lavadora",21],["Cocina completa",16],["Buen internet",12],["Limpieza semanal",9],["Que acepten a su mascota",7],["Un escritorio cómodo",5],["Que no lo molesten con visitas",3]]},
 {"id":"hom-21","cat":"Viajes","dif":1,"difOrd":8,"q":"Un motivo para viajar a Querétaro","a":[["Trabajo",26],["Visitar familia",20],["Turismo",16],["Un evento o boda",12],["Estudiar",10],["Buscar casa para mudarse",7],["Una cita médica",5],["De paso a otro destino",4]]},
 {"id":"hom-22","cat":"Viajes","dif":1,"difOrd":5,"q":"Algo que nunca falta en la maleta de un viajero","a":[["Cargador",24],["Cepillo de dientes",20],["Ropa extra",16],["Medicinas",14],["Audífonos",10],["Una bolsa para ropa sucia",7],["Snacks para el camino",5],["Una chamarra «por si acaso»",4]]},
-{"id":"hom-23","cat":"Viajes","dif":2,"difOrd":11,"q":"Algo que todo viajero hace al llegar a una ciudad nueva","a":[["Buscar dónde comer",28],["Conectarse al WiFi",22],["Tomar fotos",17],["Dormir una siesta",13],["Salir a caminar",9],["Mandar ubicación a la familia",6],["Buscar un Oxxo",5]]},
+{"id":"hom-23","cat":"Viajes","dif":2,"difOrd":11,"q":"Algo que todo viajero hace al llegar a una ciudad nueva","a":[["Buscar dónde comer",26],["Conectarse al WiFi",20],["Tomar fotos",16],["Dormir una siesta",12],["Salir a caminar",10],["Mandar ubicación a la familia",7],["Buscar un Oxxo",5],["Preguntar qué hay cerca",4]]},
 {"id":"hom-ciudad-qro","cat":"Ciudad · Querétaro","city":"Querétaro","dif":2,"difOrd":12,"q":"¿Qué es lo que más quiere ver la gente cuando visita Querétaro?","a":[["El Centro Histórico",26],["Peña de Bernal",20],["Los Arcos",16],["Tequisquiapan",12],["La ruta del vino y queso",10],["El Cerro de las Campanas",7],["El Jardín Zenea",5],["Juriquilla",4]]},
 {"id":"hom-ciudad-mer","cat":"Ciudad · Mérida","city":"Mérida","dif":3,"difOrd":17,"q":"¿Qué es lo que más quiere ver la gente cuando visita Mérida?","a":[["Chichén Itzá",26],["Los cenotes",20],["El Centro Histórico y la Plaza Grande",16],["Paseo de Montejo",12],["Uxmal",10],["La playa de Progreso",7],["Comer cochinita y comida yucateca",5],["El Museo del Mundo Maya",4]]},
 {"id":"hom-ciudad-cdmx","cat":"Ciudad · Ciudad de México","city":"Ciudad de México","dif":1,"difOrd":6,"q":"¿Qué es lo que más quiere ver la gente cuando visita Ciudad de México?","a":[["El Zócalo",24],["Coyoacán y la Casa de Frida Kahlo",20],["Chapultepec y el Museo de Antropología",16],["El Ángel de la Independencia",12],["Xochimilco",10],["Bellas Artes",8],["Teotihuacán",6],["La Basílica de Guadalupe",4]]},
 {"id":"hom-ciudad-cun","cat":"Ciudad · Cancún","city":"Cancún","dif":1,"difOrd":2,"q":"¿Qué es lo que más quiere ver la gente cuando visita Cancún?","a":[["La playa y la Zona Hotelera",28],["Isla Mujeres",20],["Chichén Itzá",15],["Los cenotes",12],["Tulum",10],["Xcaret",7],["Cozumel",5],["La vida nocturna",3]]}
 ];
+/* Preguntas difíciles estilo concurso original (v2, 2026-12-18):
+   8 respuestas, suma 100. En Homirent salen en R3 y R7; en AppsMike
+   entran al banco general mixto. */
+var BANCO_ORIGINALES=[
+{"id":"orig-01","cat":"Original · Casa","dif":3,"q":"Algo que buscas en tu casa y nunca aparece donde lo dejaste","a":[["Las llaves",27],["El control de la tele",20],["Las tijeras",15],["Un cargador",12],["La cinta adhesiva",10],["Un calcetín",7],["El destapador",5],["Las pilas",4]]},
+{"id":"orig-02","cat":"Original · Social","dif":3,"q":"Una excusa para no ir a una fiesta","a":[["Estoy cansado",26],["Tengo trabajo mañana",20],["Me siento mal",16],["No tengo quién cuide a los niños",13],["Ya tenía otro compromiso",10],["Me queda muy lejos",7],["No conozco a nadie",5],["No tengo qué ponerme",3]]},
+{"id":"orig-03","cat":"Original · Familia","dif":4,"q":"Algo que tu mamá te decía de niño y ahora tú repites","a":[["Porque yo lo digo",25],["Cuando tengas tu casa…",20],["¿Y si tu amigo se avienta de un puente, tú también?",16],["No es no",13],["Te vas a quedar ciego de tanto ver tele",10],["Come, hay niños que no tienen",7],["Ahorita no, estoy ocupada",5],["Pregúntale a tu papá",4]]},
+{"id":"orig-04","cat":"Original · Casa","dif":3,"q":"Algo que se descompone justo cuando más lo necesitas","a":[["El coche",28],["El internet",20],["La lavadora",15],["El celular",12],["El boiler",10],["La impresora",7],["El refri",5],["El aire acondicionado",3]]},
+{"id":"orig-05","cat":"Original · Vida diaria","dif":4,"q":"Un lugar donde la gente se queda dormida sin querer","a":[["El sillón viendo tele",27],["El camión o el metro",20],["La oficina después de comer",15],["La sala de espera",12],["Una junta",10],["El cine",7],["La hamaca",5],["La misa",4]]},
+{"id":"orig-06","cat":"Original · Súper","dif":3,"q":"Algo que compras en el súper aunque no estaba en la lista","a":[["Un antojo o dulces",26],["Papas fritas",20],["Refresco",16],["Pan dulce",13],["Una oferta de 2x1",10],["Helado",7],["Chicles en la caja",5],["Una plantita",3]]},
+{"id":"orig-07","cat":"Original · Coche","dif":4,"q":"Una frase típica del mecánico","a":[["Es la computadora",24],["Hay que bajar el motor",20],["Eso va a tardar",16],["No es grave, pero…",13],["Mañana queda",11],["Es una pieza que hay que pedir",7],["Así son estos carros",5],["Mejor véndalo",4]]},
+{"id":"orig-08","cat":"Original · Vecinos","dif":3,"q":"Algo que hace un vecino molesto","a":[["Música a todo volumen",28],["Estacionarse en tu lugar",19],["Su perro ladra toda la noche",16],["Fiesta entre semana",12],["Taladrar el domingo temprano",10],["Dejar la basura afuera",7],["Pedir prestado y no devolver",5],["Barrer hacia tu puerta",3]]},
+{"id":"orig-09","cat":"Original · Vida diaria","dif":4,"q":"Algo que llevas en la bolsa o mochila «por si acaso»","a":[["Medicina para el dolor",25],["Un cargador",21],["Paraguas",15],["Curitas",13],["Una bolsa de plástico",10],["Chicles o mentas",7],["Una pluma",5],["Toallitas húmedas",4]]},
+{"id":"orig-10","cat":"Original · Trabajo","dif":3,"q":"Un motivo para llegar tarde al trabajo","a":[["El tráfico",30],["No sonó la alarma",18],["El camión no pasaba",15],["Un accidente en la avenida",12],["Se enfermó mi hijo",10],["El coche no arrancó",7],["La lluvia",5],["Me quedé sin gasolina",3]]},
+{"id":"orig-11","cat":"Original · Vida diaria","dif":4,"q":"Algo que la gente hace en el elevador","a":[["Ver el celular",29],["Mirar los números de piso",20],["Saludar sin ver a nadie",15],["Pegarse a la esquina",12],["Contener la respiración",9],["Apretar el botón que ya está apretado",7],["Fingir que no vio a alguien",5],["Tararear",3]]},
+{"id":"orig-12","cat":"Original · Pareja","dif":3,"q":"Algo que tu pareja hace y te saca de quicio","a":[["Dejar la toalla mojada en la cama",24],["No bajar la tapa del baño",20],["Roncar",17],["Llegar tarde siempre",13],["Ver el celular comiendo",11],["Dejar los platos en el fregadero",7],["Perder las llaves",5],["Comerse lo que guardaste",3]]},
+{"id":"orig-13","cat":"Original · Niños","dif":4,"q":"Algo que un niño esconde de sus papás","a":[["Dulces",27],["Una mala calificación",20],["Un juguete que rompió",16],["Dinero",12],["Un animalito",10],["La tablet o el celular",7],["Ropa sucia bajo la cama",5],["La comida que no le gustó",3]]},
+{"id":"orig-14","cat":"Original · Social","dif":4,"q":"Lo que contestas cuando te preguntan «¿cómo estás?» aunque no sea cierto","a":[["Bien, gracias",30],["Ahí, más o menos",19],["Todo tranquilo",15],["Cansado, pero bien",12],["Como siempre",10],["No me quejo",7],["Sobreviviendo",4],["Mejor que ayer",3]]},
+{"id":"orig-15","cat":"Original · Dinero","dif":3,"q":"Un gasto hormiga que te vacía la cartera","a":[["El café de la calle",26],["Antojos en la tienda",21],["Comida a domicilio por app",16],["Suscripciones que no usas",12],["Propinas",10],["Estacionamiento",7],["Dulces y chicles",5],["Recargas del celular",3]]},
+{"id":"orig-16","cat":"Original · Fiestas","dif":4,"q":"Algo que pasa en toda carne asada","a":[["Se acaba el hielo",25],["Alguien quema la carne",20],["Llega el que no fue invitado",16],["Se acaba la cerveza",13],["Alguien cuenta la misma anécdota",10],["Los niños terminan mojados",7],["Alguien se duerme en la silla",5],["Se pierde el destapador",4]]},
+{"id":"orig-17","cat":"Original · Celular","dif":3,"q":"Una razón para no contestar el teléfono","a":[["Es un número desconocido",29],["Es el banco o telemarketing",20],["Estoy ocupado",16],["Sé que me van a pedir algo",12],["Estoy manejando",9],["Es mi ex",7],["No quiero hablar con nadie",4],["Pensé que era spam",3]]},
+{"id":"orig-18","cat":"Original · Casa","dif":4,"q":"Algo que encuentras entre los cojines del sillón","a":[["Monedas",28],["El control de la tele",20],["Migajas o palomitas",16],["Un calcetín",12],["Juguetes pequeños",10],["Una pluma",7],["Cabello",4],["Una tarjeta",3]]},
+{"id":"orig-19","cat":"Original · Familia","dif":3,"q":"Algo que tu abuela guarda «por si sirve»","a":[["Bolsas de plástico",27],["Frascos de vidrio",20],["Botones",16],["La caja de galletas con hilos",13],["Papel de regalo usado",10],["Ligas",7],["Cables viejos",4],["Medicinas vencidas",3]]},
+{"id":"orig-20","cat":"Original · Salud","dif":3,"q":"Un pretexto para no hacer ejercicio","a":[["No tengo tiempo",28],["Estoy cansado",20],["Empiezo el lunes",16],["Me duele algo",12],["Está lloviendo o hace frío",10],["No tengo ropa de ejercicio",7],["El gimnasio está lleno",4],["Mejor camino mañana",3]]},
+{"id":"orig-21","cat":"Original · Súper","dif":4,"q":"Algo que siempre se te olvida comprar","a":[["Papel de baño",26],["Leche",20],["Huevos",16],["Jabón",13],["Pilas",10],["Café",7],["Servilletas",5],["Pasta de dientes",3]]},
+{"id":"orig-22","cat":"Original · Trabajo","dif":4,"q":"Una frase típica de una junta que pudo ser un correo","a":[["Como ya les había comentado",24],["Eso lo vemos offline",20],["Hay que darle seguimiento",17],["Esto es urgente, para ayer",13],["¿Me copias en el correo?",11],["Lo revisamos la próxima semana",7],["¿Alguien más quiere agregar algo?",5],["Quedamos así, entonces",3]]},
+{"id":"orig-23","cat":"Original · Mascotas","dif":3,"q":"Algo que hace un perro cuando llegas a casa","a":[["Mueve la cola",29],["Salta encima de ti",20],["Ladra",16],["Trae un juguete",12],["Se revuelca panza arriba",9],["Te sigue a todos lados",7],["Huele tus zapatos",4],["Se orina de la emoción",3]]},
+{"id":"orig-24","cat":"Original · Social","dif":4,"q":"Algo que la gente finge saber","a":[["De vinos",25],["De fútbol",20],["Cómo funciona su celular",16],["Inglés",13],["De política",10],["Cocinar",7],["De coches",5],["La letra de la canción",4]]}
+];
 var CIUDADES_HOMIRENT=["Querétaro","Mérida","Ciudad de México","Cancún"];
-var PRINCIPIOS_HOMIRENT=[["El huésped",30],["Ubicación",25],["Calidad",20],["Servicio",15],["Precio justo",10]];
+var PRINCIPIOS_HOMIRENT=[["El huésped",90],["Ubicación",75],["Calidad",60],["Servicio",45],["Precio justo",30]]; /* v2: x3, resta máx. 300 */
 var NIVEL_NOMBRE={1:"Fácil",2:"Media",3:"Difícil",4:"Muy difícil"};
 var GENERICAS=[
 "¿Quién es el más dormilón de la familia?",
@@ -693,9 +741,9 @@ function freshState(){
   var ed=urlEdition();
   return {screen:"setup", edition:ed, famA:"Equipo 1", famB:"Equipo 2",
     names:"Abuela, Tío Beto, Mamá, Papá, Fer, Sofi",
-    rounds:(ed==="homirent"?8:4), mode:(ed==="homirent"?"homirent":"mixto"),
+    rounds:(ed==="homirent"?8:6), mode:(ed==="homirent"?"homirent":"mixto"),
     scores:[0,0], roundIdx:0, questions:[], usedIds:{}, playedIds:{}, nextPickId:null,
-    control:null, buzzed:null, buzzName:null, armed:false, revealed:{}, suspense:{}, suspenseLast:null, bank:0, strikes:0, phase:"face",
+    control:null, buzzed:null, buzzName:null, armed:false, revealed:{}, suspense:{}, suspenseLast:null, bank:0, strikes:0, phase:"face", faceMiss:null, facePassed:false,
     lastWinner:null, fm:{qs:[],idx:0,answers:[],total:0,left:75,timer:null,team:null},
     bonus:{team:null,hits:{},done:false,penalty:0,champ:null,left:75,timer:null},
     prizeApp:null, email:"", sound:true};
@@ -718,6 +766,20 @@ function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
 function famName(i){return i===0?S.famA:S.famB;}
 function parseNames(){return S.names.split(/[,\n]/).map(function(x){return x.trim();}).filter(Boolean);}
 
+/* ===== Multiplicadores por ronda (v2) =====
+   6 rondas: x1 x1 x2 x2 x3 x3 · 8 rondas: x1 x1 x1 x2 x2 x3 x3 x3.
+   Fallback para totales viejos guardados (3/4/5): escalera clásica. */
+var MULT_TABLA={3:[1,1,3],4:[1,1,2,3],5:[1,1,2,2,3],6:[1,1,2,2,3,3],8:[1,1,1,2,2,3,3,3]};
+function multRonda(){
+  var t=MULT_TABLA[S.rounds];
+  if(t) return t[Math.min(Math.max(S.roundIdx,0),t.length-1)]||1;
+  return S.roundIdx>=S.rounds-1?3:(S.roundIdx>=S.rounds-3?2:1);
+}
+function multLabel(m){return m===3?"¡Puntos al triple! ×3":(m===2?"¡Puntos al doble! ×2":"Puntos sencillos");}
+function multBadgeHTML(){var m=multRonda();return ' <span class="multbadge m'+m+'">'+multLabel(m)+'</span>';}
+function ptsMult(p){return p*multRonda();}
+function tilesRowsStyle(q){return ' style="grid-template-rows:repeat('+Math.ceil(q.a.length/2)+',auto)"';}
+
 /* ===== Sonido (WebAudio, arranca con el primer toque) ===== */
 var AC=null;
 function beep(freq,dur,type,vol,when){
@@ -736,6 +798,7 @@ function beep(freq,dur,type,vol,when){
 function sndBuzz(){beep(880,.22,"square",.10);beep(1320,.3,"square",.08,.06);netSfx("buzz");}
 function sndReveal(){beep(660,.16,"triangle",.18);beep(990,.28,"triangle",.16,.09);netSfx("reveal");}
 function sndX(){beep(160,.4,"sawtooth",.16);beep(120,.45,"sawtooth",.14,.05);netSfx("x");}
+function sndUndo(){beep(520,.12,"triangle",.14);beep(780,.16,"triangle",.12,.07);netSfx("undo");}
 function sndWin(){[523,659,784,1046].forEach(function(f,i){beep(f,.4,"triangle",.18,i*.14);});netSfx("win");}
 document.getElementById("soundBtn").addEventListener("click",function(){
   S.sound=!S.sound;
@@ -765,7 +828,7 @@ function renderScorebar(){
    '<div class="scorebar">'+
     '<div class="team a'+(turn===0?" turn":"")+'"><span class="dot"></span><span class="nm">'+esc(S.famA)+'</span><span class="pts">'+S.scores[0]+'</span></div>'+
     '<div class="mid"><span class="rnd">'+(inRound?("Ronda "+(S.roundIdx+1)+" de "+S.rounds):(S.screen==="fm"||S.screen==="fmintro"?(isHomi()?"Bonus Homirent":"Premio rápido"):"Marcador"))+'</span>'+
-      (S.screen==="board"?'<span class="bank">'+S.bank+'</span><span class="banklab">en el banco</span>':'')+
+      ((S.screen==="board"||(S.screen==="face"&&S.bank>0))?'<span class="bank">'+S.bank+'</span><span class="banklab">en el banco</span>':'')+
     '</div>'+
     '<div class="team b'+(turn===1?" turn":"")+'"><span class="dot"></span><span class="nm">'+esc(S.famB)+'</span><span class="pts">'+S.scores[1]+'</span></div>'+
    '</div>';
@@ -780,12 +843,15 @@ function genericQuestion(text,names){
 }
 function bankById(id){
   for(var i=0;i<BANCO_HOMIRENT.length;i++) if(BANCO_HOMIRENT[i].id===id) return BANCO_HOMIRENT[i];
+  for(var j=0;j<BANCO_ORIGINALES.length;j++) if(BANCO_ORIGINALES[j].id===id) return BANCO_ORIGINALES[j];
   return null;
 }
-/* Homirent: 8 rondas; impares temáticas al azar, pares ciudades en orden
-   Querétaro -> Mérida -> Ciudad de México -> Cancún. Si el conductor eligió
-   la siguiente pregunta (nextPickId), esa manda en el primer hueco y el
-   intercalado se reanuda con la siguiente ciudad pendiente. */
+function esOriginal(q){return !!(q&&q.id&&q.id.indexOf("orig-")===0);}
+/* Homirent: 8 rondas; R1/R5 temáticas, R3/R7 difíciles originales (v2),
+   pares ciudades en orden Querétaro -> Mérida -> Ciudad de México -> Cancún.
+   Si el conductor eligió la siguiente pregunta (nextPickId), esa manda en el
+   primer hueco y el intercalado se reanuda sin repetir (ciudades/originales
+   pendientes siguen en su turno). */
 function computeSchedule(from){
   var kept=S.questions.slice(0,from);
   var keptIds={};
@@ -796,6 +862,9 @@ function computeSchedule(from){
   var thematic=shuffle(BANCO_HOMIRENT.filter(function(x){
     return !x.city&&!S.playedIds[x.id]&&!keptIds[x.id];
   }));
+  var originales=shuffle(BANCO_ORIGINALES.filter(function(x){
+    return !S.playedIds[x.id]&&!keptIds[x.id];
+  }));
   function take(list,q){
     var i=list.indexOf(q); if(i>=0) list.splice(i,1); return q;
   }
@@ -804,10 +873,13 @@ function computeSchedule(from){
     var pick=null;
     if(i===from&&S.nextPickId){
       var cand=bankById(S.nextPickId);
-      if(cand&&!S.playedIds[cand.id]&&!keptIds[cand.id]) pick=take(cand.city?cities:thematic,cand);
+      if(cand&&!S.playedIds[cand.id]&&!keptIds[cand.id])
+        pick=take(cand.city?cities:(esOriginal(cand)?originales:thematic),cand);
     }
     if(!pick&&i%2===1&&cities.length) pick=cities.shift();
+    if(!pick&&(i===2||i===6)&&originales.length) pick=originales.shift();
     if(!pick&&thematic.length) pick=thematic.shift();
+    if(!pick&&originales.length) pick=originales.shift();
     if(!pick&&cities.length) pick=cities.shift();
     if(pick) out[i]=pick;
   }
@@ -818,7 +890,7 @@ function computeSchedule(from){
 function buildQuestions(){
   var names=parseNames(), qs=[];
   var navPool=BANCO.filter(function(x){return x.id.indexOf("nav-")===0;});
-  var allPool=BANCO.slice();
+  var allPool=BANCO.concat(BANCO_ORIGINALES);
   if(isHomi()){
     S.rounds=8; S.mode="homirent";
     S.playedIds={}; S.nextPickId=null; S.questions=[];
@@ -845,9 +917,9 @@ function buildQuestions(){
 }
 function curQ(){return S.questions[S.roundIdx];}
 function srcLine(q){
-  return q.generic
-    ? "Plantilla «El más ___ de la familia» · orden por votos del equipo"
-    : (isHomi()?"Banco Homirent · ":"Banco editorial · ")+esc(q.cat)+" · puntos editoriales estimados";
+  if(q.generic) return "Plantilla «El más ___ de la familia» · orden por votos del equipo";
+  if(esOriginal(q)) return "Pregunta difícil estilo original · "+esc(q.cat)+" · puntos editoriales estimados";
+  return (isHomi()?"Banco Homirent · ":"Banco editorial · ")+esc(q.cat)+" · puntos editoriales estimados";
 }
 
 /* ===== Pantalla: crear partida ===== */
@@ -859,12 +931,14 @@ function screenSetup(){
     (homi
       ? '<p class="eyebrow">🏠 Homirent · Viajes y hospedaje</p>'+
         '<h2 class="big">Dos equipos.<br> Un solo tablero.</h2>'+
-        '<p class="lede">Preguntas de <b>viajes, hospedajes y huéspedes</b> con tableros de 6 a 8 respuestas, '+
-        'ciudades intercaladas y bonus final de principios. Cara a cara con pulsador, tres ✕ y el robo. '+
+        '<p class="lede">Preguntas de <b>viajes, hospedajes y huéspedes</b> y <b>difíciles estilo original</b>, '+
+        'tableros de 8 respuestas, ciudades intercaladas y bonus final de principios. '+
+        'Cara a cara con pulsador, tres ✕, el robo y <b>puntos al doble y al triple</b> en las rondas finales. '+
         '«<b>Lo bueno no tiene por qué ser caro</b>» · <a href="https://homirent.com/" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:800">homirent.com</a></p>'
       : '<p class="eyebrow">🎄 Concurso por equipos · En vivo</p>'+
         '<h2 class="big">Dos equipos.<br> Un solo tablero.</h2>'+
-        '<p class="lede">Cara a cara con pulsador, respuestas que se revelan, tres ✕ y el robo. '+
+        '<p class="lede">Cara a cara con pulsador, respuestas que se revelan, tres ✕ y el robo, '+
+        'con <b>puntos al doble y al triple</b> en las rondas finales. '+
         'Al final, <b>Premio rápido</b> y cada participante elige su app de <b>AppsMike</b>. '+
         'Ponlo en la TV o juega desde el celular: una persona conduce y toca las respuestas.</p>')+
     '<div class="field"><label class="f">Edición</label><div class="seg" id="segEdition">'+
@@ -880,14 +954,15 @@ function screenSetup(){
     '</div>'+
     (homi
       ? '<div class="field"><label class="f">Partida Homirent</label>'+
-        '<p class="note" style="font-size:15px"><b>8 rondas</b>: temáticas de viajes y hospedaje intercaladas con '+
-        'una ciudad por ronda par — <b>Querétaro, Mérida, Ciudad de México y Cancún</b> — y al final el '+
-        '<b>bonus de los principios de Homirent</b>, que resta si no se los saben.</p></div>'
+        '<p class="note" style="font-size:15px"><b>8 rondas</b>: temáticas de viajes y hospedaje, '+
+        '<b>preguntas difíciles estilo original</b> en las rondas 3 y 7 y una ciudad por ronda par — '+
+        '<b>Querétaro, Mérida, Ciudad de México y Cancún</b>. Puntos sencillos al inicio, '+
+        '<b>al doble</b> en las rondas 4 y 5 y <b>al triple</b> en las tres finales; al cierre, el '+
+        '<b>bonus de los principios de Homirent</b>, que resta hasta 300 si no se los saben.</p></div>'
       : '<div class="field"><label class="f">Rondas</label><div class="seg" id="segRounds">'+
-          segBtn("rounds",3,"3 rondas","Exprés · ~10 min")+
-          segBtn("rounds",4,"4 rondas","Clásica · ~15 min")+
-          segBtn("rounds",5,"5 rondas","Completa · ~20 min")+
-        '</div></div>'+
+          segBtn("rounds",6,"6 rondas","Clásica · ~25 min")+
+          segBtn("rounds",8,"8 rondas","Larga · ~35 min")+
+        '</div><p class="note" style="margin-top:8px">Puntos sencillos al inicio, <b>al doble</b> a mitad de partida y <b>al triple</b> en las rondas finales.</p></div>'+
         '<div class="field"><label class="f">Preguntas</label><div class="seg" id="segMode">'+
           segBtn("mode","mixto","Mixto","Navidad y celular")+
           segBtn("mode","navidad","Navidad","Solo espíritu navideño")+
@@ -912,7 +987,7 @@ function screenSetup(){
     var a=document.getElementById("famA"), b=document.getElementById("famB"), n=document.getElementById("names");
     if(a) S.famA=a.value; if(b) S.famB=b.value; if(n) S.names=n.value;
     S.mode=isHomi()?"homirent":"mixto";
-    S.rounds=isHomi()?8:4;
+    S.rounds=isHomi()?8:6;
     screenSetup();
   });
   if(!homi){ wireSeg("segRounds","rounds",true); wireSeg("segMode","mode",false); }
@@ -996,9 +1071,9 @@ function wireHostTools(){
 }
 function pickerList(){
   var cur=curQ();
-  return BANCO_HOMIRENT.filter(function(q){
+  return BANCO_HOMIRENT.concat(BANCO_ORIGINALES).filter(function(q){
     return !S.playedIds[q.id]&&(!cur||q.id!==cur.id);
-  }).sort(function(a,b){return a.difOrd-b.difOrd;});
+  }).sort(function(a,b){return (a.dif-b.dif)||((a.difOrd||50)-(b.difOrd||50));});
 }
 function openPicker(mode){
   var list=pickerList();
@@ -1044,7 +1119,7 @@ function applyPick(mode,q){
   S.questions[S.roundIdx]=q;
   S.playedIds[q.id]=true;
   if(S.nextPickId===q.id) S.nextPickId=null;
-  S.revealed={}; S.suspense={}; S.suspenseLast=null; S.bank=0; S.strikes=0;
+  S.revealed={}; S.suspense={}; S.suspenseLast=null; S.bank=0; S.strikes=0; S.faceMiss=null; S.facePassed=false;
   if(S.phase==="steal") S.phase="play";
   computeSchedule(S.roundIdx+1);
   beep(880,.14,"triangle",.14);
@@ -1053,10 +1128,18 @@ function applyPick(mode,q){
   scheduleBroadcast();
 }
 
-/* ===== Cara a cara ===== */
-function screenFace(armed){
-  S.screen="face"; S.buzzed=null; S.buzzName=null; S.armed=!!armed; S.control=null;
-  S.revealed={}; S.suspense={}; S.suspenseLast=null; S.bank=0; S.strikes=0; S.phase="face";
+/* ===== Cara a cara =====
+   v2: tras la pulsada el conductor toca la respuesta en su lista y se revela
+   en la pantalla grande de inmediato (banco += valor multiplicado); recién
+   entonces aparecen «Juega…» / «Cede…». Si no está, ✕ sin strike y puede
+   pasar el intento al otro equipo o asignar directo. */
+function screenFace(armed,keep){
+  S.screen="face"; S.armed=!!armed;
+  if(!keep){
+    S.buzzed=null; S.buzzName=null; S.control=null;
+    S.revealed={}; S.suspense={}; S.suspenseLast=null; S.bank=0; S.strikes=0;
+    S.phase="face"; S.faceMiss=null; S.facePassed=false;
+  }
   var cq=curQ();
   if(isHomi()&&cq&&cq.id){
     S.playedIds[cq.id]=true;
@@ -1066,7 +1149,7 @@ function screenFace(armed){
   var q=curQ();
   app.innerHTML=
   '<section class="card">'+
-    '<p class="eyebrow center">Ronda '+(S.roundIdx+1)+' de '+S.rounds+' · Cara a cara</p>'+
+    '<p class="eyebrow center">Ronda '+(S.roundIdx+1)+' de '+S.rounds+' · Cara a cara'+multBadgeHTML()+'</p>'+
     '<div class="faceq">'+
       (S.armed
         ? '<p class="qq">'+esc(q.q)+'</p><p class="src">'+srcLine(q)+'</p>'
@@ -1078,9 +1161,9 @@ function screenFace(armed){
           buzzerHTML(0)+buzzerHTML(1)+
         '</div><p class="buzzmsg" id="buzzMsg"></p><div id="buzzActions"></div>'
       : '<div class="row mt"><button class="btn btn-red" id="armBtn" type="button">🔔 Mostrar pregunta y armar pulsadores</button></div>')+
-    (NET.role==="host"
+    (NET.role==="host"&&S.buzzed===null
       ? '<div class="hostpreview"><p>👀 Solo tú, conductor — «'+esc(q.q)+'»</p><ol>'+
-        q.a.map(function(p){return '<li>'+esc(p[0])+' — <span class="hp">'+p[1]+'</span></li>';}).join("")+
+        q.a.map(function(p){return '<li>'+esc(p[0])+' — <span class="hp">'+ptsMult(p[1])+'</span></li>';}).join("")+
         '</ol></div>'
       : '')+
     hostToolsHTML()+
@@ -1088,17 +1171,16 @@ function screenFace(armed){
   wireHostTools();
   if(!S.armed){
     document.getElementById("armBtn").addEventListener("click",function(){
-      beep(520,.15,"triangle",.14); screenFace(true);
+      beep(520,.15,"triangle",.14); screenFace(true,true);
     });
   }else{
     document.getElementById("buzz0").addEventListener("click",function(){buzz(0);});
     document.getElementById("buzz1").addEventListener("click",function(){buzz(1);});
+    if(S.buzzed!==null) renderBuzzState();
   }
 }
 function renderFaceKeep(){
-  var armed=S.armed, buzzed=S.buzzed, buzzName=S.buzzName;
-  screenFace(armed);
-  if(buzzed!==null) buzz(buzzed,buzzName);
+  screenFace(S.armed,true);
 }
 function buzzerHTML(i){
   return '<button type="button" class="buzzer '+(i===0?"a":"b")+'" id="buzz'+i+'" aria-label="Pulsador de '+esc(famName(i))+'">'+
@@ -1110,23 +1192,103 @@ function buzz(i,name){
   if(S.screen!=="face"||!S.armed||S.buzzed!==null) return false;
   S.buzzed=i; S.buzzName=name||null; sndBuzz();
   if(navigator.vibrate) navigator.vibrate(60);
-  var mine=document.getElementById("buzz"+i), other=document.getElementById("buzz"+(1-i));
-  mine.classList.add("won"); other.disabled=true;
-  document.getElementById("buzzMsg").innerHTML=
-    '🔔 ¡<span class="'+(i===0?"a":"b")+'">'+esc(S.buzzName?S.buzzName+" ("+famName(i)+")":famName(i))+'</span> pulsa primero!';
-  document.getElementById("buzzActions").innerHTML=
-    '<p class="note center">Conductor: pregúntale su respuesta. Si está en el tablero, su equipo juega la ronda. '+
-    'Si no está, marca la ✕ en el tablero o cede el control.</p>'+
-    '<div class="row mt">'+
-      '<button class="btn btn-gold" id="playBtn" type="button">Juega '+esc(famName(i))+'</button>'+
-      '<button class="btn btn-ghost" id="cedeBtn" type="button">Cede el tablero a '+esc(famName(1-i))+'</button>'+
-      '<button class="btn btn-ghost" id="rebuzzBtn" type="button">↻ Repetir pulsada</button>'+
-    '</div>';
-  document.getElementById("playBtn").addEventListener("click",function(){beginBoard(i);});
-  document.getElementById("cedeBtn").addEventListener("click",function(){beginBoard(1-i);});
-  document.getElementById("rebuzzBtn").addEventListener("click",function(){screenFace(true);});
+  renderBuzzState();
   renderScorebar();
   return true;
+}
+/* Pinta el estado tras la pulsada: quién pulsó, lista tocable del conductor
+   y botones según haya revelada / ✕ de cara a cara. */
+function renderBuzzState(){
+  var i=S.buzzed;
+  if(i===null) return;
+  var mine=document.getElementById("buzz"+i), other=document.getElementById("buzz"+(1-i));
+  if(mine){mine.classList.add("won");}
+  if(other){other.disabled=true; other.classList.remove("won");}
+  if(mine) mine.disabled=false;
+  var msg=document.getElementById("buzzMsg");
+  if(msg) msg.innerHTML=
+    '🔔 ¡<span class="'+(i===0?"a":"b")+'">'+esc(S.buzzName?S.buzzName+" ("+famName(i)+")":famName(i))+'</span> '+
+    (S.facePassed?"tiene el intento!":"pulsa primero!");
+  var box=document.getElementById("buzzActions");
+  if(!box) return;
+  var q=curQ();
+  var revealedAny=anyRevealed();
+  var missed=S.faceMiss===i;
+  var answers="";
+  if(isConductor()){
+    answers='<p class="note center" style="margin-top:14px">👀 Solo tú, conductor — toca la respuesta que dijeron y se revela en la pantalla grande:</p>'+
+      '<div class="faceanswers">'+
+      q.a.map(function(pair,j){
+        var rev=!!S.revealed[j];
+        return '<button type="button" class="fa'+(rev?" revealed":"")+'" data-face="'+j+'" '+(rev?"disabled":"")+'>'+
+          '<span class="n">'+(j+1)+'</span><span class="ans">'+esc(pair[0])+(rev?" ✅":"")+'</span>'+
+          '<span class="p">'+ptsMult(pair[1])+'</span></button>';
+      }).join("")+'</div>';
+  }
+  var actions="";
+  if(revealedAny){
+    actions='<p class="note center">✅ Respuesta revelada · Banco: <b>'+S.bank+' puntos</b>. ¿Quién juega la ronda?</p>'+
+      '<div class="row mt">'+
+        '<button class="btn btn-gold" id="playBtn" type="button">Juega '+esc(famName(i))+'</button>'+
+        '<button class="btn btn-ghost" id="cedeBtn" type="button">Cede el tablero a '+esc(famName(1-i))+'</button>'+
+      '</div>';
+  }else if(missed){
+    actions='<p class="note center">✕ No estaba en el tablero (no cuenta como strike). '+
+      (S.facePassed?"Asigna el tablero para seguir.":"Puedes pasar el intento al otro equipo o asignar directo.")+'</p>'+
+      '<div class="row mt">'+
+        (S.facePassed?"":'<button class="btn btn-gold" id="passBtn" type="button">↪ Pasa el intento a '+esc(famName(1-i))+'</button>')+
+        '<button class="btn '+(S.facePassed?"btn-gold":"btn-ghost")+'" id="playBtn" type="button">Juega '+esc(famName(i))+'</button>'+
+        '<button class="btn btn-ghost" id="cedeBtn" type="button">Cede el tablero a '+esc(famName(1-i))+'</button>'+
+        '<button class="btn btn-ghost" id="rebuzzBtn" type="button">↻ Repetir pulsada</button>'+
+      '</div>';
+  }else{
+    actions='<p class="note center">Conductor: pregúntale su respuesta y tócala en la lista para revelarla. '+
+      'Si no está en el tablero, marca la ✕.</p>'+
+      '<div class="row mt">'+
+        '<button class="btn btn-red" id="faceMissBtn" type="button">✕ No está en el tablero</button>'+
+        '<button class="btn btn-ghost" id="rebuzzBtn" type="button">↻ Repetir pulsada</button>'+
+      '</div>';
+  }
+  box.innerHTML=answers+actions;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-face]:not([disabled])"),function(b){
+    b.addEventListener("click",function(){faceReveal(parseInt(b.dataset.face,10));});
+  });
+  var pb=document.getElementById("playBtn"), cb=document.getElementById("cedeBtn"),
+      rb=document.getElementById("rebuzzBtn"), mb=document.getElementById("faceMissBtn"),
+      ps=document.getElementById("passBtn");
+  if(pb) pb.addEventListener("click",function(){beginBoard(i);});
+  if(cb) cb.addEventListener("click",function(){beginBoard(1-i);});
+  if(rb) rb.addEventListener("click",function(){screenFace(true);});
+  if(mb) mb.addEventListener("click",faceMiss);
+  if(ps) ps.addEventListener("click",facePass);
+  /* el botón Cambiar esta pregunta se bloquea tras la primera revelada */
+  var pickChange=document.getElementById("pickChangeBtn");
+  if(pickChange&&revealedAny) pickChange.disabled=true;
+}
+function faceReveal(j){
+  if(S.screen!=="face"||S.buzzed===null||S.revealed[j]) return;
+  S.revealed[j]=true;
+  S.bank+=ptsMult(curQ().a[j][1]);
+  S.faceMiss=null;
+  sndReveal();
+  if(navigator.vibrate) navigator.vibrate(40);
+  renderBuzzState();
+  renderScorebar(); /* difunde a pantalla/pulsadores si es conductor */
+}
+function faceMiss(){
+  if(S.screen!=="face"||S.buzzed===null||anyRevealed()) return;
+  S.faceMiss=S.buzzed; /* NO suma strike */
+  flashX(); sndX();
+  if(navigator.vibrate) navigator.vibrate([40,40,40]);
+  renderBuzzState();
+  renderScorebar();
+}
+function facePass(){
+  if(S.screen!=="face"||S.buzzed===null||S.facePassed) return;
+  S.buzzed=1-S.buzzed; S.buzzName=null; S.faceMiss=null; S.facePassed=true;
+  beep(740,.12,"triangle",.12);
+  renderBuzzState();
+  renderScorebar();
 }
 document.addEventListener("keydown",function(e){
   if(S.screen!=="face"||!S.armed||S.buzzed!==null) return;
@@ -1138,6 +1300,8 @@ document.addEventListener("keydown",function(e){
 /* ===== Tablero de ronda ===== */
 function beginBoard(control){
   S.control=control; S.screen="board"; S.phase="play";
+  var q=curQ();
+  if(q&&q.a.every(function(_,j){return S.revealed[j];})){ endRound(control,false); return; }
   renderBoard();
 }
 function renderBoard(){
@@ -1152,14 +1316,14 @@ function renderBoard(){
       '<span class="n">'+(i+1)+'</span>'+
       '<span class="ans">'+((rev||hostView)?esc(pair[0]):"· · · · · ·")+'</span>'+
       (hostView?'<span class="oculta">oculta</span>':'')+
-      '<span class="p">'+((rev||hostView)?pair[1]:"")+'</span></button>';
+      '<span class="p">'+((rev||hostView)?ptsMult(pair[1]):"")+'</span></button>';
   }).join("");
   var strikes=[0,1,2].map(function(i){
     return '<span class="'+(i<S.strikes?"on":"")+'">✕</span>';}).join("");
   app.innerHTML=
   '<section class="card">'+
     '<div class="boardhead">'+
-      '<p class="eyebrow">Ronda '+(S.roundIdx+1)+' de '+S.rounds+'</p>'+
+      '<p class="eyebrow">Ronda '+(S.roundIdx+1)+' de '+S.rounds+multBadgeHTML()+'</p>'+
       '<p class="qq">'+esc(q.q)+'</p>'+
       '<p class="src">'+srcLine(q)+' · Banco: <b style="color:var(--gold2)">'+S.bank+' puntos</b></p>'+
       '<div class="strikes" aria-label="'+S.strikes+' de 3 equis">'+strikes+'</div>'+
@@ -1167,11 +1331,14 @@ function renderBoard(){
     (stealing
       ? '<p class="banner steal">🚨 ¡ROBO! '+esc(famName(turnTeam))+' tiene una sola respuesta para llevarse los '+S.bank+' puntos del banco.</p>'
       : '<p class="banner turn">🎤 Juega '+esc(famName(turnTeam))+' · Conductor: toca la respuesta que dijeron. Si no está en el tablero, marca ✕.</p>')+
-    '<div class="tiles'+(q.a.length>5?" many":"")+'">'+tiles+'</div>'+
+    '<div class="tiles board-tiles'+(q.a.length>5?" many":"")+'"'+tilesRowsStyle(q)+'>'+tiles+'</div>'+
     '<div class="row">'+
       (stealing
         ? '<button class="btn btn-red" id="stealFail" type="button">✕ No acertó el robo</button>'
         : '<button class="btn btn-red" id="xBtn" type="button">✕ Respuesta incorrecta</button>')+
+      (S.strikes>0
+        ? '<button class="btn btn-ghost" id="undoStrikeBtn" type="button">↩ Quitar ✕</button>'
+        : '')+
     '</div>'+
     hostToolsHTML()+
   '</section>';
@@ -1183,11 +1350,13 @@ function renderBoard(){
   if(xb) xb.addEventListener("click",addStrike);
   var sf=document.getElementById("stealFail");
   if(sf) sf.addEventListener("click",function(){flashX(); sndX(); endRound(S.control,false);});
+  var ub=document.getElementById("undoStrikeBtn");
+  if(ub) ub.addEventListener("click",removeStrike);
 }
 function reveal(i){
   if(S.revealed[i]) return;
   S.revealed[i]=true;
-  S.bank+=curQ().a[i][1];
+  S.bank+=ptsMult(curQ().a[i][1]);
   sndReveal();
   var all=curQ().a.every(function(_,j){return S.revealed[j];});
   if(S.phase==="steal"){ endRound(1-S.control,true); return; }
@@ -1195,10 +1364,22 @@ function reveal(i){
   renderBoard();
 }
 function addStrike(){
+  if(S.strikes>=3) return;
   S.strikes++; flashX(); sndX();
   if(navigator.vibrate) navigator.vibrate([40,40,40]);
   if(S.strikes>=3){ S.phase="steal"; }
+  renderScorebar(); /* difunde la ✕ de inmediato si es conductor */
   setTimeout(renderBoard,420);
+}
+/* v2: quitar un strike puesto por error; si ya entró el robo, regresa a
+   juego normal con el equipo que jugaba. Solo conductor. */
+function removeStrike(){
+  if(S.screen!=="board"||S.strikes<=0) return;
+  S.strikes--;
+  if(S.phase==="steal"&&S.strikes<3) S.phase="play";
+  sndUndo();
+  if(navigator.vibrate) navigator.vibrate(30);
+  renderBoard();
 }
 function flashX(){
   var f=document.getElementById("xflash");
@@ -1241,7 +1422,7 @@ function endRoundRender(){
     return '<div class="susp-row'+(shown?" done":"")+'">'+
       '<span class="n">'+(i+1)+'</span>'+
       '<span class="ans">'+(hit?"✅ ":shown?"👀 ":"")+esc(pair[0])+'</span>'+
-      '<span class="p">'+pair[1]+'</span>'+
+      '<span class="p">'+ptsMult(pair[1])+'</span>'+
       (shown?"":'<button type="button" class="btn btn-gold" data-susp="'+i+'">Revelar la '+(i+1)+'</button>')+
     '</div>';
   }).join("");
@@ -1323,7 +1504,7 @@ function screenBonusIntro(){
     '<p class="lede" style="margin-left:auto;margin-right:auto">'+
       (tie?"Empate en el marcador: defiende el equipo que ganó la última ronda. ":"")+
       '<b>¿Cuáles son los principios de Homirent?</b> Se los deberían saber: acertar <b>no suma</b>, '+
-      'pero cada principio que no acierten <b>resta</b> de su marcador (hasta −100). '+
+      'pero cada principio que no acierten <b>resta</b> de su marcador (hasta −300). '+
       'Si tras la resta quedan abajo del otro equipo, <b>pierden la partida</b>. En empate, gana quien defendía.</p>'+
     '<div class="tiles">'+bonusTilesHTML(true)+'</div>'+
     '<p class="note">Conductor: corre el reloj y toca cada principio conforme lo nombren, en cualquier orden. '+
@@ -1586,7 +1767,7 @@ function playAgain(){
   clearInterval(S.bonus&&S.bonus.timer);
   S=freshState();
   S.edition=keep.edition; S.famA=keep.famA; S.famB=keep.famB; S.names=keep.names;
-  S.rounds=keep.edition==="homirent"?8:keep.rounds; S.mode=keep.mode; S.sound=keep.sound;
+  S.rounds=keep.edition==="homirent"?8:(keep.rounds===8?8:6); S.mode=keep.mode; S.sound=keep.sound;
   screenSetup();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1815,14 +1996,14 @@ function goRoles(){
   var ed=S.edition;
   teardownNet(); NET.role=null; NET.code=null;
   S=freshState(); S.edition=ed; S.mode=(ed==="homirent"?"homirent":"mixto");
-  S.rounds=(ed==="homirent"?8:4);
+  S.rounds=(ed==="homirent"?8:6);
   closeOverlay(); screenRoles();
 }
 function goSolo(){
   var ed=S.edition;
   teardownNet(); NET.role="solo"; NET.code=null;
   S=freshState(); S.edition=ed; S.mode=(ed==="homirent"?"homirent":"mixto");
-  S.rounds=(ed==="homirent"?8:4);
+  S.rounds=(ed==="homirent"?8:6);
   closeOverlay(); applyEdition(); screenSetup(); updateNetbar();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -2079,6 +2260,7 @@ function playSfx(name){
   if(name==="buzz") sndBuzz();
   else if(name==="reveal") sndReveal();
   else if(name==="x") sndX();
+  else if(name==="undo") sndUndo();
   else if(name==="win") sndWin();
 }
 function numOr(v,d){var n=Number(v);return isFinite(n)?n:d;}
@@ -2092,7 +2274,7 @@ function sanitizeState(raw){
   base.famA=strOr(raw.famA,"Equipo 1")||"Equipo 1";
   base.famB=strOr(raw.famB,"Equipo 2")||"Equipo 2";
   base.names=strOr(raw.names,"");
-  base.rounds=Math.max(1,Math.min(9,Math.round(numOr(raw.rounds,4))));
+  base.rounds=Math.max(1,Math.min(9,Math.round(numOr(raw.rounds,6))));
   base.mode=strOr(raw.mode,"mixto");
   base.scores=[numOr(raw.scores&&raw.scores[0],0),numOr(raw.scores&&raw.scores[1],0)];
   base.roundIdx=Math.max(0,Math.round(numOr(raw.roundIdx,0)));
@@ -2119,6 +2301,8 @@ function sanitizeState(raw){
   base.bank=numOr(raw.bank,0);
   base.strikes=Math.max(0,Math.min(3,Math.round(numOr(raw.strikes,0))));
   base.phase=["face","play","steal"].indexOf(raw.phase)>=0?raw.phase:"face";
+  base.faceMiss=(raw.faceMiss===0||raw.faceMiss===1)?raw.faceMiss:null;
+  base.facePassed=!!raw.facePassed;
   base.lastWinner=(raw.lastWinner===0||raw.lastWinner===1)?raw.lastWinner:null;
   var fm=(raw.fm&&typeof raw.fm==="object")?raw.fm:{};
   base.fm={
@@ -2615,7 +2799,7 @@ function mirrorTiles(q){
     return '<div class="tile '+(rev?"revealed":"hidden-tile")+(just?" just":"")+'">'+
       '<span class="n">'+(i+1)+'</span>'+
       '<span class="ans">'+(rev?esc(pair[0]):"· · · · · ·")+'</span>'+
-      '<span class="p">'+(rev?pair[1]:"")+'</span></div>';
+      '<span class="p">'+(rev?ptsMult(pair[1]):"")+'</span></div>';
   }).join("");
 }
 function renderMirror(){
@@ -2629,7 +2813,7 @@ function renderMirror(){
     var buzzed=S.buzzed;
     app.innerHTML=
     '<section class="card">'+
-      '<p class="eyebrow center">Ronda '+(S.roundIdx+1)+' de '+S.rounds+' · Cara a cara</p>'+
+      '<p class="eyebrow center">Ronda '+(S.roundIdx+1)+' de '+S.rounds+' · Cara a cara'+multBadgeHTML()+'</p>'+
       '<div class="faceq">'+
         (S.armed
           ? '<p class="qq">'+esc(q.q)+'</p><p class="src">'+srcLine(q)+'</p>'
@@ -2645,8 +2829,13 @@ function renderMirror(){
       '</div>'+
       (buzzed!==null
         ? '<p class="buzzmsg">🔔 ¡<span class="'+(buzzed===0?"a":"b")+'">'+
-          esc(S.buzzName?S.buzzName+" ("+famName(buzzed)+")":famName(buzzed))+'</span> pulsa primero!</p>'
+          esc(S.buzzName?S.buzzName+" ("+famName(buzzed)+")":famName(buzzed))+'</span> '+
+          (S.facePassed?"tiene el intento!":"pulsa primero!")+'</p>'
         : '<p class="mirror-note">'+(S.armed?"Pulsadores armados 🔔":"El conductor mostrará la pregunta…")+'</p>')+
+      (anyRevealed()
+        ? '<p class="mirror-note">Banco: <b>'+S.bank+' puntos</b></p>'+
+          '<div class="tiles board-tiles'+(q.a.length>5?" many":"")+'"'+tilesRowsStyle(q)+'>'+mirrorTiles(q)+'</div>'
+        : '')+
     '</section>';
   }else if(S.screen==="board"&&q){
     var stealing=S.phase==="steal";
@@ -2656,7 +2845,7 @@ function renderMirror(){
     app.innerHTML=
     '<section class="card">'+
       '<div class="boardhead">'+
-        '<p class="eyebrow">Ronda '+(S.roundIdx+1)+' de '+S.rounds+'</p>'+
+        '<p class="eyebrow">Ronda '+(S.roundIdx+1)+' de '+S.rounds+multBadgeHTML()+'</p>'+
         '<p class="qq">'+esc(q.q)+'</p>'+
         '<p class="src">'+srcLine(q)+' · Banco: <b style="color:var(--gold2)">'+S.bank+' puntos</b></p>'+
         '<div class="strikes">'+strikes+'</div>'+
@@ -2664,7 +2853,7 @@ function renderMirror(){
       (stealing
         ? '<p class="banner steal">🚨 ¡ROBO! '+esc(famName(turnTeam))+' tiene una sola respuesta para llevarse los '+S.bank+' puntos del banco.</p>'
         : '<p class="banner turn">🎤 Juega '+esc(famName(turnTeam))+'</p>')+
-      '<div class="tiles'+(q.a.length>5?" many":"")+'">'+mirrorTiles(q)+'</div>'+
+      '<div class="tiles board-tiles'+(q.a.length>5?" many":"")+'"'+tilesRowsStyle(q)+'>'+mirrorTiles(q)+'</div>'+
     '</section>';
   }else if(S.screen==="roundend"&&q){
     var winner=S.lastWinner==null?0:S.lastWinner;
@@ -2673,7 +2862,7 @@ function renderMirror(){
     '<section class="card center">'+
       '<p class="eyebrow">Fin de la ronda '+(S.roundIdx+1)+' · '+esc(q.q)+'</p>'+
       '<h2 class="big">¡'+esc(famName(winner))+' se lleva '+S.bank+' puntos!</h2>'+
-      '<div class="tiles'+(q.a.length>5?" many":"")+'" style="text-align:left">'+mirrorTiles(q)+'</div>'+
+      '<div class="tiles board-tiles'+(q.a.length>5?" many":"")+'" style="text-align:left;grid-template-rows:repeat('+Math.ceil(q.a.length/2)+',auto)">'+mirrorTiles(q)+'</div>'+
       '<p class="mirror-note">'+(pendingMirror
         ? "🤫 Quedan "+pendingMirror+" por revelar… el conductor hace suspenso 📱"
         : "Tablero completo ✅ · El conductor sigue desde su teléfono 📱")+'</p>'+
@@ -2684,7 +2873,7 @@ function renderMirror(){
       '<p class="eyebrow">🏠 Bonus Homirent · Los principios</p>'+
       '<h2 class="big">¡'+esc(famName(S.bonus.team==null?0:S.bonus.team))+' defiende su ventaja!</h2>'+
       '<p class="lede" style="margin-left:auto;margin-right:auto"><b>¿Cuáles son los principios de Homirent?</b> '+
-      'Acertar no suma; cada principio que no acierten <b>resta</b> de su marcador.</p>'+
+      'Acertar no suma; cada principio que no acierten <b>resta</b> de su marcador (hasta −300).</p>'+
       '<div class="tiles">'+bonusTilesHTML(true)+'</div>'+
       '<p class="mirror-note">Prepárense… el conductor arranca el reloj 📱</p>'+
     '</section>';
