@@ -22,7 +22,7 @@
 
   Sin cuenta y sin conectar tu banca. Tus datos financieros se guardan y procesan en tu iPhone y no se suben a servidores de AppsMike. Solo sale la información que tú decidas exportar o enviar como feedback. Solo iPhone (iOS 17+), México. Ya disponible en el App Store desde el 20 de diciembre de 2026: https://apps.apple.com/mx/app/id6846279252 (gratis, con compras dentro de la app).
 
-  Precios (MXN): Gratis, 1 tarjeta con recordatorios. Pro $69 al mes con compromiso de 12 meses ($828 en total); $799 al año con 30 días de prueba (solo en el plan anual); $99 al mes sin compromiso; Lifetime $1,699 en un pago.
+  Precios (MXN): Gratis, 1 tarjeta con recordatorios. Pro $69 al mes con compromiso de 12 meses ($828 en total); $799 al año con el primer mes gratis; $99 al mes sin compromiso con 7 días gratis para usuarios nuevos/elegibles (luego $99/mes, cancela cuando quieras); una sola prueba introductoria por persona en el grupo; Lifetime $1,699 en un pago.
 
   No presta dinero, no lo mueve, no paga automáticamente ni da asesoría financiera. La lectura de PDF está probada con estados de Banorte e Invex; otros formatos usan un lector genérico que se debe revisar.
 
