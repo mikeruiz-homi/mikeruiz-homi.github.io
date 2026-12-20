@@ -76,7 +76,7 @@
 
   Precio (MXN): gratis la primera lección y 5 fechas al día; método completo con desbloqueo único de $99.
 
-  Sin cuenta; el progreso vive en el iPhone y solo sale lo que compartes o envías como opinión opcional. En proceso de publicación en Apple al 15 de diciembre de 2026: aún no está en el App Store.
+  Sin cuenta; el progreso vive en el iPhone y solo sale lo que compartes o envías como opinión opcional.
 
   - [Privacidad de MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/privacidad/)
   - [Términos de uso de MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/terminos/)
@@ -105,7 +105,7 @@
 
   Precio (MXN): Gratis, 1 revisión de hasta 30 cuadros y PDF de hasta 10 correcciones con marca. Desbloqueo completo, $299 en un solo pago: sin topes, ZIP, Markdown, texto, prompt para Claude, notas de voz y un atajo de Siri.
 
-  Sin cuenta y sin nube. No tiene widgets. En proceso de publicación en Apple al 15 de diciembre de 2026: aún no está en el App Store.
+  Sin cuenta y sin nube. No tiene widgets.
 
   Guías: [sacar cuadros](https://apps.mikeruiz.com.mx/mikeframes/sacar-cuadros/), [anotar y versiones](https://apps.mikeruiz.com.mx/mikeframes/anotar-y-versiones/), [exportar](https://apps.mikeruiz.com.mx/mikeframes/exportar/), [precios](https://apps.mikeruiz.com.mx/mikeframes/precios/) y [preguntas](https://apps.mikeruiz.com.mx/mikeframes/preguntas/). Herramienta en el navegador: [calculadora de cuadros y almacenamiento](https://apps.mikeruiz.com.mx/mikeframes/calculadora/).
 
