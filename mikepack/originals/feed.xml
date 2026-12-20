@@ -6,7 +6,7 @@
     <description>Síntesis accionable diaria de tecnología, productividad, finanzas personales y familia: un tema claro en pocos minutos, con capítulos y transcript. Presentado por las apps de AppsMike.</description>
     <language>es-MX</language>
     <copyright>© 2026 AppsMike · Mike Ruiz</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 09:40:00 -0600</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 09:49:59 -0600</lastBuildDate>
     <atom:link href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/feed.xml" rel="self" type="application/rss+xml" />
     <podcast:guid>e7b49b6c-9c1e-5a8b-8f2d-4c8e2a1b6d90</podcast:guid>
     <podcast:locked owner="soporte@mikeruiz.com.mx">yes</podcast:locked>
@@ -22,6 +22,28 @@
       <itunes:category text="Entrepreneurship" />
     </itunes:category>
     <itunes:category text="Technology" />
+    <item>
+      <title>Radar: 5 trucos de la semana</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos-semana-1/</link>
+      <guid isPermaLink="false">mikepack-original:radar-5-trucos-semana-1</guid>
+      <pubDate>Sat, 19 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Cinco trucos accionables de la Semana 1 de MikePack Originals y recopilatorio de la semana: primera línea, semáforo de decisiones, mensualidades en una línea, idioma jugando y gusta o se paga.
+
+Radar · Semana 1 · presentado por MikePack
+
+Conoce MikePack: https://go.mikeruiz.com.mx/go/mikepack?ep=radar-5-trucos-semana-1
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos-semana-1/
+
+Descargar pack ZIP para MikePack: https://go.mikeruiz.com.mx/pack/radar-5-trucos-semana-1</description>
+      <enclosure url="https://go.mikeruiz.com.mx/audio/radar-5-trucos-semana-1.mp3" length="4488237" type="audio/mpeg" />
+      <itunes:duration>280</itunes:duration>
+      <itunes:episode>19</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos-semana-1.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos-semana-1.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos-semana-1.vtt" type="text/vtt" language="es" />
+    </item>
     <item>
       <title>Idiomas jugando: que aprenda sin sentir que es clase</title>
       <link>https://apps.mikeruiz.com.mx/mikepack/originals/idiomas-jugando/</link>
