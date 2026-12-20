@@ -8,7 +8,7 @@
 
 - [EKA](https://apps.mikeruiz.com.mx/eka/): juego de cartas para iPhone y iPad para niñas y niños de 3 a 8 años; en cada par de cartas hay exactamente un personaje repetido. 7 juegos originales y, desde la versión 1.1.0 (20 de diciembre de 2026), 7 juegos clásicos nuevos (Dominó, Lotería y Bingo, Serpientes y Escaleras, La Pesca, Conecta 4, ¿Quiénes estaban? y La fila de Eka) en los 5 universos, con onboarding asistido interactivo, modo asistivo que solo ilumina lo correcto y Modo Juntos cooperativo; 5 mundos (Animales, Profesiones, Países, Estados de México, Verbos), 5 idiomas (es, en, pt-BR, fr, ru), todo en voz alta; iOS/iPadOS 16 o posterior.
 
-  Precio: descarga gratis, prueba de 7 días con todo abierto en $0 sin cobro automático al vencer; desbloqueo único «EKA Completa» de $299 MXN, sin suscripción, con Family Sharing. Quien ya tenía EKA conserva todo sin pagar de nuevo. Precio confirmado el 20 de diciembre de 2026. Ya disponible en el App Store: https://apps.apple.com/mx/app/id6845751804
+  Precio: descarga gratis, prueba de 7 días con todo abierto en $0 sin cobro automático al vencer (al terminar queda bloqueada hasta que un adulto la desbloquee; el progreso se conserva); desbloqueo único «EKA Completa» de $299 MXN, sin suscripción, con Family Sharing. Quien ya tenía EKA conserva todo sin pagar de nuevo. Precio confirmado el 20 de diciembre de 2026. Ya disponible en el App Store: https://apps.apple.com/mx/app/id6845751804
 
   Qué no hace: no se conecta a internet, no tiene cuenta, anuncios ni analítica, no recoge datos; sin Android ni Atajos de Siri.
 
