@@ -6,7 +6,17 @@
     "activo": true,
     "meses": 3
   },
-  "tiendas": [],
+  "tiendas": [
+    {
+      "id": "prueba2026",
+      "nombre": "Tienda de prueba",
+      "codigo": "PRUEBA2026",
+      "whatsapp": "4420000001",
+      "direccion": "Prueba",
+      "domicilio": true,
+      "cuotaCentavos": 0
+    }
+  ],
   "productos": [
     {
       "id": "cordero-3",
