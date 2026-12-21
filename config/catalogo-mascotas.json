@@ -1,0 +1,57 @@
+{
+  "schema": 2,
+  "actualizado": "2026-12-20",
+  "fuente": "Catálogo inicial de la app",
+  "canje": {
+    "activo": true,
+    "meses": 3
+  },
+  "tiendas": [],
+  "productos": [
+    {
+      "id": "cordero-3",
+      "marca": "Croquetas de cordero",
+      "presentacion": "3 kg",
+      "kilos": 3,
+      "especie": "perro",
+      "referenciaCentavos": 38000,
+      "precios": []
+    },
+    {
+      "id": "cordero-8",
+      "marca": "Croquetas de cordero",
+      "presentacion": "8 kg",
+      "kilos": 8,
+      "especie": "perro",
+      "referenciaCentavos": 88000,
+      "precios": []
+    },
+    {
+      "id": "perro-adulto-10",
+      "marca": "Croquetas para perro adulto",
+      "presentacion": "10 kg",
+      "kilos": 10,
+      "especie": "perro",
+      "referenciaCentavos": 95000,
+      "precios": []
+    },
+    {
+      "id": "gato-adulto-4",
+      "marca": "Croquetas para gato adulto",
+      "presentacion": "4 kg",
+      "kilos": 4,
+      "especie": "gato",
+      "referenciaCentavos": 52000,
+      "precios": []
+    },
+    {
+      "id": "gato-salmon-1",
+      "marca": "Croquetas de salmón para gato",
+      "presentacion": "1.5 kg",
+      "kilos": 1.5,
+      "especie": "gato",
+      "referenciaCentavos": 25000,
+      "precios": []
+    }
+  ]
+}
