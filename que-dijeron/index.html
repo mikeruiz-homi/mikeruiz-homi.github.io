@@ -462,6 +462,39 @@ body.homirent .hosttools{border-color:rgba(255,90,95,.55)}
   .pickitem .pq{flex:1 1 100%;order:3;font-size:16.5px}
   .pickitem .meta{margin-left:auto}
 }
+/* v3: preguntas propias del conductor (solo edición general) */
+.minebox{margin:0 0 18px;background:rgba(7,26,20,.5);border:1.5px dashed rgba(163,230,53,.55);
+  border-radius:18px;padding:16px}
+.minebox .note{margin:6px 0 12px}
+.minelist{display:grid;gap:8px;margin:0 0 12px}
+.mineitem{display:flex;align-items:center;gap:10px;background:rgba(7,26,20,.6);
+  border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;text-align:left}
+.mineitem .mq{flex:1;overflow-wrap:anywhere}
+.mineitem .dif{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:999px;padding:4px 10px;background:rgba(163,230,53,.16);color:var(--lime)}
+.mineitem .dif.d2{background:rgba(242,193,78,.18);color:var(--gold2)}
+.mineitem .dif.d3{background:rgba(255,140,66,.2);color:#ffb27a}
+.mineitem .dif.d4{background:rgba(226,72,61,.25);color:#ff9a8e}
+.mineitem .mini{flex:none;min-height:42px;border-radius:12px;padding:8px 12px;font-weight:800;
+  background:rgba(255,246,227,.09);color:var(--cream);border:1.5px solid var(--line)}
+.mineitem .mini.danger{border-color:rgba(255,107,94,.65);color:#ffb3ab}
+.mineempty{color:var(--mut);font-weight:600;margin:0 0 12px}
+.pickitem .mine{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:999px;padding:4px 10px;background:rgba(163,230,53,.22);color:var(--lime);
+  border:1.5px solid rgba(163,230,53,.6)}
+.cqanswers{display:grid;gap:8px;margin:8px 0 4px}
+.cqrow{display:grid;grid-template-columns:34px 1fr 78px;gap:8px;align-items:center}
+.cqrow .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(242,193,78,.18);color:var(--gold2);font-family:"Bricolage Grotesque",sans-serif;font-weight:800}
+.cqrow input{padding:12px 14px;font-size:16px}
+.cqrow input[type=number]{text-align:center;padding:12px 6px}
+input[type=number]{width:100%;background:rgba(7,26,20,.65);color:var(--cream);
+  border:1.5px solid var(--line);border-radius:14px;font:inherit;font-weight:700}
+.cqsum{border-radius:14px;padding:12px 16px;font-weight:800;text-align:center;margin:14px 0 0;
+  background:rgba(226,72,61,.16);border:1.5px solid rgba(255,107,94,.6);color:#ffd9d4}
+.cqsum.ok{background:rgba(163,230,53,.14);border-color:rgba(163,230,53,.6);color:#dcf7ae}
+.cqseg button{min-width:0;padding:11px 6px;font-size:14.5px}
+.cqseg button small{font-size:11.5px}
 /* burbujas de filtro por dificultad (selector del conductor) */
 .pickbubbles{position:sticky;top:-26px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;
   justify-content:center;margin:16px -6px 2px;padding:12px 6px 10px;
@@ -652,24 +685,24 @@ html:fullscreen .card.face-compact .tiles.many .tile{min-height:clamp(48px,7vh,7
 "use strict";
 /* ===== Banco editorial semilla (tal cual) + plantillas genéricas ===== */
 var BANCO=[
-{id:"nav-01",cat:"Navidad",q:"Algo que nunca falta en una cena de Navidad mexicana",a:[["Tamales",26],["Ponche",20],["Romeritos",14],["Bacalao",11],["Ensalada de manzana",9],["Pavo",8],["Buñuelos",7],["Pozole",5]]},
-{id:"nav-02",cat:"Navidad",q:"El regalo que nadie quiere en el intercambio",a:[["Calcetines",27],["Una taza",20],["Perfume",15],["Una agenda",12],["Chocolates",10],["Una bufanda",7],["Una corbata",5],["Un llavero",4]]},
-{id:"nav-03",cat:"Familia",q:"Frase típica de mamá en Navidad",a:[["No comas tanto, falta la cena",24],["Ponte suéter",20],["Ayúdame a poner la mesa",16],["Ya van a llegar tus tíos",13],["No te duermas antes de las 12",11],["Guarda eso para mañana",7],["¿Ya saludaste a tu tía?",5],["No te vayas a ensuciar",4]]},
-{id:"nav-04",cat:"Navidad",q:"Algo que haces el 24 de diciembre sí o sí",a:[["Cenar en familia",30],["Abrazar a todos",19],["Abrir regalos",17],["Tomar ponche",11],["Tomar fotos",9],["Esperar las 12",7],["Mandar mensajes de felicitación",4],["Ir a misa de gallo",3]]},
-{id:"nav-05",cat:"Familia",q:"Un lugar donde esconder los regalos de Navidad",a:[["El clóset",30],["Debajo de la cama",20],["El coche",16],["La casa de la abuela",12],["El cuarto de lavado",9],["La cajuela",6],["Atrás del sillón",4],["La oficina",3]]},
-{id:"nav-06",cat:"Navidad",q:"Un villancico que todos se saben",a:[["Los peces en el río",27],["Campana sobre campana",21],["Noche de paz",18],["El burrito sabanero",14],["Arre borriquito",10],["Blanca Navidad",5],["El niño del tambor",3],["Los pastores a Belén",2]]},
-{id:"nav-07",cat:"Navidad",q:"Algo que se acaba primero en la posada",a:[["El ponche",25],["Los tamales",21],["Los dulces de la piñata",18],["Las velitas",14],["El aguinaldo",10],["El café de olla",6],["Los buñuelos",4],["Las sillas",2]]},
-{id:"nav-08",cat:"Familia",q:"Una excusa para llegar tarde a la cena",a:[["Había tráfico",30],["No encontraba qué ponerme",18],["Se me hizo tarde en el trabajo",16],["No había dónde estacionar",14],["Me quedé dormido",9],["Se me olvidó un regalo",6],["La fila del súper",4],["Perdí las llaves",3]]},
-{id:"tec-01",cat:"Celular",q:"Algo que siempre pierdes en tu celular",a:[["Una foto",25],["Una captura de pantalla",20],["Un contacto",16],["Una nota de voz",13],["Una contraseña",10],["Un archivo",7],["Un meme guardado",5],["El código del WiFi",4]]},
-{id:"tec-02",cat:"Dinero",q:"El gasto que más se dispara en diciembre",a:[["Regalos",30],["La cena",20],["Viajes",16],["Ropa",13],["Posadas",10],["La tarjeta de crédito",5],["Los intercambios",4],["La foto con Santa",2]]},
-{id:"tec-03",cat:"Celular",q:"Algo que grabas en video en familia",a:[["El cumpleaños",27],["La piñata",21],["El brindis",16],["A los niños jugando",14],["El baile",10],["Abrir los regalos",6],["A la mascota",4],["El atardecer",2]]},
-{id:"tec-04",cat:"Familia",q:"Una fecha que siempre se te olvida",a:[["Un cumpleaños",30],["El aniversario",22],["La fecha de corte de la tarjeta",18],["Una cita",16],["Renovar la licencia",6],["La junta del trabajo",4],["Regar las plantas",3],["El pago del predial",1]]},
-{id:"tec-05",cat:"Celular",q:"Algo que copias y pegas todo el tiempo",a:[["Una dirección",24],["Un número de cuenta",20],["Un enlace",18],["Un mensaje ya hecho",16],["Una contraseña",12],["La CLABE",5],["Un emoji",3],["El código de verificación",2]]},
-{id:"tec-06",cat:"Contenido",q:"Un video largo que quieres resumido",a:[["Un tutorial",29],["Una conferencia",21],["Un podcast en video",18],["Una clase",14],["Una entrevista",10],["Una receta",4],["El resumen del partido",3],["Un discurso",1]]},
-{id:"tec-07",cat:"Celular",q:"Lo primero que preguntas al llegar a una casa",a:[["La clave del WiFi",36],["Dónde está el baño",22],["Si hay café",16],["Dónde estacionar",12],["La clave del portón",6],["Si hay agua caliente",4],["Dónde dejo mis cosas",3],["¿A qué hora nos vamos?",1]]},
-{id:"fam-01",cat:"Familia",q:"Algo que hace el tío en todas las fiestas",a:[["Cuenta el mismo chiste",24],["Pide otra canción",19],["Se queda dormido",17],["Toma fotos a todos",15],["Pregunta por la novia o el novio",12],["Repite la misma anécdota",6],["Pide que le sirvan más",4],["Se va sin despedirse",3]]},
-{id:"fam-02",cat:"Familia",q:"Algo que la abuela siempre te ofrece",a:[["Comida",34],["Un cafecito",19],["Dinero a escondidas",16],["Un dulce",11],["Un suéter",8],["Fruta para el camino",6],["Una bendición",4],["Un consejo",2]]},
-{id:"fam-03",cat:"Familia",q:"El tema que siempre sale en la sobremesa",a:[["Anécdotas de antes",27],["Fútbol",20],["Política",16],["Quién se va a casar",13],["El trabajo",11],["El precio de todo",6],["La salud",4],["Los nietos",3]]}
+{id:"nav-01",dif:1,cat:"Navidad",q:"Algo que nunca falta en una cena de Navidad mexicana",a:[["Tamales",26],["Ponche",20],["Romeritos",14],["Bacalao",11],["Ensalada de manzana",9],["Pavo",8],["Buñuelos",7],["Pozole",5]]},
+{id:"nav-02",dif:1,cat:"Navidad",q:"El regalo que nadie quiere en el intercambio",a:[["Calcetines",27],["Una taza",20],["Perfume",15],["Una agenda",12],["Chocolates",10],["Una bufanda",7],["Una corbata",5],["Un llavero",4]]},
+{id:"nav-03",dif:2,cat:"Familia",q:"Frase típica de mamá en Navidad",a:[["No comas tanto, falta la cena",24],["Ponte suéter",20],["Ayúdame a poner la mesa",16],["Ya van a llegar tus tíos",13],["No te duermas antes de las 12",11],["Guarda eso para mañana",7],["¿Ya saludaste a tu tía?",5],["No te vayas a ensuciar",4]]},
+{id:"nav-04",dif:1,cat:"Navidad",q:"Algo que haces el 24 de diciembre sí o sí",a:[["Cenar en familia",30],["Abrazar a todos",19],["Abrir regalos",17],["Tomar ponche",11],["Tomar fotos",9],["Esperar las 12",7],["Mandar mensajes de felicitación",4],["Ir a misa de gallo",3]]},
+{id:"nav-05",dif:2,cat:"Familia",q:"Un lugar donde esconder los regalos de Navidad",a:[["El clóset",30],["Debajo de la cama",20],["El coche",16],["La casa de la abuela",12],["El cuarto de lavado",9],["La cajuela",6],["Atrás del sillón",4],["La oficina",3]]},
+{id:"nav-06",dif:2,cat:"Navidad",q:"Un villancico que todos se saben",a:[["Los peces en el río",27],["Campana sobre campana",21],["Noche de paz",18],["El burrito sabanero",14],["Arre borriquito",10],["Blanca Navidad",5],["El niño del tambor",3],["Los pastores a Belén",2]]},
+{id:"nav-07",dif:1,cat:"Navidad",q:"Algo que se acaba primero en la posada",a:[["El ponche",25],["Los tamales",21],["Los dulces de la piñata",18],["Las velitas",14],["El aguinaldo",10],["El café de olla",6],["Los buñuelos",4],["Las sillas",2]]},
+{id:"nav-08",dif:2,cat:"Familia",q:"Una excusa para llegar tarde a la cena",a:[["Había tráfico",30],["No encontraba qué ponerme",18],["Se me hizo tarde en el trabajo",16],["No había dónde estacionar",14],["Me quedé dormido",9],["Se me olvidó un regalo",6],["La fila del súper",4],["Perdí las llaves",3]]},
+{id:"tec-01",dif:2,cat:"Celular",q:"Algo que siempre pierdes en tu celular",a:[["Una foto",25],["Una captura de pantalla",20],["Un contacto",16],["Una nota de voz",13],["Una contraseña",10],["Un archivo",7],["Un meme guardado",5],["El código del WiFi",4]]},
+{id:"tec-02",dif:2,cat:"Dinero",q:"El gasto que más se dispara en diciembre",a:[["Regalos",30],["La cena",20],["Viajes",16],["Ropa",13],["Posadas",10],["La tarjeta de crédito",5],["Los intercambios",4],["La foto con Santa",2]]},
+{id:"tec-03",dif:3,cat:"Celular",q:"Algo que grabas en video en familia",a:[["El cumpleaños",27],["La piñata",21],["El brindis",16],["A los niños jugando",14],["El baile",10],["Abrir los regalos",6],["A la mascota",4],["El atardecer",2]]},
+{id:"tec-04",dif:2,cat:"Familia",q:"Una fecha que siempre se te olvida",a:[["Un cumpleaños",30],["El aniversario",22],["La fecha de corte de la tarjeta",18],["Una cita",16],["Renovar la licencia",6],["La junta del trabajo",4],["Regar las plantas",3],["El pago del predial",1]]},
+{id:"tec-05",dif:3,cat:"Celular",q:"Algo que copias y pegas todo el tiempo",a:[["Una dirección",24],["Un número de cuenta",20],["Un enlace",18],["Un mensaje ya hecho",16],["Una contraseña",12],["La CLABE",5],["Un emoji",3],["El código de verificación",2]]},
+{id:"tec-06",dif:3,cat:"Contenido",q:"Un video largo que quieres resumido",a:[["Un tutorial",29],["Una conferencia",21],["Un podcast en video",18],["Una clase",14],["Una entrevista",10],["Una receta",4],["El resumen del partido",3],["Un discurso",1]]},
+{id:"tec-07",dif:1,cat:"Celular",q:"Lo primero que preguntas al llegar a una casa",a:[["La clave del WiFi",36],["Dónde está el baño",22],["Si hay café",16],["Dónde estacionar",12],["La clave del portón",6],["Si hay agua caliente",4],["Dónde dejo mis cosas",3],["¿A qué hora nos vamos?",1]]},
+{id:"fam-01",dif:2,cat:"Familia",q:"Algo que hace el tío en todas las fiestas",a:[["Cuenta el mismo chiste",24],["Pide otra canción",19],["Se queda dormido",17],["Toma fotos a todos",15],["Pregunta por la novia o el novio",12],["Repite la misma anécdota",6],["Pide que le sirvan más",4],["Se va sin despedirse",3]]},
+{id:"fam-02",dif:1,cat:"Familia",q:"Algo que la abuela siempre te ofrece",a:[["Comida",34],["Un cafecito",19],["Dinero a escondidas",16],["Un dulce",11],["Un suéter",8],["Fruta para el camino",6],["Una bendición",4],["Un consejo",2]]},
+{id:"fam-03",dif:3,cat:"Familia",q:"El tema que siempre sale en la sobremesa",a:[["Anécdotas de antes",27],["Fútbol",20],["Política",16],["Quién se va a casar",13],["El trabajo",11],["El precio de todo",6],["La salud",4],["Los nietos",3]]}
 ];
 var BANCO_HOMIRENT=[
 {"id":"hom-01","cat":"Huésped","dif":1,"difOrd":3,"q":"¿Qué es lo que más olvida un huésped al salir?","a":[["El cargador del celular",26],["Ropa en el clóset",20],["Artículos del baño",16],["La llave o tarjeta de acceso",12],["Comida en el refri",10],["Audífonos",7],["Medicinas",5],["El paraguas",4]]},
@@ -935,9 +968,50 @@ function genericQuestion(text,names){
     a:order.map(function(n,i){return [n,pts[i]||3];})};
 }
 function bankById(id){
-  for(var i=0;i<BANCO_HOMIRENT.length;i++) if(BANCO_HOMIRENT[i].id===id) return BANCO_HOMIRENT[i];
+  for(var i=0;i<BANCO.length;i++) if(BANCO[i].id===id) return BANCO[i];
+  for(var h=0;h<BANCO_HOMIRENT.length;h++) if(BANCO_HOMIRENT[h].id===id) return BANCO_HOMIRENT[h];
   for(var j=0;j<BANCO_ORIGINALES.length;j++) if(BANCO_ORIGINALES[j].id===id) return BANCO_ORIGINALES[j];
+  var mine=loadCustomQuestions();
+  for(var k=0;k<mine.length;k++) if(mine[k].id===id) return mine[k];
   return null;
+}
+/* ===== Preguntas propias del conductor (v3, solo edición general) =====
+   Viven en el localStorage de ESTE dispositivo (el del conductor), con
+   clave versionada. No viajan a ningún servidor: en partida solo viaja
+   la pregunta en juego, enmascarada como las demás (publicState). */
+var CUSTOM_KEY="que-dijeron-mis-preguntas-v1";
+function validCustomQuestion(q){
+  if(!q||typeof q!=="object") return null;
+  var dif=Math.round(Number(q.dif));
+  if(!(dif>=1&&dif<=4)) return null;
+  var text=String(q.q||"").trim().slice(0,140);
+  if(!text||!Array.isArray(q.a)||q.a.length!==8) return null;
+  var answers=[],sum=0;
+  for(var i=0;i<8;i++){
+    var p=q.a[i]||[], t=String(p[0]||"").trim().slice(0,60), pts=Math.round(Number(p[1]));
+    if(!t||!(pts>=1&&pts<=100)) return null;
+    answers.push([t,pts]); sum+=pts;
+  }
+  if(sum!==100) return null;
+  return {id:String(q.id||"").slice(0,40)||("mia-"+Date.now().toString(36)),
+    cat:String(q.cat||"Mía").trim().slice(0,40)||"Mía",dif:dif,custom:true,q:text,a:answers};
+}
+function loadCustomQuestions(){
+  try{
+    var raw=localStorage.getItem(CUSTOM_KEY);
+    if(!raw) return [];
+    var list=JSON.parse(raw);
+    if(!Array.isArray(list)) return [];
+    return list.map(validCustomQuestion).filter(Boolean);
+  }catch(e){ return []; }
+}
+function saveCustomQuestions(list){
+  try{ localStorage.setItem(CUSTOM_KEY,JSON.stringify(list)); return true; }
+  catch(e){ return false; }
+}
+function refreshUsedIds(){
+  S.usedIds={};
+  (S.questions||[]).forEach(function(q){if(q&&q.id)S.usedIds[q.id]=true;});
 }
 function esOriginal(q){return !!(q&&q.id&&q.id.indexOf("orig-")===0);}
 /* Homirent: 8 rondas; R1/R5 temáticas, R3/R7 difíciles originales (v2),
@@ -983,7 +1057,8 @@ function computeSchedule(from){
 function buildQuestions(){
   var names=parseNames(), qs=[];
   var navPool=BANCO.filter(function(x){return x.id.indexOf("nav-")===0;});
-  var allPool=BANCO.concat(BANCO_ORIGINALES);
+  /* v3: en Mixto también entran las preguntas propias del conductor */
+  var allPool=BANCO.concat(BANCO_ORIGINALES).concat(loadCustomQuestions());
   if(isHomi()){
     S.rounds=8; S.mode="homirent";
     S.playedIds={}; S.nextPickId=null; S.questions=[];
@@ -1010,6 +1085,8 @@ function buildQuestions(){
 }
 function curQ(){return S.questions[S.roundIdx];}
 function srcLine(q){
+  if(q.custom) return "Pregunta propia de la familia"+(q.cat&&q.cat!=="Mía"?" · "+esc(q.cat):"")+
+    (q.dif?" · Nivel "+q.dif+" "+esc(NIVEL_NOMBRE[q.dif]||""):"");
   if(q.generic) return "Plantilla «El más ___ de la familia» · orden por votos del equipo";
   if(esOriginal(q)) return "Pregunta difícil estilo original · "+esc(q.cat)+" · puntos editoriales estimados";
   return (isHomi()?"Banco Homirent · ":"Banco editorial · ")+esc(q.cat)+" · puntos editoriales estimados";
@@ -1034,10 +1111,6 @@ function screenSetup(){
         'con <b>puntos al doble y al triple</b> en las rondas finales. '+
         'Al final, <b>Premio rápido</b> y cada participante elige su app de <b>AppsMike</b>. '+
         'Ponlo en la TV o juega desde el celular: una persona conduce y toca las respuestas.</p>')+
-    '<div class="field"><label class="f">Edición</label><div class="seg" id="segEdition">'+
-      segBtn("edition","appsmike","🎄 Navidad AppsMike","Navidad y celular")+
-      segBtn("edition","homirent","🏠 Homirent","Viajes y hospedaje")+
-    '</div></div>'+
     '<div class="err" id="setupErr" role="alert"></div>'+
     '<div class="grid2">'+
       '<div class="field famA"><label class="f" for="famA">🟡 Equipo 1 <span class="hint">Pulsa con la tecla A</span></label>'+
@@ -1061,6 +1134,7 @@ function screenSetup(){
           segBtn("mode","navidad","Navidad","Solo espíritu navideño")+
           segBtn("mode","generico","El más… de la familia","Con sus nombres")+
         '</div></div>')+
+    (homi?'':myQuestionsSetupHTML())+
     (homi?'':'<div class="field"><label class="f" for="names">Integrantes '+
       '<span class="hint">Para las rondas «El más ___ de la familia». Sepáralos con comas, mínimo 4.</span></label>'+
       '<textarea id="names" rows="2">'+esc(S.names)+'</textarea></div>')+
@@ -1076,14 +1150,7 @@ function screenSetup(){
         'cada participante elige una app AppsMike (6 meses Pro o desbloqueo) y el código le llega por correo con enlace privado. '+
         'Es código de App Store: si juegas en Android, guárdalo o regálalo.</p>')+
   '</section>';
-  wireSeg("segEdition","edition",false,function(){
-    var a=document.getElementById("famA"), b=document.getElementById("famB"), n=document.getElementById("names");
-    if(a) S.famA=a.value; if(b) S.famB=b.value; if(n) S.names=n.value;
-    S.mode=isHomi()?"homirent":"mixto";
-    S.rounds=isHomi()?8:6;
-    screenSetup();
-  });
-  if(!homi){ wireSeg("segRounds","rounds",true); wireSeg("segMode","mode",false); }
+  if(!homi){ wireSeg("segRounds","rounds",true); wireSeg("segMode","mode",false); wireMyQuestionsSetup(); }
   document.getElementById("startBtn").addEventListener("click",startGame);
   if(NET.role==="host"){
     ["famA","famB","names"].forEach(function(id){
@@ -1137,30 +1204,35 @@ function startGame(){
   screenFace();
 }
 
-/* ===== Conductor: elegir pregunta por dificultad (Homirent) ===== */
+/* ===== Conductor: elegir pregunta por niveles (ambas ediciones, v3) ===== */
 function isConductor(){ return NET.role==="host"||NET.role==="solo"||!NET.role; }
 function anyRevealed(){
   return Object.keys(S.revealed||{}).some(function(k){return S.revealed[k];});
 }
 function hostToolsHTML(){
-  if(!isHomi()||!isConductor()) return "";
+  if(!isConductor()) return "";
   var isLast=S.roundIdx>=S.rounds-1;
   var canChange=(S.screen==="face"||S.screen==="board")&&!anyRevealed();
   var nextQ=S.nextPickId?bankById(S.nextPickId):null;
-  return '<div class="hosttools"><p>🎚️ Solo tú, conductor — dificultad</p>'+
+  return '<div class="hosttools"><p>🎚️ Solo tú, conductor — '+
+      (isHomi()?"dificultad":"niveles y tus preguntas")+'</p>'+
     '<div class="row">'+
       '<button type="button" class="btn btn-ghost" id="pickNextBtn" '+(isLast?"disabled":"")+'>🎚️ Elegir siguiente pregunta</button>'+
       '<button type="button" class="btn btn-ghost" id="pickChangeBtn" '+(canChange?"":"disabled")+'>🔀 Cambiar esta pregunta</button>'+
+      (isHomi()?'':'<button type="button" class="btn btn-ghost" id="addCustomBtn">➕ Agregar pregunta</button>')+
     '</div>'+
     (nextQ&&!isLast
-      ? '<p class="nextpick">Siguiente ronda: <b>'+esc(nextQ.q)+'</b> · Nivel '+nextQ.dif+' '+esc(NIVEL_NOMBRE[nextQ.dif])+'</p>'
+      ? '<p class="nextpick">Siguiente ronda: <b>'+esc(nextQ.q)+'</b> · Nivel '+nextQ.dif+' '+esc(NIVEL_NOMBRE[nextQ.dif])+
+        (nextQ.custom?' · ⭐ Mía':'')+'</p>'
       : '')+
   '</div>';
 }
 function wireHostTools(){
-  var n=document.getElementById("pickNextBtn"), c=document.getElementById("pickChangeBtn");
+  var n=document.getElementById("pickNextBtn"), c=document.getElementById("pickChangeBtn"),
+      a=document.getElementById("addCustomBtn");
   if(n&&!n.disabled) n.addEventListener("click",function(){openPicker("next");});
   if(c&&!c.disabled) c.addEventListener("click",function(){openPicker("change");});
+  if(a) a.addEventListener("click",function(){openCustomForm({context:"game"});});
 }
 /* ===== Editar respuestas en el aire (solo conductor, v2d) =====
    El texto se puede cambiar en plena ronda; los puntos no. La edición es
@@ -1185,7 +1257,7 @@ function wireEditBtns(scope){
 function ensureOwnQuestion(){
   var q=curQ();
   if(!q) return q;
-  var inBank=BANCO.indexOf(q)>=0||BANCO_HOMIRENT.indexOf(q)>=0||BANCO_ORIGINALES.indexOf(q)>=0;
+  var inBank=BANCO.indexOf(q)>=0||BANCO_HOMIRENT.indexOf(q)>=0||BANCO_ORIGINALES.indexOf(q)>=0||!!q.custom;
   if(inBank){
     q=JSON.parse(JSON.stringify(q));
     q._edited={};
@@ -1237,9 +1309,16 @@ function openAnswerEditor(i){
 }
 function pickerList(){
   var cur=curQ();
-  return BANCO_HOMIRENT.concat(BANCO_ORIGINALES).filter(function(q){
+  /* Homirent: su banco + originales. General: banco general + originales +
+     propias. Cero preguntas Homirent en la general, en ninguna vista. */
+  var pool=isHomi()
+    ? BANCO_HOMIRENT.concat(BANCO_ORIGINALES)
+    : BANCO.concat(BANCO_ORIGINALES).concat(loadCustomQuestions());
+  return pool.filter(function(q){
     return !S.playedIds[q.id]&&(!cur||q.id!==cur.id);
-  }).sort(function(a,b){return (a.dif-b.dif)||((a.difOrd||50)-(b.difOrd||50));});
+  }).sort(function(a,b){
+    return (a.dif-b.dif)||((a.custom?0:1)-(b.custom?0:1))||((a.difOrd||50)-(b.difOrd||50));
+  });
 }
 var pickFilter=0; /* 0=Todas, 1-4=nivel; se recuerda en la sesión */
 function openPicker(mode){
@@ -1260,6 +1339,7 @@ function openPicker(mode){
     return shown.map(function(q){
       return '<button type="button" class="pickitem" data-pick="'+q.id+'">'+
         '<span class="dif d'+q.dif+'">Nivel '+q.dif+' · '+esc(NIVEL_NOMBRE[q.dif])+'</span>'+
+        (q.custom?'<span class="mine">⭐ Mía</span>':'')+
         '<span class="pq">'+esc(q.q)+'</span>'+
         '<span class="meta">'+esc(q.cat)+'<br>'+q.a.length+' respuestas</span></button>';
     }).join("");
@@ -1273,8 +1353,14 @@ function openPicker(mode){
         : 'La que toques reemplaza la pregunta de esta ronda (solo antes de revelar la primera respuesta).')+'</p>'+
     '<div class="pickbubbles" id="pickBubbles" role="group" aria-label="Filtrar por dificultad">'+bubblesHTML()+'</div>'+
     '<div class="picklist" id="pickList">'+itemsHTML()+'</div>'+
+    (isHomi()?'':'<div class="row" style="margin-bottom:10px">'+
+      '<button type="button" class="btn btn-ghost" id="pickAddCustom">➕ Agregar pregunta</button>'+
+      '<button type="button" class="btn btn-ghost" id="pickMyQuestions">📋 Mis preguntas</button></div>')+
     '<div class="row"><button type="button" class="btn btn-ghost" id="pickClose">Cancelar</button></div>');
   document.getElementById("pickClose").addEventListener("click",closeOverlay);
+  var pac=document.getElementById("pickAddCustom"), pmq=document.getElementById("pickMyQuestions");
+  if(pac) pac.addEventListener("click",function(){openCustomForm({context:"picker",pickerMode:mode});});
+  if(pmq) pmq.addEventListener("click",function(){openMyQuestions({context:"picker",pickerMode:mode});});
   function wireItems(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(b){
       b.addEventListener("click",function(){
@@ -1298,7 +1384,306 @@ function openPicker(mode){
   }
   wireBubbles(); wireItems();
 }
+
+/* ===== v3 general: aplicar elección SIN el schedule Homirent =====
+   «Siguiente»: la elegida queda en roundIdx+1; si ya estaba en una ronda
+   posterior se intercambia con la que ocupaba ese lugar, y si no estaba
+   programada, la desplazada vuelve al pool (no está jugada: reaparece en
+   el selector). «Cambiar esta»: reemplaza la actual; si la elegida ya
+   estaba programada después, la actual ocupa ese lugar (swap) y si no,
+   la actual vuelve al pool. Sin duplicados en ningún caso. */
+function rerenderConductor(){
+  if(S.screen==="face") renderFaceKeep();
+  else if(S.screen==="board") renderBoard();
+  else if(S.screen==="roundend") endRoundRender();
+  scheduleBroadcast();
+}
+function applyPickGeneral(mode,q){
+  if(!q||!q.id) return;
+  if(mode==="next"){
+    if(S.roundIdx>=S.rounds-1) return;
+    var target=S.roundIdx+1, existing=-1;
+    for(var i=S.roundIdx+1;i<S.questions.length;i++)
+      if(S.questions[i]&&S.questions[i].id===q.id){ existing=i; break; }
+    if(existing>target){
+      var tmp=S.questions[target]; S.questions[target]=S.questions[existing]; S.questions[existing]=tmp;
+    }else if(existing!==target){
+      S.questions[target]=q;
+    }
+    S.nextPickId=q.id;
+    refreshUsedIds();
+    beep(880,.14,"triangle",.14);
+    rerenderConductor();
+    return;
+  }
+  /* cambiar esta: solo antes de revelar la primera respuesta */
+  if(anyRevealed()) return;
+  var old=curQ(), dup=-1;
+  for(var j=S.roundIdx+1;j<S.questions.length;j++)
+    if(S.questions[j]&&S.questions[j].id===q.id){ dup=j; break; }
+  if(old&&old.id) delete S.playedIds[old.id];
+  if(dup>S.roundIdx) S.questions[dup]=old;
+  S.questions[S.roundIdx]=q;
+  S.playedIds[q.id]=true;
+  if(S.nextPickId===q.id){
+    var nxt=S.questions[S.roundIdx+1];
+    S.nextPickId=(nxt&&nxt.id&&S.roundIdx<S.rounds-1)?nxt.id:null;
+  }
+  S.revealed={}; S.suspense={}; S.suspenseLast=null; S.bank=0; S.strikes=0; S.faceMiss=null; S.facePassed=false;
+  if(S.phase==="steal") S.phase="play";
+  refreshUsedIds();
+  beep(880,.14,"triangle",.14);
+  rerenderConductor();
+}
+
+/* ===== v3: Mis preguntas (setup, selector y partida) ===== */
+function preserveSetupInputs(){
+  var a=document.getElementById("famA"), b=document.getElementById("famB"), n=document.getElementById("names");
+  if(a) S.famA=a.value; if(b) S.famB=b.value; if(n) S.names=n.value;
+}
+function myQuestionsListHTML(){
+  var mine=loadCustomQuestions();
+  if(!mine.length)
+    return '<p class="mineempty">Todavía no tienes preguntas propias. Agrega la primera y saldrá en el selector por niveles y en el modo Mixto.</p>';
+  return '<div class="minelist">'+mine.map(function(q){
+    return '<div class="mineitem" data-mine-row="'+esc(q.id)+'">'+
+      '<span class="dif d'+q.dif+'">Nivel '+q.dif+'</span>'+
+      '<span class="mq">'+esc(q.q)+'</span>'+
+      '<button type="button" class="mini" data-mine-edit="'+esc(q.id)+'" aria-label="Editar pregunta">✏️</button>'+
+      '<button type="button" class="mini danger" data-mine-del="'+esc(q.id)+'" aria-label="Borrar pregunta">🗑️</button>'+
+    '</div>';
+  }).join("")+'</div>';
+}
+function myQuestionsSetupHTML(){
+  var mine=loadCustomQuestions();
+  return '<div class="minebox" id="myQuestionsBox">'+
+    '<label class="f" style="margin:0">➕ Mis preguntas'+
+      '<span class="hint">Tus preguntas, guardadas en este dispositivo. Entran al selector por niveles y al modo Mixto'+
+      (mine.length?' · tienes '+mine.length:'')+'.</span></label>'+
+    myQuestionsListHTML()+
+    '<div class="row"><button type="button" class="btn btn-ghost" id="addCustomSetupBtn">➕ Agregar pregunta</button></div>'+
+  '</div>';
+}
+function wireMineList(scope,ctx){
+  if(!scope) return;
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-mine-edit]"),function(b){
+    b.addEventListener("click",function(){
+      if(ctx&&ctx.context==="setup") preserveSetupInputs();
+      openCustomForm({context:(ctx&&ctx.context)||"setup",pickerMode:ctx&&ctx.pickerMode,editId:b.dataset.mineEdit});
+    });
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-mine-del]"),function(b){
+    b.addEventListener("click",function(){
+      var row=b.closest("[data-mine-row]");
+      if(!row) return;
+      row.innerHTML='<span class="mq">¿Borrar esta pregunta?</span>'+
+        '<button type="button" class="mini danger" data-mine-del-yes="'+esc(b.dataset.mineDel)+'">Sí, borrar</button>'+
+        '<button type="button" class="mini" data-mine-del-no="1">No</button>';
+      row.querySelector("[data-mine-del-no]").addEventListener("click",function(){
+        if(ctx&&ctx.context==="picker") openMyQuestions(ctx);
+        else if(ctx&&ctx.context==="setup"){ preserveSetupInputs(); screenSetup(); }
+        else closeOverlay();
+      });
+      row.querySelector("[data-mine-del-yes]").addEventListener("click",function(){
+        var id=b.dataset.mineDel;
+        saveCustomQuestions(loadCustomQuestions().filter(function(q){return q.id!==id;}));
+        if(S.nextPickId===id) S.nextPickId=null;
+        beep(520,.12,"triangle",.12);
+        if(ctx&&ctx.context==="picker") openMyQuestions(ctx);
+        else if(ctx&&ctx.context==="setup"){ preserveSetupInputs(); screenSetup(); }
+        else closeOverlay();
+      });
+    });
+  });
+}
+function wireMyQuestionsSetup(){
+  var add=document.getElementById("addCustomSetupBtn");
+  if(add) add.addEventListener("click",function(){
+    preserveSetupInputs();
+    openCustomForm({context:"setup"});
+  });
+  wireMineList(document.getElementById("myQuestionsBox"),{context:"setup"});
+}
+function openMyQuestions(ctx){
+  ctx=ctx||{context:"picker"};
+  var mine=loadCustomQuestions();
+  showOverlay(
+    '<p class="eyebrow center">📋 Mis preguntas</p>'+
+    '<h2 class="big center" style="font-size:clamp(24px,5vw,36px)">Guardadas en este dispositivo</h2>'+
+    '<p class="note center">Salen en el selector por niveles marcadas «⭐ Mía» y entran al modo Mixto al crear partida.'+
+    (mine.length?' Tienes '+mine.length+'.':'')+'</p>'+
+    '<div style="margin-top:16px">'+myQuestionsListHTML()+'</div>'+
+    '<div class="row"><button type="button" class="btn btn-gold" id="mqAdd">➕ Agregar pregunta</button></div>'+
+    '<div class="row mt"><button type="button" class="btn btn-ghost" id="mqBack">'+
+      (ctx.context==="picker"?'← Volver al selector':'Cerrar')+'</button></div>');
+  wireMineList(document.getElementById("overlay"),ctx);
+  document.getElementById("mqAdd").addEventListener("click",function(){
+    openCustomForm({context:ctx.context,pickerMode:ctx.pickerMode,fromManager:true});
+  });
+  document.getElementById("mqBack").addEventListener("click",function(){
+    if(ctx.context==="picker") openPicker(ctx.pickerMode||"next");
+    else closeOverlay();
+  });
+}
+var CUSTOM_PTS_DEFAULT=[28,20,15,12,9,7,5,4];
+function openCustomForm(opts){
+  opts=opts||{};
+  var editing=null;
+  if(opts.editId){
+    var mine=loadCustomQuestions();
+    for(var i=0;i<mine.length;i++) if(mine[i].id===opts.editId) editing=mine[i];
+  }
+  var dif=editing?editing.dif:2;
+  var rows="";
+  for(var r=0;r<8;r++){
+    var ans=editing?editing.a[r][0]:"", pts=editing?editing.a[r][1]:CUSTOM_PTS_DEFAULT[r];
+    rows+='<div class="cqrow"><span class="n">'+(r+1)+'</span>'+
+      '<input type="text" id="cqAns'+r+'" maxlength="60" autocomplete="off" '+
+        'placeholder="Respuesta '+(r+1)+(r===0?' (la más dicha)':r===7?' (la menos dicha)':'')+'" value="'+esc(ans)+'">'+
+      '<input type="number" id="cqPts'+r+'" min="1" max="100" step="1" inputmode="numeric" '+
+        'aria-label="Puntos de la respuesta '+(r+1)+'" value="'+pts+'"></div>';
+  }
+  var seg="";
+  for(var d=1;d<=4;d++)
+    seg+='<button type="button" data-cqdif="'+d+'" aria-pressed="'+(dif===d)+'">Nivel '+d+'<small>'+esc(NIVEL_NOMBRE[d])+'</small></button>';
+  showOverlay(
+    '<p class="eyebrow center">➕ '+(editing?'Editar mi pregunta':'Agregar pregunta')+'</p>'+
+    '<h2 class="big center" style="font-size:clamp(24px,5vw,36px)">Tu pregunta, tu tablero</h2>'+
+    '<p class="note center">Se guarda en <b>este dispositivo</b> y sale en el selector por niveles marcada «⭐ Mía».</p>'+
+    '<div class="field" style="margin-top:16px"><label class="f" for="cqQ">Pregunta</label>'+
+      '<input type="text" id="cqQ" maxlength="140" autocomplete="off" '+
+        'placeholder="Ej. Algo que nunca falta en la casa de la abuela" value="'+esc(editing?editing.q:"")+'"></div>'+
+    '<div class="field"><label class="f">Nivel</label><div class="seg cqseg" id="cqDifSeg">'+seg+'</div></div>'+
+    '<div class="field"><label class="f" for="cqCat">Categoría <span class="hint">Opcional. Si la dejas vacía, queda como «Mía».</span></label>'+
+      '<input type="text" id="cqCat" maxlength="40" autocomplete="off" placeholder="Mía" '+
+        'value="'+esc(editing&&editing.cat!=="Mía"?editing.cat:"")+'"></div>'+
+    '<div class="field"><label class="f">8 respuestas, de la más dicha a la menos dicha'+
+      '<span class="hint">Los puntos ya vienen repartidos; ajústalos si quieres, pero deben sumar 100.</span></label>'+
+      '<div class="cqanswers">'+rows+'</div>'+
+      '<p class="cqsum" id="cqSum" role="status"></p>'+
+      '<p class="editor-err" id="cqErr"></p></div>'+
+    '<div class="row mt">'+
+      '<button type="button" class="btn btn-gold" id="cqSave">'+(editing?'Guardar cambios':'Guardar pregunta')+'</button>'+
+      '<button type="button" class="btn btn-ghost" id="cqCancel">Cancelar</button>'+
+    '</div>');
+  var segBox=document.getElementById("cqDifSeg");
+  segBox.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    dif=parseInt(b.dataset.cqdif,10);
+    Array.prototype.forEach.call(segBox.children,function(c){
+      c.setAttribute("aria-pressed",String(c===b));});
+    beep(740,.1,"triangle",.1);
+  });
+  function readPts(){
+    var out=[],sum=0,valid=true;
+    for(var i=0;i<8;i++){
+      var v=parseInt(document.getElementById("cqPts"+i).value,10);
+      if(!isFinite(v)) valid=false;
+      out.push(isFinite(v)?v:0); sum+=isFinite(v)?v:0;
+    }
+    return {pts:out,sum:sum,valid:valid};
+  }
+  function paintSum(){
+    var r=readPts(), el=document.getElementById("cqSum");
+    var ok=r.valid&&r.sum===100;
+    el.className="cqsum"+(ok?" ok":"");
+    el.textContent=ok
+      ? "✅ Suma: 100 / 100. Lista para guardar."
+      : "Suma: "+r.sum+" / 100 — "+(r.sum<100?("te faltan "+(100-r.sum)):("te sobran "+(r.sum-100)))+" puntos.";
+    if(ok){ var ce=document.getElementById("cqErr"); if(ce) ce.textContent=""; }
+    return r;
+  }
+  for(var p=0;p<8;p++)
+    document.getElementById("cqPts"+p).addEventListener("input",paintSum);
+  paintSum();
+  function back(){
+    if(opts.fromManager) openMyQuestions({context:opts.context,pickerMode:opts.pickerMode});
+    else if(opts.context==="picker") openPicker(opts.pickerMode||"next");
+    else closeOverlay();
+  }
+  document.getElementById("cqCancel").addEventListener("click",back);
+  document.getElementById("cqSave").addEventListener("click",function(){
+    var err=document.getElementById("cqErr");
+    function fail(msg,focusId){
+      err.textContent=msg; sndX();
+      var f=focusId&&document.getElementById(focusId); if(f) f.focus();
+    }
+    err.textContent="";
+    var qtext=document.getElementById("cqQ").value.replace(/\s+/g," ").trim();
+    if(!qtext){ fail("Escribe la pregunta.","cqQ"); return; }
+    var answers=[],seen={},empty=[],dup=null;
+    for(var i=0;i<8;i++){
+      var t=document.getElementById("cqAns"+i).value.replace(/\s+/g," ").trim();
+      if(!t) empty.push(i+1);
+      var key=t.toLowerCase();
+      if(t&&seen[key]) dup=t;
+      seen[key]=true;
+      answers.push(t);
+    }
+    if(empty.length){ fail("Faltan respuestas: la "+empty.join(", la ")+". Son 8, sin vacías.","cqAns"+(empty[0]-1)); return; }
+    if(dup){ fail("La respuesta «"+dup+"» está repetida. Cada una debe ser distinta."); return; }
+    var r=paintSum();
+    if(!r.valid||r.pts.some(function(v){return v<1||v>100;})){
+      fail("Cada respuesta necesita puntos enteros entre 1 y 100."); return;
+    }
+    if(r.sum!==100){
+      fail("Los puntos deben sumar 100 y van "+r.sum+". Ajusta el reparto y vuelve a guardar; no se perdió nada de lo escrito.");
+      return;
+    }
+    for(var k=0;k<7;k++){
+      if(r.pts[k]<r.pts[k+1]){
+        fail("Van de la más dicha a la menos dicha: la respuesta "+(k+2)+" ("+r.pts[k+1]+
+          ") no puede valer más que la "+(k+1)+" ("+r.pts[k]+").","cqPts"+(k+1));
+        return;
+      }
+    }
+    var cat=document.getElementById("cqCat").value.replace(/\s+/g," ").trim()||"Mía";
+    var q={id:editing?editing.id:("mia-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+      cat:cat,dif:dif,custom:true,q:qtext,
+      a:answers.map(function(t,i){return [t,r.pts[i]];})};
+    var list=loadCustomQuestions();
+    if(editing) list=list.map(function(x){return x.id===editing.id?q:x;});
+    else list.push(q);
+    if(!saveCustomQuestions(list)){
+      fail("Este navegador no dejó guardar en el dispositivo (¿modo privado?). Tu pregunta sigue escrita aquí; inténtalo fuera del modo privado.");
+      return;
+    }
+    beep(880,.14,"triangle",.14);
+    var inGame=(S.screen==="face"||S.screen==="board"||S.screen==="roundend")&&
+      (opts.context==="game"||opts.context==="picker");
+    if(!editing&&inGame){ offerCustomNext(q,opts); return; }
+    if(opts.fromManager){ openMyQuestions({context:opts.context,pickerMode:opts.pickerMode}); return; }
+    if(opts.context==="setup"){ preserveSetupInputs(); closeOverlay(); screenSetup(); return; }
+    if(opts.context==="picker"){ openPicker(opts.pickerMode||"next"); return; }
+    closeOverlay();
+    rerenderConductor();
+  });
+  var qEl=document.getElementById("cqQ");
+  if(qEl&&!editing) qEl.focus();
+}
+function offerCustomNext(q,opts){
+  var isLast=S.roundIdx>=S.rounds-1;
+  var canChange=(S.screen==="face"||S.screen==="board")&&!anyRevealed();
+  showOverlay(
+    '<p class="eyebrow center">✅ Pregunta guardada</p>'+
+    '<h2 class="big center" style="font-size:clamp(22px,4.6vw,32px)">«'+esc(q.q)+'»</h2>'+
+    '<p class="note center">Nivel '+q.dif+' · '+esc(NIVEL_NOMBRE[q.dif])+' · ⭐ Mía. Ya quedó en este dispositivo'+
+      (isLast?' y saldrá en el selector de la próxima partida.':'. ¿La ponemos en la siguiente ronda?')+'</p>'+
+    '<div class="row mt">'+
+      (!isLast?'<button type="button" class="btn btn-gold" id="cqOfferNext">🎚️ Ponerla en la siguiente ronda</button>':'')+
+      (canChange?'<button type="button" class="btn btn-ghost" id="cqOfferChange">🔀 Usarla en esta ronda</button>':'')+
+      '<button type="button" class="btn btn-ghost" id="cqOfferKeep">Solo guardarla</button>'+
+    '</div>');
+  var nb=document.getElementById("cqOfferNext"), cb=document.getElementById("cqOfferChange");
+  if(nb) nb.addEventListener("click",function(){ closeOverlay(); applyPick("next",q); });
+  if(cb) cb.addEventListener("click",function(){ closeOverlay(); applyPick("change",q); });
+  document.getElementById("cqOfferKeep").addEventListener("click",function(){
+    closeOverlay(); rerenderConductor();
+  });
+}
+
 function applyPick(mode,q){
+  if(!isHomi()){ applyPickGeneral(mode,q); return; }
   if(mode==="next"){
     S.nextPickId=q.id;
     computeSchedule(S.roundIdx+1);
@@ -1338,7 +1723,7 @@ function screenFace(armed,keep){
     S.phase="face"; S.faceMiss=null; S.facePassed=false;
   }
   var cq=curQ();
-  if(isHomi()&&cq&&cq.id){
+  if(cq&&cq.id){
     S.playedIds[cq.id]=true;
     if(S.nextPickId===cq.id) S.nextPickId=null;
   }
@@ -2289,10 +2674,6 @@ function screenRoles(){
     '<h2 class="big">¿Cómo lo vas a llevar hoy?</h2>'+
     '<p class="lede">Pantalla grande en la Mac o TV, <b>tú conduces desde el teléfono</b> con las respuestas a la vista, '+
     'y cada jugador pulsa desde su celular. Se sincroniza solo con un código y QR: sin cuentas y sin instalar nada.</p>'+
-    '<div class="field"><label class="f">Edición</label><div class="seg" id="segEditionRoles">'+
-      segBtn("edition","appsmike","🎄 Navidad AppsMike","Navidad y celular")+
-      segBtn("edition","homirent","🏠 Homirent","Viajes y hospedaje")+
-    '</div></div>'+
     '<div class="rolegrid">'+
       '<button type="button" class="rolecard" id="roleScreen"><span class="ric">📺</span><h3>Pantalla grande</h3>'+
       '<p>En la Mac o TV conectada. Crea la sala y muestra el tablero que ven todos.</p></button>'+
@@ -2313,9 +2694,6 @@ function screenRoles(){
         'El modo <b>Una sola pantalla</b> funciona igual.</p>'
       : '<p class="note mt">La pantalla grande nunca muestra respuestas ocultas ni correos de premio: eso solo lo ve el conductor.</p>')+
   '</section>';
-  wireSeg("segEditionRoles","edition",false,function(){
-    S.mode=isHomi()?"homirent":"mixto"; screenRoles();
-  });
   document.getElementById("roleScreen").addEventListener("click",function(){beep(660,.12,"triangle",.12);startScreenFlow(null);});
   document.getElementById("roleHost").addEventListener("click",function(){screenJoin("conductor",null);});
   document.getElementById("roleBuzz").addEventListener("click",function(){screenJoin("buzzer",null);});
@@ -2412,6 +2790,7 @@ function publicState(){
   c.questions=(S.questions||[]).map(function(q,i){
     var isCur=i===S.roundIdx;
     return {q:isCur?q.q:"",cat:q.cat||"",generic:!!q.generic,id:q.id||"",
+      dif:(q.dif>=1&&q.dif<=4)?q.dif:null,custom:!!q.custom,
       a:(q.a||[]).map(function(p,j){
         var shown=isCur&&((S.revealed&&S.revealed[j])||(S.suspense&&S.suspense[j]));
         return shown?p:["",0];})};
@@ -2484,7 +2863,9 @@ function sanitizeState(raw){
   base.roundIdx=Math.max(0,Math.round(numOr(raw.roundIdx,0)));
   base.questions=(Array.isArray(raw.questions)?raw.questions:[]).slice(0,12).map(function(q){
     q=(q&&typeof q==="object")?q:{};
+    var qdif=Math.round(numOr(q.dif,0));
     return {q:strOr(q.q,""),cat:strOr(q.cat,""),generic:!!q.generic,id:strOr(q.id,""),
+      dif:(qdif>=1&&qdif<=4)?qdif:null,custom:!!q.custom,
       a:(Array.isArray(q.a)?q.a:[]).slice(0,10).map(function(p){
         return [strOr(p&&p[0],""),numOr(p&&p[1],0)];})};
   });
