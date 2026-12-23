@@ -6,7 +6,7 @@
     <description>Síntesis accionable diaria de tecnología, productividad, finanzas personales y familia: un tema claro en pocos minutos, con capítulos y transcript. Presentado por las apps de AppsMike.</description>
     <language>es-MX</language>
     <copyright>© 2026 AppsMike · Mike Ruiz</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 07:00:49 -0600</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:40:15 -0600</lastBuildDate>
     <atom:link href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/feed.xml" rel="self" type="application/rss+xml" />
     <podcast:guid>e7b49b6c-9c1e-5a8b-8f2d-4c8e2a1b6d90</podcast:guid>
     <podcast:locked owner="soporte@mikeruiz.com.mx">yes</podcast:locked>
@@ -22,6 +22,28 @@
       <itunes:category text="Entrepreneurship" />
     </itunes:category>
     <itunes:category text="Technology" />
+    <item>
+      <title>Viajar con niños sin pantalla infinita: juegos de carretera que enseñan</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/viajar-con-ninos-sin-pantalla-infinita/</link>
+      <guid isPermaLink="false">mikepack-original:viajar-con-ninos-sin-pantalla-infinita</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Cómo entretener a un niño en un viaje largo sin pantalla todo el camino: no definitivo contra no alternativo, juegos de ventana, historias por turnos y tres juegos de 10 minutos preparados antes de salir.
+
+Franquicia EKA · Pack Profundo · Semana 2 · presentado por EKA
+
+Descarga EKA: https://go.mikeruiz.com.mx/go/eka?ep=viajar-con-ninos-sin-pantalla-infinita
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/viajar-con-ninos-sin-pantalla-infinita/
+
+Descargar pack ZIP para MikePack: https://go.mikeruiz.com.mx/pack/viajar-con-ninos-sin-pantalla-infinita</description>
+      <enclosure url="https://go.mikeruiz.com.mx/audio/viajar-con-ninos-sin-pantalla-infinita.mp3" length="12933549" type="audio/mpeg" />
+      <itunes:duration>808</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/viajar-con-ninos-sin-pantalla-infinita.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/viajar-con-ninos-sin-pantalla-infinita.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/viajar-con-ninos-sin-pantalla-infinita.vtt" type="text/vtt" language="es" />
+    </item>
     <item>
       <title>Compras de diciembre sin enero de terror: regalos, MSI y fecha de pago</title>
       <link>https://apps.mikeruiz.com.mx/mikepack/originals/compras-de-diciembre-sin-enero-de-terror/</link>
