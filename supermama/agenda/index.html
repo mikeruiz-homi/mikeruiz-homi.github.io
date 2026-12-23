@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Super Mamá — Deja de ser la agenda de todos</title>
+<meta name="description" content="¿Exhausta de repetir todo mil veces en casa? Super Mamá guarda rutinas, calendario y súper en tu iPhone, con «Te toca» y «Yo voy» para repartir la carga.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Super Mamá — Deja de ser la agenda de todos">
+<meta property="og:description" content="Rutinas, calendario y súper en tu iPhone. Menos «ya te dije», más «yo voy».">
+<meta property="og:image" content="https://apps.mikeruiz.com.mx/supermama/agenda/assets/og.jpg?v=2026-12-23">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://apps.mikeruiz.com.mx/supermama/agenda/">
+<link rel="canonical" href="https://apps.mikeruiz.com.mx/supermama/agenda/">
+<meta name="apple-itunes-app" content="app-id=6846924459">
+<script src="../js/medicion.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2fb; --surface:#fff; --ink:#231437; --muted:#5d5170; --line:#e6dcf2;
+  --magenta:#b51e5a; --violet:#6d4ac8; --amber:#b45309; --amber-bg:#fef3c7;
+  --green:#177245; --green-bg:#e2f4e8; --soft:#efe7fa; --shadow:0 24px 60px rgba(80,40,140,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#17102a;--surface:#241839;--ink:#f4eefc;--muted:#c4b8da;--line:#3d2c5c;
+  --magenta:#f06aa0;--violet:#b79af0;--amber:#fbbf24;--amber-bg:#3a2c10;--green:#6ee7a8;--green-bg:#14301f;--soft:#2e2050;--shadow:0 24px 60px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.brand span{color:var(--magenta)}
+.draft{font-size:.78rem;font-weight:700;color:var(--amber);background:var(--amber-bg);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.hero{display:grid;gap:36px;padding:28px 0 56px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.05fr .95fr;padding:56px 0 72px}}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--magenta)}
+h1 .v{color:var(--violet)}
+.lede{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:0 0 16px}
+.madre{font-family:Fraunces,Georgia,serif;font-size:1.15rem;font-style:italic;margin:0 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(120deg,var(--magenta),var(--violet));color:#fff;font-weight:800;text-decoration:none;padding:16px 26px;border-radius:16px;min-height:54px;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.cta{color:#1c1030}}
+.cta small{display:block;font-weight:600;font-size:.75rem;opacity:.85}
+.cta .big{font-size:1.05rem;line-height:1.15}
+.ghost{display:inline-flex;align-items:center;min-height:54px;padding:14px 20px;border:1.5px solid var(--line);border-radius:16px;font-weight:700;text-decoration:none;background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{font-size:.85rem;font-weight:700;background:var(--soft);padding:7px 13px;border-radius:999px}
+.phone{justify-self:center;width:min(340px,86vw)}
+.phone img{width:100%;height:auto;display:block;border-radius:38px;border:6px solid var(--ink);box-shadow:var(--shadow)}
+figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:12px}
+section{padding:52px 0}
+h2{font-family:Fraunces,Georgia,serif;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.015em}
+.sub{color:var(--muted);font-size:1.08rem;max-width:40rem;margin:0 0 30px}
+/* Día interactivo */
+.day{display:grid;gap:28px;align-items:start}
+@media(min-width:860px){.day{grid-template-columns:1fr 340px}}
+.steps{display:grid;gap:12px}
+.step{text-align:left;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px;cursor:pointer;min-height:44px;width:100%}
+.step .hora{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--magenta)}
+.step h3{margin:4px 0 6px;font-size:1.2rem}
+.step p{margin:0;color:var(--muted)}
+.step[aria-selected="true"]{border-color:var(--magenta);box-shadow:var(--shadow)}
+.step .extra{display:none;margin-top:10px;font-weight:700}
+.step[aria-selected="true"] .extra{display:block}
+.pill{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:800;border-radius:999px;padding:4px 12px;font-size:.85rem}
+.pill.ok{background:var(--green-bg);color:var(--green)}
+/* Features */
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px}
+.card h3{margin:0 0 8px;font-size:1.25rem}
+.card p{margin:0;color:var(--muted)}
+.card .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--violet);margin-bottom:12px}
+.card.soon{border-style:dashed}
+.card.soon .tag{color:var(--amber)}
+/* Comparativa */
+.compare{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr 1fr}
+.row>div{padding:18px 20px}
+.row>div+div{border-left:1px solid var(--line)}
+.row.head{font-weight:800;background:var(--soft)}
+.row:not(.head){border-top:1px solid var(--line)}
+.row .antes{color:var(--muted)}
+@media(max-width:560px){.row>div{padding:14px}}
+/* Precio */
+.prices{display:grid;gap:16px}
+@media(min-width:860px){.prices{grid-template-columns:repeat(4,1fr)}}
+.price{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:6px}
+.price.destacado{border-color:var(--magenta);box-shadow:var(--shadow)}
+.price .nombre{font-weight:800}
+.price .monto{font-family:Fraunces,Georgia,serif;font-size:2.4rem;line-height:1}
+.price .per{color:var(--muted);font-size:.9rem}
+.price p{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.badge{align-self:flex-start;background:linear-gradient(120deg,var(--magenta),var(--violet));color:#fff;font-size:.75rem;font-weight:800;padding:5px 12px;border-radius:999px}
+@media(prefers-color-scheme:dark){.badge{color:#1c1030}}
+.nota{color:var(--muted);font-size:.92rem;margin-top:18px}
+/* FAQ */
+details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 22px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;padding:16px 0;min-height:44px}
+details p{color:var(--muted);margin:0 0 18px}
+.final{text-align:center;background:linear-gradient(135deg,var(--magenta),var(--violet));border-radius:32px;padding:56px 24px;color:#fff}
+.final h2{color:#fff}
+.final p{opacity:.92;max-width:32rem;margin:0 auto 28px}
+.final .cta{background:#fff;color:#7c1d4e;box-shadow:none}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Super <span>Mamá</span></div>
+    <a class="draft" href="../" style="text-decoration:none">AppsMike</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Deja de ser <em>la agenda</em> <span class="v">de todos.</span></h1>
+      <p class="lede">¿Exhausta de repetir todo mil veces en casa? Super Mamá guarda rutinas, calendario y súper en tu iPhone, para que el día se reparta en vez de recaer en ti.</p>
+      <p class="madre">«Ella siempre es la Super Mamá. Lo único que le falta es la capa. Y hoy, ya la tiene.»</p>
+      <div class="cta-row">
+        <a class="cta" href="https://apps.apple.com/mx/app/id6846924459" target="_blank" rel="noopener">
+          <span><small>Descargar en el</small><span class="big">App Store</span></span>
+        </a>
+        <a class="ghost" href="#dia">Ver un día real ↓</a>
+      </div>
+      <ul class="chips">
+        <li>Pantallas reales de la app</li>
+        <li>En español</li>
+        <li>Para iPhone</li>
+        <li>Sin cuenta de IA</li>
+      </ul>
+    </div>
+    <figure class="phone" style="margin:0">
+      <img src="assets/01-hoy.jpg" alt="Pantalla real de Super Mamá: Hoy, con lo que sigue y la agenda del día" width="760" height="1651">
+      <figcaption>Pantalla real de la app · datos de ejemplo</figcaption>
+    </figure>
+  </div>
+
+  <section id="dia">
+    <h2>Un día, sin repetirlo todo</h2>
+    <p class="sub">Así se ve repartir la carga mental. Toca cada momento y mira la pantalla real que lo sostiene.</p>
+    <div class="day">
+      <div class="steps" role="tablist" aria-label="Momentos del día">
+        <button class="step" role="tab" aria-selected="true" data-img="assets/01-hoy.jpg" data-cap="Hoy: lo que sigue, con responsable visible · datos de ejemplo" data-alt="Pantalla Hoy de Super Mamá con lo que sigue">
+          <span class="hora">7:30 a.m. · Hoy claro</span>
+          <h3>Despiertas y el día ya está ordenado</h3>
+          <p>Lo que sigue aparece primero, con hora y responsable. No tienes que recordárselo a nadie de memoria.</p>
+          <span class="extra">«Recoger a Diego del kínder, 1:00 p.m.» — ya tiene nombre y hora.</span>
+        </button>
+        <button class="step" role="tab" aria-selected="false" data-img="assets/04-semana.jpg" data-cap="Semana: cada compromiso con quién lleva · datos de ejemplo" data-alt="Pantalla Semana de Super Mamá sin choques">
+          <span class="hora">Mediodía · Te toca / Yo voy</span>
+          <h3>«Te toca» se responde con «Yo voy»</h3>
+          <p>Cada compromiso lleva quién lo hace. Menos «ya te dije», más confirmación visible para los dos.</p>
+          <span class="extra"><span class="pill">Te toca: recoger a Sofía</span> <span class="pill ok">Yo voy ✓</span></span>
+        </button>
+        <button class="step" role="tab" aria-selected="false" data-img="assets/06-rutinas.jpg" data-cap="Rutinas: actividades fijas por hijo y familia · datos de ejemplo" data-alt="Pantalla Rutinas de Super Mamá">
+          <span class="hora">Tarde · Cambia el plan</span>
+          <h3>Cambia una hora y la rutina se ajusta</h3>
+          <p>Las actividades fijas viven en Rutinas, por hijo y por familia. El cambio se ve, no se persigue por chat.</p>
+          <span class="extra">8 actividades fijas, sin volver a capturarlas cada semana.</span>
+        </button>
+        <button class="step" role="tab" aria-selected="false" data-img="assets/07-super.jpg" data-cap="Súper y casa: la lista se manda por WhatsApp · datos de ejemplo" data-alt="Pantalla Súper y casa de Super Mamá">
+          <span class="hora">Noche · Noche tranquila</span>
+          <h3>El súper se manda, no se dicta</h3>
+          <p>La lista de la casa se arma durante el día y se envía por WhatsApp con el mensaje listo. Mañana no empieza de cero.</p>
+          <span class="extra">Falta, en camino y comprado: cada cosa en su estado.</span>
+        </button>
+      </div>
+      <figure class="phone" style="margin:0">
+        <img id="dayImg" src="assets/01-hoy.jpg" alt="Pantalla Hoy de Super Mamá con lo que sigue" width="760" height="1651">
+        <figcaption id="dayCap">Hoy: lo que sigue, con responsable visible · datos de ejemplo</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lo que hace por ti</h2>
+    <p class="sub">Funciones reales de la app que ya está en el App Store. Sin promesas de catálogo.</p>
+    <div class="grid">
+      <article class="card"><span class="tag">Hoy y Semana</span><h3>El día y la semana, sin choques</h3><p>Compromisos por hijo y por familia, con quién lleva a quién y aviso cuando algo se cruza.</p></article>
+      <article class="card"><span class="tag">Te toca · Yo voy</span><h3>Reparto con confirmación</h3><p>El aviso dice «Te toca: …» y la respuesta es «Yo voy». La carga deja de vivir solo en tu cabeza.</p></article>
+      <article class="card"><span class="tag">Rutinas</span><h3>Lo de siempre, una sola vez</h3><p>Escuela, kínder y actividades fijas quedan guardadas y se repiten solas cada semana.</p></article>
+      <article class="card"><span class="tag">Súper y casa</span><h3>La lista que se manda sola</h3><p>Escribe o dicta lo que falta y mándalo por WhatsApp con el mensaje listo, sin duplicar la lista.</p></article>
+      <article class="card"><span class="tag">Mascotas</span><h3>Emergencias nunca tras un paywall</h3><p>La ficha de emergencia de tu mascota se ve siempre, pagues Pro o no. Eso no se negocia.</p></article>
+      <article class="card soon"><span class="tag">En camino</span><h3>Auxiliares de la familia</h3><p>Pronto podrás invitar a quien te ayuda en casa con acceso mínimo y revocable, también sin iPhone. Todavía no es función de hoy: está marcado como lo que es, en camino.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>¿Otro organizador más?</h2>
+    <p class="sub">La diferencia no es tener más botones. Es quién carga el día.</p>
+    <div class="compare">
+      <div class="row head"><div>Lo que suele pasar</div><div>Con Super Mamá</div></div>
+      <div class="row"><div class="antes">Tú recuerdas, tú avisas, tú persigues por WhatsApp.</div><div>Cada compromiso tiene responsable y confirmación: «Te toca» → «Yo voy».</div></div>
+      <div class="row"><div class="antes">Un calendario que nadie revisa hasta que algo falla.</div><div>Hoy abre con lo que sigue y la semana avisa si hay choques.</div></div>
+      <div class="row"><div class="antes">Soporte y textos pensados para otro país y otro idioma.</div><div>Hecha en español, para la rutina real de una familia mexicana.</div></div>
+      <div class="row"><div class="antes">Lo urgente, detrás de la suscripción.</div><div>Las emergencias de tu mascota se ven siempre, sin pagar Pro.</div></div>
+    </div>
+  </section>
+
+  <section id="precio">
+    <h2>Un precio para la familia</h2>
+    <p class="sub">Pro familiar: una suscripción para repartir el día entre mamá y papá, sin letra chica escondida.</p>
+    <div class="prices">
+      <article class="price"><span class="nombre">Mensual</span><span class="monto">$99</span><span class="per">MXN al mes</span><p>Para probar sin compromiso de permanencia.</p></article>
+      <article class="price"><span class="nombre">Compromiso</span><span class="monto">$69</span><span class="per">MXN al mes</span><p>El mensual con compromiso: pagas menos cada mes.</p></article>
+      <article class="price destacado"><span class="badge">Pro familiar</span><span class="nombre">Anual</span><span class="monto">$499</span><span class="per">MXN al año</span><p>Todo el año repartido: sale a poco más de $41 al mes.</p></article>
+      <article class="price"><span class="nombre">Lifetime</span><span class="monto">$899</span><span class="per">MXN, una sola vez</span><p>Pagas una vez y es tuya. Sin renovaciones.</p></article>
+    </div>
+    <p class="nota">Precios en pesos mexicanos, cobrados por Apple en el App Store. Puedes cancelar la suscripción desde tu cuenta de Apple cuando quieras; desinstalar la app no cancela el cobro.</p>
+  </section>
+
+  <section>
+    <h2>Preguntas de mamá a mamá</h2>
+    <p class="sub">Las objeciones reales, respondidas antes de que pagues.</p>
+    <details><summary>¿Cómo cancelo si no me funciona?</summary><p>Desde tu cuenta de Apple, en Suscripciones, en menos de un minuto. Ojo honesto: desinstalar la app no cancela el cobro; hay que cancelar la suscripción en Apple. El plan Lifetime no se renueva nunca.</p></details>
+    <details><summary>¿Qué pasa con mis datos y mi privacidad?</summary><p>No necesitas crear una cuenta de IA para usarla. Lo que compartes con tu familia se comparte solo con quien invitas, y el acceso se puede revocar.</p></details>
+    <details><summary>¿Funciona en Android?</summary><p>Hoy Super Mamá es para iPhone. Los auxiliares sin iPhone están en camino: podrán entrar con un enlace y PIN, sin instalar nada de una tienda. Cuando esté listo lo diremos aquí, sin prometer fechas.</p></details>
+    <details><summary>¿Y si mi pareja usa Android?</summary><p>El reparto completo «Te toca / Yo voy» vive hoy entre iPhones con Super Mamá y Super Papá. La lista del súper sí se puede mandar por WhatsApp a cualquier teléfono, desde ya.</p></details>
+    <details><summary>¿Reemplaza a WhatsApp?</summary><p>No, y no lo intenta. WhatsApp sigue para platicar; Super Mamá guarda lo que no debería perderse en el chat: rutinas, responsables y confirmaciones.</p></details>
+    <details><summary>¿El precio es por persona?</summary><p>No: es Pro familiar. Una suscripción para la familia, no un cobro por cada quien que ayuda.</p></details>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2>Tu capa te está esperando</h2>
+      <p>Descarga Super Mamá y deja de ser la agenda de todos. El día se reparte; tú respiras.</p>
+      <a class="cta" href="https://apps.apple.com/mx/app/id6846924459" target="_blank" rel="noopener"><span><small>Descargar en el</small><span class="big">App Store</span></span></a>
+    </div>
+  </section>
+
+  <footer>Super Mamá · Hecha en México, en español · <a href="../privacidad/">Privacidad</a> · <a href="../soporte/">Soporte</a></footer>
+</div>
+<script>
+(function(){
+  var steps=document.querySelectorAll('.step'), img=document.getElementById('dayImg'), cap=document.getElementById('dayCap');
+  steps.forEach(function(s){
+    s.addEventListener('click',function(){
+      steps.forEach(function(x){x.setAttribute('aria-selected','false')});
+      s.setAttribute('aria-selected','true');
+      img.src=s.getAttribute('data-img'); img.alt=s.getAttribute('data-alt'); cap.textContent=s.getAttribute('data-cap');
+    });
+  });
+})();
+</script>
+</body>
+</html>
