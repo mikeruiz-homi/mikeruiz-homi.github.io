@@ -6,7 +6,7 @@
     <description>Síntesis accionable diaria de tecnología, productividad, finanzas personales y familia: un tema claro en pocos minutos, con capítulos y transcript. Presentado por las apps de AppsMike.</description>
     <language>es-MX</language>
     <copyright>© 2026 AppsMike · Mike Ruiz</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 09:49:59 -0600</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 07:00:49 -0600</lastBuildDate>
     <atom:link href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/feed.xml" rel="self" type="application/rss+xml" />
     <podcast:guid>e7b49b6c-9c1e-5a8b-8f2d-4c8e2a1b6d90</podcast:guid>
     <podcast:locked owner="soporte@mikeruiz.com.mx">yes</podcast:locked>
@@ -22,6 +22,50 @@
       <itunes:category text="Entrepreneurship" />
     </itunes:category>
     <itunes:category text="Technology" />
+    <item>
+      <title>Compras de diciembre sin enero de terror: regalos, MSI y fecha de pago</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/compras-de-diciembre-sin-enero-de-terror/</link>
+      <guid isPermaLink="false">mikepack-original:compras-de-diciembre-sin-enero-de-terror</guid>
+      <pubDate>Tue, 22 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Educación general: cómo comprar en diciembre sin que enero salga carísimo, mapeando cortes y fechas de pago, usando meses sin intereses con cabeza y viendo hoy el total de enero.
+
+Franquicia MikeCash · Semana 2 · presentado por MikeCash
+
+Conoce MikeCash: https://go.mikeruiz.com.mx/go/mikecash?ep=compras-de-diciembre-sin-enero-de-terror
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/compras-de-diciembre-sin-enero-de-terror/
+
+Descargar pack ZIP para MikePack: https://go.mikeruiz.com.mx/pack/compras-de-diciembre-sin-enero-de-terror</description>
+      <enclosure url="https://go.mikeruiz.com.mx/audio/compras-de-diciembre-sin-enero-de-terror.mp3" length="10930221" type="audio/mpeg" />
+      <itunes:duration>683</itunes:duration>
+      <itunes:episode>21</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/compras-de-diciembre-sin-enero-de-terror.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/compras-de-diciembre-sin-enero-de-terror.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/compras-de-diciembre-sin-enero-de-terror.vtt" type="text/vtt" language="es" />
+    </item>
+    <item>
+      <title>Captura la idea antes de que se te escape: tu voz como cuaderno</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/captura-la-idea-antes-de-que-se-te-escape/</link>
+      <guid isPermaLink="false">mikepack-original:captura-la-idea-antes-de-que-se-te-escape</guid>
+      <pubDate>Mon, 21 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Cómo capturar ideas manejando o caminando sin usar el teléfono: voz a texto sin internet, el hábito de 30 segundos con título primero y la acción de dictar tres ideas hoy.
+
+MikePack Hoy · Semana 2 · presentado por MikeVoice
+
+Descarga MikeVoice: https://go.mikeruiz.com.mx/go/mikevoice?ep=captura-la-idea-antes-de-que-se-te-escape
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/captura-la-idea-antes-de-que-se-te-escape/
+
+Descargar pack ZIP para MikePack: https://go.mikeruiz.com.mx/pack/captura-la-idea-antes-de-que-se-te-escape</description>
+      <enclosure url="https://go.mikeruiz.com.mx/audio/captura-la-idea-antes-de-que-se-te-escape.mp3" length="5029677" type="audio/mpeg" />
+      <itunes:duration>314</itunes:duration>
+      <itunes:episode>20</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/captura-la-idea-antes-de-que-se-te-escape.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/captura-la-idea-antes-de-que-se-te-escape.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/captura-la-idea-antes-de-que-se-te-escape.vtt" type="text/vtt" language="es" />
+    </item>
     <item>
       <title>Radar: 5 trucos de la semana</title>
       <link>https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos-semana-1/</link>
