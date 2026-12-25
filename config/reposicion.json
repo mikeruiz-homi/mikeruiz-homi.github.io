@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "moduloActivo": true,
+  "moduloActivo": false,
   "proveedores": {
     "sorianaAdmitad": { "activo": false },
     "mercadoLibre": { "activo": false },
