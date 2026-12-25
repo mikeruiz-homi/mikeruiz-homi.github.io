@@ -1,0 +1,25 @@
+{
+  "esquema": 1,
+  "moduloActivo": true,
+  "proveedores": {
+    "sorianaAdmitad": { "activo": false },
+    "mercadoLibre": { "activo": false },
+    "amazonMX": {
+      "activo": true,
+      "modo": "provisional",
+      "plantillaBusqueda": "https://www.amazon.com.mx/s?k={consulta}",
+      "apagarSiActivo": ["sorianaAdmitad"]
+    },
+    "tiendaLocalWhatsApp": { "activo": true }
+  },
+  "categorias": {
+    "mascota": ["mercadoLibre", "amazonMX", "sorianaAdmitad", "tiendaLocalWhatsApp"],
+    "piel": ["mercadoLibre", "amazonMX", "tiendaLocalWhatsApp"],
+    "despensa": ["sorianaAdmitad", "amazonMX", "tiendaLocalWhatsApp"],
+    "regalo": ["mercadoLibre", "amazonMX", "tiendaLocalWhatsApp"],
+    "bebe": ["sorianaAdmitad", "mercadoLibre", "amazonMX", "tiendaLocalWhatsApp"],
+    "hogar": ["sorianaAdmitad", "mercadoLibre", "amazonMX", "tiendaLocalWhatsApp"]
+  },
+  "comisiones": [],
+  "medicion": { "enviar": false, "url": "" }
+}
