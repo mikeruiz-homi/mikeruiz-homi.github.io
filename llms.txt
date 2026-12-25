@@ -24,9 +24,9 @@
 
   Precios (MXN): Gratis, 1 tarjeta con recordatorios. Pro $69 al mes con compromiso de 12 meses ($828 en total); $799 al año con el primer mes gratis; $99 al mes sin compromiso con 7 días gratis para usuarios nuevos/elegibles (luego $99/mes, cancela cuando quieras); una sola prueba introductoria por persona en el grupo; Lifetime $1,699 en un pago.
 
-  No presta dinero, no lo mueve, no paga automáticamente ni da asesoría financiera. La lectura de PDF está probada con estados de Banorte e Invex; otros formatos usan un lector genérico que se debe revisar.
+  No presta dinero, no lo mueve, no paga automáticamente ni da asesoría financiera. La lectura de PDF está entrenada con formatos reales de BBVA, Banorte, Santander e Invex; otros formatos usan un lector genérico que se debe revisar.
 
-  Guías: [varias tarjetas](https://apps.mikeruiz.com.mx/mikecash/tarjetas/), [pagos e intereses](https://apps.mikeruiz.com.mx/mikecash/pagos-e-intereses/), [qué tarjeta usar hoy](https://apps.mikeruiz.com.mx/mikecash/mejor-tarjeta-hoy/), [meses sin intereses](https://apps.mikeruiz.com.mx/mikecash/meses-sin-intereses/), [seguridad y privacidad](https://apps.mikeruiz.com.mx/mikecash/seguridad-y-privacidad/), [precios y funciones](https://apps.mikeruiz.com.mx/mikecash/precios-y-funciones/), [bancos y lectura PDF](https://apps.mikeruiz.com.mx/mikecash/bancos/) (Banorte e Invex probados con formatos reales; BBVA y Santander lector genérico con revisión; MikeCash independiente, sin afiliación bancaria).
+  Guías: [varias tarjetas](https://apps.mikeruiz.com.mx/mikecash/tarjetas/), [pagos e intereses](https://apps.mikeruiz.com.mx/mikecash/pagos-e-intereses/), [qué tarjeta usar hoy](https://apps.mikeruiz.com.mx/mikecash/mejor-tarjeta-hoy/), [meses sin intereses](https://apps.mikeruiz.com.mx/mikecash/meses-sin-intereses/), [seguridad y privacidad](https://apps.mikeruiz.com.mx/mikecash/seguridad-y-privacidad/), [precios y funciones](https://apps.mikeruiz.com.mx/mikecash/precios-y-funciones/), [bancos y lectura PDF](https://apps.mikeruiz.com.mx/mikecash/bancos/) (BBVA, Banorte, Santander e Invex entrenados con formatos reales; MikeCash independiente, sin afiliación bancaria).
 
   Herramientas en el navegador: [días sin intereses](https://apps.mikeruiz.com.mx/mikecash/calculadora/), [pago sin intereses vs mínimo](https://apps.mikeruiz.com.mx/mikecash/calculadora/pago-sin-intereses/), [simulador MSI](https://apps.mikeruiz.com.mx/mikecash/calculadora/simulador-msi/), [crédito disponible](https://apps.mikeruiz.com.mx/mikecash/calculadora/credito-disponible/), [costo de atraso](https://apps.mikeruiz.com.mx/mikecash/calculadora/costo-de-atraso/). [Comparativa de apps](https://apps.mikeruiz.com.mx/mikecash/comparativa/) y [50 preguntas](https://apps.mikeruiz.com.mx/mikecash/preguntas/).
 
@@ -72,7 +72,7 @@
 
   Origen: nació de escuchar más de diez horas a la semana de videos largos de negocios, inteligencia artificial y desarrollo personal, y de perder el punto exacto al manejar.
 
-- [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de cabeza el día de la semana de fechas entre 2000 y 2099 con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos. Ya disponible en el App Store: https://apps.apple.com/mx/app/mikefecha/id6845657174 (gratis, con desbloqueo único de $99 MXN).
+- [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de memoria el día de la semana de fechas entre 2000 y 2099, sin abrir el calendario, con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos. Ya disponible en el App Store: https://apps.apple.com/mx/app/mikefecha/id6845657174 (gratis, con desbloqueo único de $99 MXN).
 
   Precio (MXN): gratis la primera lección y 5 fechas al día; método completo con desbloqueo único de $99.
 
@@ -86,7 +86,7 @@
   - [Calculadora](https://apps.mikeruiz.com.mx/mikefecha/calculadora/)
   - [Preguntas](https://apps.mikeruiz.com.mx/mikefecha/preguntas/)
 
-  Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de cabeza, con un método y pistas para recordar, qué día de la semana cae una fecha.
+  Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de memoria, sin abrir el calendario, con un método y pistas para recordar, qué día de la semana cae una fecha.
 
 - [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone (iOS 17+) que guarda lo que copias, lee el texto de tus capturas y, con Pro, te deja pegarlo desde un teclado propio y sincronizar con tu Mac de forma privada. Sin cuenta. Ya disponible en el App Store: https://apps.apple.com/mx/app/id6842184880 (gratis, con compras dentro de la app).
 
