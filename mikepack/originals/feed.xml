@@ -6,7 +6,7 @@
     <description>Síntesis accionable diaria de tecnología, productividad, finanzas personales y familia: un tema claro en pocos minutos, con capítulos y transcript. Presentado por las apps de AppsMike.</description>
     <language>es-MX</language>
     <copyright>© 2026 AppsMike · Mike Ruiz</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 07:00:09 -0600</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 07:00:20 -0600</lastBuildDate>
     <atom:link href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/feed.xml" rel="self" type="application/rss+xml" />
     <podcast:guid>e7b49b6c-9c1e-5a8b-8f2d-4c8e2a1b6d90</podcast:guid>
     <podcast:locked owner="soporte@mikeruiz.com.mx">yes</podcast:locked>
@@ -22,6 +22,28 @@
       <itunes:category text="Entrepreneurship" />
     </itunes:category>
     <itunes:category text="Technology" />
+    <item>
+      <title>Radar: 5 trucos de la semana</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos-semana-2/</link>
+      <guid isPermaLink="false">mikepack-original:radar-5-trucos-semana-2</guid>
+      <pubDate>Sat, 26 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Cinco trucos cortos de la Semana 2: título primero al dictar, suma tu enero hoy, tres juegos de carretera, manda el gracias hoy y el ancla domingo de 2027, con recopilatorio y adelanto de la Semana 3.
+
+Radar · Semana 2 · presentado por MikePack
+
+Conoce MikePack: https://go.mikeruiz.com.mx/go/mikepack?ep=radar-5-trucos-semana-2
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/radar-5-trucos-semana-2/
+
+Descargar pack ZIP para MikePack: https://go.mikeruiz.com.mx/pack/radar-5-trucos-semana-2</description>
+      <enclosure url="https://go.mikeruiz.com.mx/audio/radar-5-trucos-semana-2.mp3" length="4420653" type="audio/mpeg" />
+      <itunes:duration>276</itunes:duration>
+      <itunes:episode>24</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos-semana-2.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos-semana-2.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/radar-5-trucos-semana-2.vtt" type="text/vtt" language="es" />
+    </item>
     <item>
       <title>¿Qué día cae todo en 2027? Fechas que tu familia sí va a preguntar</title>
       <link>https://apps.mikeruiz.com.mx/mikepack/originals/que-dia-cae-todo-en-2027/</link>
