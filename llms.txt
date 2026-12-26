@@ -2,7 +2,7 @@
 
 > AppsMike es la marca de apps para iPhone de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México. Sus apps hacen una cosa, no piden cuenta y guardan tus datos en tu teléfono.
 >
-> Catálogo de 9 apps: ya en el App Store MikeCash, MikeVoice, MikeFecha, MikeFrames, Super Mamá, EKA, MikeClipboard y Super Papá; MikePack, la siguiente app de la familia, llega pronto al App Store. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
+> Catálogo de 9 apps: ya en el App Store MikeCash, MikeVoice, MikeFecha, MikeFrames, Super Mamá, EKA, MikeClipboard y Super Papá; MikePack, la siguiente app de la familia, llega pronto al App Store. Domingo en Casa, marca hermana de AppsMike, ya está publicada en el App Store: historias de familia y amigos en su propia voz, gratis. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
 
 ## Apps
 
@@ -127,6 +127,10 @@
   - [Privacidad de Super Familia](https://apps.mikeruiz.com.mx/superfamilia/privacidad/)
   - [Términos de uso de Super Familia](https://apps.mikeruiz.com.mx/superfamilia/terminos/)
   - [Preguntas de Super Familia](https://apps.mikeruiz.com.mx/superfamilia/preguntas/)
+
+- [Domingo en Casa](https://apps.mikeruiz.com.mx/domingo/): marca hermana de AppsMike. Historias de familia y amigos en su propia voz: no le pidas que escriba su vida, déjala contarla. Modo Visita con una pregunta a la vez en letra grande, para grabar en persona y sin internet; conversación guiada por voz; invitación a grabar desde la web con link y PIN, sin app ni cuenta; transcripción en español conservando el audio original; álbum, versiones de cada familiar lado a lado y la semana de la familia; preguntas que la familia deja para sus mayores; Face ID para las voces e historias; libro familiar exportable en PDF o ZIP (la app genera los archivos, no imprime ni envía libros). Sin cuentas ni publicidad; las historias se guardan en el iPhone y solo lo grabado desde un link pasa por el servidor. Gratis, sin compras dentro de la app. Ya disponible en el App Store: https://apps.apple.com/mx/app/domingo-en-casa/id6851325424
+
+  Qué no hace: no inventa recuerdos (si no está grabado, lo dice y ofrece grabarlo), no imprime ni envía libros, no tiene chat abierto ni contenido público.
 
 ## Ayuda
 
