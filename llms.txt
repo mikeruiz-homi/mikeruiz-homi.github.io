@@ -88,6 +88,15 @@
 
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de memoria, sin abrir el calendario, con un método y pistas para recordar, qué día de la semana cae una fecha.
 
+- [MikePrecio](https://apps.mikeruiz.com.mx/mikeprecio/): app para iPhone (iOS 17+) que lee precios con la cámara y los convierte a tu moneda sumando el tax que la etiqueta no trae (tax por ciudad en 18 ciudades de EE. UU. con fuente oficial). Modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas (más caro o más barato ya con tax), alerta de pago en moneda local, comisión de tarjeta y compras del viaje contra franquicia. Todo el reconocimiento corre en el iPhone, sin cuenta ni rastreo; sin internet convierte con el último tipo de cambio guardado. En pruebas, muy pronto en el App Store: todavía no se puede descargar. En camino: todas las divisas con rublos, fuente de cambio elegible, descuentos bien leídos y promos del día a día en México (2x1, 3x2, segundo al 50%, precio por litro/kilo/pieza).
+
+  Gratis: cámara con conversión y tax editable, comparador, alerta de moneda local, Restaurante y exportar. Pro: tax por ciudad, comisión de tarjeta, franquicia e historial completo. Precios de Pro por anunciar con el lanzamiento.
+
+  - [Privacidad de MikePrecio](https://apps.mikeruiz.com.mx/mikeprecio/privacidad/)
+  - [Términos de uso de MikePrecio](https://apps.mikeruiz.com.mx/mikeprecio/terminos/)
+
+  Origen: Mike lo soñó viajando, una app que con la cámara convierte en tiempo real los precios que ve, de dólares a pesos, con una queja: en EE. UU. el precio no trae el tax incluido, «ves veinte dólares y acabas pagando más».
+
 - [MikeClipboard](https://apps.mikeruiz.com.mx/mikeclipboard/): app para iPhone (iOS 17+) que guarda lo que copias, lee el texto de tus capturas y, con Pro, te deja pegarlo desde un teclado propio y sincronizar con tu Mac de forma privada. Sin cuenta. Ya disponible en el App Store: https://apps.apple.com/mx/app/id6842184880 (gratis, con compras dentro de la app).
 
   Precio (MXN): Gratis, los últimos 10 copiados, OCR, 3 tableros y 10 textos fijados dentro de la app, sin teclado. Pro $39 al mes con compromiso de 12 meses ($468 en total), $349 al año con 1 mes de prueba, $49 al mes sin compromiso, o $799 de por vida.

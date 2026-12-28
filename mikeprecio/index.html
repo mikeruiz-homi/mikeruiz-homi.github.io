@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MikePrecio: apunta la cámara al precio y velo en tu moneda, ya con tax</title>
+  <meta name="description" content="App para iPhone que lee precios con la cámara y los convierte a tu moneda sumando el tax que la etiqueta no trae. Compara el mismo producto entre tiendas. En pruebas, muy pronto.">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikeprecio/">
+  <meta name="theme-color" content="#081711">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:title" content="¿Cuánto es en pesos? Ya con tax.">
+  <meta property="og:description" content="Apunta la cámara al precio y velo en tu moneda, con el tax que la etiqueta no trae ya sumado. Compara el mismo producto entre tiendas. En pruebas, muy pronto.">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikeprecio/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikeprecio/assets/og.jpg?v=2026-12-28">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ícono verde con una M lima y dos etiquetas de precio que se intercambian, junto al texto «¿Cuánto es en pesos? Ya con tax.»">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="¿Cuánto es en pesos? Ya con tax.">
+  <meta name="twitter:description" content="Apunta la cámara al precio y velo en tu moneda, con el tax que la etiqueta no trae ya sumado. Compara el mismo producto entre tiendas. En pruebas, muy pronto.">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikeprecio/assets/og.jpg?v=2026-12-28">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://apps.mikeruiz.com.mx/mikeprecio/#app",
+        "name": "MikePrecio",
+        "url": "https://apps.mikeruiz.com.mx/mikeprecio/",
+        "description": "App para iPhone que lee precios con la cámara y los convierte a tu moneda sumando el tax que la etiqueta no trae. Compara el mismo producto entre tiendas y calcula el costo real con tax por ciudad, comisión de tarjeta y alerta de pago en moneda local. En pruebas, muy pronto.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "iOS 17 o posterior",
+        "softwareVersion": "1.0",
+        "inLanguage": "es-MX",
+        "image": "https://apps.mikeruiz.com.mx/mikeprecio/assets/icon-512.png",
+        "dateModified": "2026-12-28",
+        "publisher": { "@id": "https://apps.mikeruiz.com.mx/#org" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AppsMike", "item": "https://apps.mikeruiz.com.mx/" },
+          { "@type": "ListItem", "position": 2, "name": "MikePrecio", "item": "https://apps.mikeruiz.com.mx/mikeprecio/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "¿Ya se puede descargar MikePrecio?", "acceptedAnswer": { "@type": "Answer", "text": "Todavía no. MikePrecio está en pruebas y muy pronto llegará al App Store. Esta página se actualizará con el enlace de descarga en cuanto la ficha pública exista." } },
+          { "@type": "Question", "name": "¿Qué hace MikePrecio?", "acceptedAnswer": { "@type": "Answer", "text": "Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, alerta para pagar en moneda local y conversor manual." } },
+          { "@type": "Question", "name": "¿Por qué el precio de la etiqueta no es el que pagas en Estados Unidos?", "acceptedAnswer": { "@type": "Answer", "text": "Porque en Estados Unidos el impuesto de venta (tax) no viene incluido en la etiqueta: se suma en la caja y cambia según la ciudad. MikePrecio lo suma antes de convertir, con tasas por ciudad, para que sepas cuánto cuesta de verdad." } },
+          { "@type": "Question", "name": "¿Cómo compara el mismo producto entre dos tiendas?", "acceptedAnswer": { "@type": "Answer", "text": "Guardas el producto con su foto y su precio ya convertido. Cuando lo ves en otra tienda, la app lo reconoce —por código de barras, por el texto de la etiqueta o por parecido de la foto, pidiéndote confirmación— y te dice si ahí es más caro o más barato, ya con tax." } },
+          { "@type": "Question", "name": "¿Funciona sin internet?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. La lectura de precios se hace en tu iPhone y el tipo de cambio se guarda con su fecha, así que sin internet convierte con el último cambio conocido y te dice de cuándo es." } },
+          { "@type": "Question", "name": "¿Mis fotos y precios salen de mi iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "No. El reconocimiento de precios y productos corre en el dispositivo, sin cuenta y sin rastreo. Tus productos guardados, tu historial y tus compras del viaje se quedan en tu iPhone, y puedes exportarlos o borrarlos cuando quieras." } },
+          { "@type": "Question", "name": "¿Qué es gratis y qué es Pro?", "acceptedAnswer": { "@type": "Answer", "text": "Gratis: la cámara con conversión y tax editable, el comparador entre tiendas, la alerta de pago en moneda local, el modo Restaurante y exportar tus datos. Pro suma el tax automático por ciudad, la comisión de tu tarjeta, el control de franquicia de aduana y el historial completo." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8.5" r="1.6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<div class="strip">
+  <div class="wrap">
+    <a class="strip-home" href="/">
+      <svg class="strip-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1E1E25"/><polygon points="12,50 12,14 21,14 21,50" fill="#F4F2EE"/><polygon points="21,14 32,31 32,45 21,28" fill="#A9A49A"/><polygon points="32,31 43,14 43,28 32,45" fill="#D9D4CA"/><polygon points="43,14 52,14 52,50 43,50" fill="#F4F2EE"/><polygon points="43,14 52,14 52,19 43,19" fill="#E8A54B"/></svg>
+      AppsMike
+    </a>
+    <span class="strip-note">Una app de AppsMike</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MikePrecio, ir al inicio">
+      <img decoding="async" src="assets/img/icon-68.webp" srcset="assets/img/icon-34.webp 34w, assets/img/icon-68.webp 68w" sizes="34px" alt="" width="34" height="34">
+      <span>MikePrecio</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#origen">Historia</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#comparador">Comparador</a>
+      <a href="#dia-a-dia">Día a día</a>
+      <a href="#planes">Gratis y Pro</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="hero" id="inicio">
+    <div class="wrap fila">
+      <div class="col-texto">
+        <span class="eyebrow">En pruebas · Muy pronto en el App Store</span>
+        <h1>¿Cuánto es en pesos? <span class="grad">Ya con tax.</span></h1>
+        <p class="sub">MikePrecio es una app para iPhone: apuntas la cámara a un precio en dólares —o en la moneda que sea— y te lo muestra en la tuya, <strong>con el tax que la etiqueta no trae ya sumado</strong>. Sin teclear, sin calculadora, sin sorpresas en la caja.</p>
+        <p class="sub">En Estados Unidos ves veinte dólares y acabas pagando más. Aquí ves el número completo desde la etiqueta.</p>
+        <div class="actions">
+          <span class="btn" aria-disabled="true">Muy pronto en el App Store</span>
+          <p class="cta-note">Para iPhone · iOS 17 o posterior · Todavía no se puede descargar: está en pruebas.</p>
+        </div>
+      </div>
+      <div class="col-visual">
+        <figure class="captura" style="max-width:320px;width:100%">
+          <img src="assets/img/tienda-640.webp" srcset="assets/img/tienda-360.webp 360w, assets/img/tienda-640.webp 640w" sizes="(max-width:900px) 80vw, 320px" alt="Pantalla de MikePrecio en modo Tienda: la etiqueta dice $20.00 con «Tax not included» y el chip junto al precio muestra $389.70 MXN ya con tax." width="640" height="1391" fetchpriority="high">
+          <figcaption>Modo Tienda: el chip en pesos, ya con tax, junto al precio. Captura de la app en pruebas, con tipo de cambio de demostración.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Lo esencial">
+    <div class="wrap">
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-cam"/></svg>Lee el precio con la cámara, en vivo</li>
+        <li><svg aria-hidden="true"><use href="#i-tag"/></svg>Suma el tax antes de convertir</li>
+        <li><svg aria-hidden="true"><use href="#i-swap"/></svg>Compara el mismo producto entre tiendas</li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Todo en tu iPhone: sin cuenta ni rastreo</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="origen-banda" id="origen">
+    <div class="wrap reveal">
+      <span class="eyebrow">Así nació</span>
+      <h2 class="h2">Un sueño de viaje, <span class="grad">hecho app</span></h2>
+      <div class="origen-grid">
+        <div class="origen-col">
+          <h3>El sueño</h3>
+          <p>Mike lo soñó viajando: una app que con la cámara convierte en tiempo real los precios que vas viendo, que sabe dónde estás y te pasa los dólares a pesos —o a la moneda que quieras— sin que teclees nada.</p>
+          <p>Y con una queja clara: en Estados Unidos el precio no trae el tax incluido. «Ves veinte dólares y acabas pagando más.»</p>
+        </div>
+        <div class="origen-col">
+          <h3>La app</h3>
+          <p>Ese mismo día se construyó. MikePrecio lee la etiqueta, suma el tax de la ciudad donde estás y te pone el total en tu moneda junto al precio, en un chip que se queda pegado a la etiqueta.</p>
+          <p>Mike la probó en su iPhone apuntando a un video de una tienda en Estados Unidos: una etiqueta de $35.00 se convirtió en $756.20 MXN ya con tax. Funcionó a la primera.</p>
+        </div>
+      </div>
+      <p class="origen-cierre">Hay quienes sueñan con publicar libros. Mike soñaba con publicar sus propias apps. Esta nació de un sueño de viaje, literal.</p>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Cómo funciona</span>
+        <h2 class="h2">Tres pasos, <span class="grad">cero tecleo</span></h2>
+      </div>
+      <div class="bento reveal">
+        <div class="tile">
+          <h3>1 · Apunta</h3>
+          <p>Abre la cámara y apunta a la etiqueta, al menú o a la cuenta. MikePrecio reconoce los precios en vivo, incluidos los centavos chiquitos en superíndice de las etiquetas de tienda.</p>
+        </div>
+        <div class="tile">
+          <h3>2 · Suma el tax</h3>
+          <p>Antes de convertir, suma el impuesto que la etiqueta no trae: tax por ciudad en 18 ciudades de Estados Unidos con tasas de fuente oficial —Houston, Los Ángeles, Nueva York, Chicago, Las Vegas, Phoenix y más— o el porcentaje que tú ajustes.</p>
+        </div>
+        <div class="tile">
+          <h3>3 · Lee tu moneda</h3>
+          <p>El chip junto a cada precio te dice cuánto es en tu moneda ya con todo. Tócalo y ves el desglose completo: etiqueta, tax, tipo de cambio y comisión de tu tarjeta si la configuras.</p>
+        </div>
+      </div>
+      <div class="galeria reveal">
+        <figure class="captura">
+          <img loading="lazy" decoding="async" src="assets/img/desglose-640.webp" srcset="assets/img/desglose-360.webp 360w, assets/img/desglose-640.webp 640w" sizes="200px" alt="Desglose de un precio: etiqueta $20.00 USD, tax 8.25% de $1.65, total en tienda $21.65 USD y convertido $389.70 MXN." width="640" height="1391">
+          <figcaption>El desglose, peso por peso</figcaption>
+        </figure>
+        <figure class="captura">
+          <img loading="lazy" decoding="async" src="assets/img/menu-640.webp" srcset="assets/img/menu-360.webp 360w, assets/img/menu-640.webp 640w" sizes="200px" alt="Modo Menú: cada platillo del menú trae su chip en pesos ya con tax, por ejemplo pancakes $9.50 → $185.04 MXN." width="640" height="1391">
+          <figcaption>Modo Menú, platillo por platillo</figcaption>
+        </figure>
+        <figure class="captura">
+          <img loading="lazy" decoding="async" src="assets/img/restaurante-640.webp" srcset="assets/img/restaurante-360.webp 360w, assets/img/restaurante-640.webp 640w" sizes="200px" alt="Modo Restaurante: consumo, tax, propina y total en dólares y pesos, dividido entre dos personas." width="640" height="1391">
+          <figcaption>Restaurante: tax, propina y división</figcaption>
+        </figure>
+        <figure class="captura">
+          <img loading="lazy" decoding="async" src="assets/img/guardar-640.webp" srcset="assets/img/guardar-360.webp 360w, assets/img/guardar-640.webp 640w" sizes="200px" alt="Guardar producto: foto de la etiqueta, nombre del producto y precio ya con tax en pesos, con la nota de que la foto se queda solo en el iPhone." width="640" height="1391">
+          <figcaption>Guarda el producto con su foto</figcaption>
+        </figure>
+        <figure class="captura">
+          <img loading="lazy" decoding="async" src="assets/img/comparador-barato-640.webp" srcset="assets/img/comparador-barato-360.webp 360w, assets/img/comparador-barato-640.webp 640w" sizes="200px" alt="Comparador: el mismo producto a $19.99 en otra tienda, con el aviso de que aquí es $97.38 MXN más barato ya con tax." width="640" height="1391">
+          <figcaption>«Aquí es más barato», ya con tax</figcaption>
+        </figure>
+        <figure class="captura">
+          <img loading="lazy" decoding="async" src="assets/img/comparador-caro-640.webp" srcset="assets/img/comparador-caro-360.webp 360w, assets/img/comparador-caro-640.webp 640w" sizes="200px" alt="Comparador: el mismo producto a $29.99 en otra tienda, con el aviso de que aquí es $97.38 MXN más caro ya con tax." width="640" height="1391">
+          <figcaption>Y también te avisa si es más caro</figcaption>
+        </figure>
+      </div>
+      <p class="footnote">Capturas reales de la app en pruebas. El tipo de cambio de las capturas es de demostración; en tu iPhone usa el cambio del día y, sin internet, el último que guardó, con su fecha.</p>
+    </div>
+  </section>
+
+  <section id="comparador">
+    <div class="wrap fila">
+      <div class="col-texto reveal">
+        <span class="eyebrow">Comparador entre tiendas</span>
+        <h2 class="h2">¿Lo compro aquí <span class="grad">o en la otra tienda?</span></h2>
+        <p class="lead">Ves algo que te gusta, lo guardas con su foto y su precio ya convertido. En la siguiente tienda, apuntas la cámara al mismo producto y MikePrecio te dice si ahí es <strong>más caro o más barato, ya con tax</strong>, y por cuánto.</p>
+        <p class="lead">Lo reconoce por el código de barras, por el texto de la etiqueta o por el parecido de la foto —y si no está seguro, te pregunta antes de afirmar—. Todo se compara en tu iPhone: ninguna foto sale de ahí.</p>
+      </div>
+      <div class="col-visual reveal">
+        <div class="card">
+          <span class="card-label">Ejemplo real de la app en pruebas</span>
+          <div class="explica">
+            <strong>Tienda A · $24.99 USD</strong>
+            <span>Guardado: $486.90 MXN ya con tax.</span>
+          </div>
+          <div class="explica">
+            <strong>Tienda B · $19.99 USD</strong>
+            <span>Aquí es <b>$97.38 MXN más barato</b> (20%), ya con tax.</span>
+          </div>
+          <div class="explica">
+            <strong>Tienda C · $29.99 USD</strong>
+            <span>Aquí es <b>$97.38 MXN más caro</b> (20%), ya con tax.</span>
+          </div>
+          <span class="demo-fija">Con tipo de cambio de demostración. En la app, ambos precios se comparan al cambio de hoy.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dia-a-dia">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">En camino</span>
+        <h2 class="h2">Ya no nada más es para viajes: <span class="grad">es para el día a día en las tiendas</span></h2>
+        <p class="lead" style="max-width:760px;margin-top:14px">La siguiente versión aprende a leer las promos de las tiendas de México, sin convertir moneda: apuntas a la etiqueta y te dice cuánto te cuesta de verdad cada pieza.</p>
+      </div>
+      <div class="bento reveal" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <div class="tile">
+          <h3>2x1 y 3x2</h3>
+          <p>Precio efectivo por pieza, para saber si la promo conviene o solo suena bien.</p>
+        </div>
+        <div class="tile">
+          <h3>Segundo al 50%</h3>
+          <p>El promedio real de los dos, sin hacer la cuenta de cabeza en el pasillo.</p>
+        </div>
+        <div class="tile">
+          <h3>3 por $99</h3>
+          <p>Cuánto sale cada uno y cómo se compara con la tienda de enfrente, con el mismo comparador.</p>
+        </div>
+        <div class="tile">
+          <h3>Monitor de precios por tienda</h3>
+          <p>Marca un producto para vigilarlo —la botella de tequila en H-E-B, por ejemplo— y al entrar a la tienda la app te recuerda: «la última vez estaba en tanto, ¿la checas?». Con su historial local te dice si bajó 15% o si lleva toda la semana igual. Sin cuenta: el historial vive en tu iPhone.</p>
+        </div>
+        <div class="tile">
+          <h3>Precio por unidad: $/litro, $/kilo, $/pieza</h3>
+          <p>Leche de 1.5 L contra leche de 1 L: ¿cuál es más barata de verdad? MikePrecio normaliza marcas y tamaños al precio por unidad —con la promo ya aplicada— y ordena el comparador por unidad, para que veas qué promoción conviene más.</p>
+        </div>
+      </div>
+      <p class="footnote" style="margin-top:16px">En camino en la versión 1.1, junto con todas las divisas —incluidos los rublos—, la fuente del tipo de cambio a elegir y los descuentos bien leídos en la etiqueta. Sin fecha prometida: sale cuando esté bien hecho.</p>
+    </div>
+  </section>
+
+  <section id="privacidad">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Privacidad</span>
+        <h2 class="h2">Tu cámara, <span class="grad">tus precios, tu iPhone</span></h2>
+      </div>
+      <div class="priv reveal">
+        <div class="tile">
+          <h3>Qué se queda en tu iPhone</h3>
+          <p>La lectura de precios y el reconocimiento de productos corren en el dispositivo. Tus productos guardados, tu historial, tus compras del viaje y tu ubicación para elegir la ciudad del tax no salen de ahí. Sin cuenta y sin rastreo.</p>
+        </div>
+        <div class="tile">
+          <h3>Qué sale</h3>
+          <p>Solo la consulta del tipo de cambio del día, sin tus fotos ni tus precios. Y si no hay internet, la app convierte con el último cambio guardado y te dice de qué fecha es.</p>
+        </div>
+      </div>
+      <p class="footnote">Exportar lo tuyo y borrarlo siempre está accesible, gratis. Lee la <a href="privacidad/">privacidad completa</a>.</p>
+    </div>
+  </section>
+
+  <section id="planes">
+    <div class="wrap">
+      <div class="reveal" style="text-align:center">
+        <span class="eyebrow">Gratis y Pro</span>
+        <h2 class="h2">Empieza gratis. <span class="grad">Pro cuando viajas en serio.</span></h2>
+      </div>
+      <div class="plans reveal">
+        <div class="price-card">
+          <span class="plan-name">Gratis</span>
+          <p class="commit">Para saber cuánto es, ya con tax, en cualquier tienda.</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Cámara en vivo: Tienda, Menú y Restaurante</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Conversión con tax editable</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Comparador del mismo producto entre tiendas</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Alerta «paga en moneda local» contra la trampa de la terminal</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Conversor manual e historial reciente</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Exportar y borrar tus datos, siempre</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <span class="plan-name">Pro</span>
+          <p class="commit">El costo real completo, sin ajustar nada a mano.</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tax automático por ciudad (18 ciudades de EE. UU., fuente oficial)</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Comisión de tu tarjeta sumada al total</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Compras del viaje contra tu franquicia de aduana</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Historial completo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>En camino: ver el precio en varias monedas a la vez</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footnote" style="text-align:center;margin-top:18px">Los precios de Pro se anunciarán con el lanzamiento. Lo gratis no caduca.</p>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap faq reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="h2">Preguntas, <span class="grad">con respuesta directa</span></h2>
+      <details>
+        <summary>¿Ya se puede descargar MikePrecio?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Todavía no. Está en pruebas y muy pronto llegará al App Store. Esta página se actualizará con el enlace de descarga en cuanto la ficha pública exista.</p>
+      </details>
+      <details>
+        <summary>¿Qué hace MikePrecio?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, alerta para pagar en moneda local y conversor manual.</p>
+      </details>
+      <details>
+        <summary>¿Por qué el precio de la etiqueta no es el que pagas en Estados Unidos?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Porque el impuesto de venta (tax) no viene incluido en la etiqueta: se suma en la caja y cambia según la ciudad. MikePrecio lo suma antes de convertir, con tasas por ciudad, para que sepas cuánto cuesta de verdad.</p>
+      </details>
+      <details>
+        <summary>¿Cómo compara el mismo producto entre dos tiendas?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Guardas el producto con su foto y su precio ya convertido. Cuando lo ves en otra tienda, la app lo reconoce —por código de barras, por el texto de la etiqueta o por parecido de la foto, pidiéndote confirmación— y te dice si ahí es más caro o más barato, ya con tax.</p>
+      </details>
+      <details>
+        <summary>¿Funciona sin internet?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Sí. La lectura de precios se hace en tu iPhone y el tipo de cambio se guarda con su fecha, así que sin internet convierte con el último cambio conocido y te dice de cuándo es.</p>
+      </details>
+      <details>
+        <summary>¿Mis fotos y precios salen de mi iPhone?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>No. El reconocimiento corre en el dispositivo, sin cuenta y sin rastreo. Tus productos, tu historial y tus compras del viaje se quedan en tu iPhone, y puedes exportarlos o borrarlos cuando quieras.</p>
+      </details>
+      <details>
+        <summary>¿Qué es gratis y qué es Pro?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Gratis: la cámara con conversión y tax editable, el comparador entre tiendas, la alerta de pago en moneda local, el modo Restaurante y exportar tus datos. Pro suma el tax automático por ciudad, la comisión de tu tarjeta, el control de franquicia de aduana y el historial completo.</p>
+      </details>
+      <p class="actualizado">Actualizado: <time datetime="2026-12-28">28 de diciembre de 2026</time></p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap reveal">
+      <img class="app" src="assets/img/icon-144.webp" alt="" width="72" height="72">
+      <h2 class="h2">¿Cuánto es en pesos? <span class="grad">Ya con tax.</span></h2>
+      <p class="lead" style="max-width:560px">MikePrecio está en pruebas y muy pronto estará en el App Store. En cuanto se pueda descargar, el enlace vivirá aquí.</p>
+      <div class="actions">
+        <span class="btn" aria-disabled="true">Muy pronto en el App Store</span>
+        <p class="cta-note">Para iPhone · iOS 17 o posterior</p>
+      </div>
+    </div>
+  </section>
+
+  <p style="text-align:center;padding:0 1.25rem 2rem;font-size:.95rem;opacity:.85">MikePrecio es una app de AppsMike, la marca de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México.</p>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p>Los precios de ejemplo son de la app en pruebas, con tipo de cambio de demostración. El total real depende del tax de la ciudad y del cambio del día.</p>
+    <nav aria-label="Legal y soporte">
+      <a href="#origen">Historia</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#comparador">Comparador</a>
+      <a href="#planes">Gratis y Pro</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="privacidad/">Privacidad</a>
+      <a href="terminos/">Términos de uso</a>
+      <a href="/soporte/">Soporte</a>
+    </nav>
+    <p>Soporte: <a href="mailto:soporte@mikeruiz.com.mx">soporte@mikeruiz.com.mx</a><br>iPhone y App Store son marcas registradas de Apple Inc.</p>
+  </div>
+</footer>
+
+<section class="mas-apps" aria-labelledby="mas-apps">
+  <div class="wrap">
+    <div class="mas-head">
+      <h2 id="mas-apps">Más apps de AppsMike</h2>
+      <a href="/#apps">Ver todas</a>
+    </div>
+    <p style="margin:4px 0 20px;max-width:62ch;font-size:15px;line-height:1.5;opacity:.78">Cada app de AppsMike nace de algo que necesitábamos. Somos sus primeros usuarios: las usamos y las seguimos mejorando.</p>
+    <div class="mas-grid">
+      <a class="mas-app" href="/mikecash/"><span><b>MikeCash</b><span>Tus tarjetas de crédito, en orden.</span></span></a>
+      <a class="mas-app" href="/mikefecha/"><span><b>MikeFecha</b><span>Qué día cayó, de memoria, sin abrir el calendario.</span></span></a>
+      <a class="mas-app" href="/mikepack/"><span><b>MikePack</b><span>Audio por capítulos, con notas.</span></span></a>
+      <a class="mas-app" href="/eka/"><span><b>EKA</b><span>Cartas para niños de 3 a 8 años.</span></span></a>
+    </div>
+    <p class="copy">© 2026 AppsMike · <a href="/">apps.mikeruiz.com.mx</a></p>
+  </div>
+</section>
+
+</body>
+</html>
