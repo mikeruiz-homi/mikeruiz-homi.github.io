@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Calculadora del día de la semana, paso a paso</title>
-  <meta name="description" content="Elige una fecha de 2000 a 2099 y ve qué día cayó con el método de tres sumas. Practica con fechas al azar. No guarda nada.">
+  <meta name="description" content="Elige una fecha de 1700 a 2199 y ve qué día cayó con el método de tres sumas. Practica con fechas al azar. No guarda nada.">
   <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikefecha/calculadora/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#070B16">
@@ -13,14 +13,14 @@
   <meta property="og:site_name" content="AppsMike">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Calculadora del día de la semana, paso a paso">
-  <meta property="og:description" content="Elige una fecha de 2000 a 2099 y ve qué día cayó con el método de tres sumas. Practica con fechas al azar. No guarda nada.">
+  <meta property="og:description" content="Elige una fecha de 1700 a 2199 y ve qué día cayó con el método de tres sumas. Practica con fechas al azar. No guarda nada.">
   <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikefecha/calculadora/">
   <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikefecha/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Calculadora del día de la semana, paso a paso">
-  <meta name="twitter:description" content="Elige una fecha de 2000 a 2099 y ve qué día cayó con el método de tres sumas. Practica con fechas al azar. No guarda nada.">
+  <meta name="twitter:description" content="Elige una fecha de 1700 a 2199 y ve qué día cayó con el método de tres sumas. Practica con fechas al azar. No guarda nada.">
   <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikefecha/assets/og.png">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -34,9 +34,9 @@
    "@id": "https://apps.mikeruiz.com.mx/mikefecha/calculadora/#pagina",
    "url": "https://apps.mikeruiz.com.mx/mikefecha/calculadora/",
    "name": "Calculadora del día de la semana, paso a paso",
-   "description": "Elige una fecha de 2000 a 2099 y ve qué día cayó con el método de tres sumas. Practica con fechas al azar. No guarda nada.",
+   "description": "Elige una fecha de 1700 a 2199 y ve qué día cayó con el método de tres sumas. Practica con fechas al azar. No guarda nada.",
    "inLanguage": "es-MX",
-   "dateModified": "2026-12-12",
+   "dateModified": "2026-12-27",
    "about": {
     "@id": "https://apps.mikeruiz.com.mx/mikefecha/#app"
    },
@@ -77,15 +77,15 @@
      "name": "¿Qué fechas cubre?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Del 1 de enero de 2000 al 31 de diciembre de 2099, salvo enero y febrero de los años bisiestos, que esta versión todavía no practica. Son 35,025 fechas."
+      "text": "Del 1 de enero de 1700 al 31 de diciembre de 2199, con ajuste por siglo y el ajuste de enero y febrero en años bisiestos. Son 182,621 fechas."
      }
     },
     {
      "@type": "Question",
-     "name": "¿Por qué no enero y febrero de año bisiesto?",
+     "name": "¿Y enero y febrero de año bisiesto?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "En esos dos meses la suma de tres códigos se pasa por un día y hace falta un ajuste que esta versión no enseña. La app no pregunta esas fechas, para no darte un día equivocado."
+      "text": "También se calculan: en enero y febrero de un año bisiesto se resta 1 a la suma, porque el 29 de febrero todavía no llega. La app te enseña ese ajuste paso a paso."
      }
     },
     {
@@ -135,7 +135,7 @@
       <h2>Calcula una fecha</h2>
       <form class="calc" data-calc novalidate>
         <label for="c-fecha">Fecha</label>
-        <input id="c-fecha" name="fecha" type="date" value="2026-07-04" min="2000-01-01" max="2099-12-31">
+        <input id="c-fecha" name="fecha" type="date" value="2026-07-04" min="1700-01-01" max="2199-12-31">
         <p class="salida" data-out role="status" aria-live="polite">El 4 de julio de 2026 es sábado.</p>
         <ol class="pasos" data-pasos><li>Código de julio: 5.</li><li>Código de 2026: 26 + 6 = 32; 32 entre 7 deja 4.</li><li>Suma: mes 5 + día 4 + año 4 = 13.</li><li>13 entre 7 deja 6: sábado.</li></ol>
       </form>
@@ -154,10 +154,10 @@
     <section class="bloque faq">
       <h2>Preguntas sobre este tema</h2>
       <details><summary>¿Qué fechas cubre?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Del 1 de enero de 2000 al 31 de diciembre de 2099, salvo enero y febrero de los años bisiestos, que esta versión todavía no practica. Son 35,025 fechas.</p>
+        <p>Del 1 de enero de 1700 al 31 de diciembre de 2199, con ajuste por siglo y el ajuste de enero y febrero en años bisiestos. Son 182,621 fechas.</p>
       </details>
-      <details><summary>¿Por qué no enero y febrero de año bisiesto?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>En esos dos meses la suma de tres códigos se pasa por un día y hace falta un ajuste que esta versión no enseña. La app no pregunta esas fechas, para no darte un día equivocado.</p>
+      <details><summary>¿Y enero y febrero de año bisiesto?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>También se calculan: en enero y febrero de un año bisiesto se resta 1 a la suma, porque el 29 de febrero todavía no llega. La app te enseña ese ajuste paso a paso.</p>
       </details>
       <details><summary>¿La calculadora de esta página guarda la fecha que escribo?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p>No. Se calcula en tu navegador y no se envía ni se guarda.</p>

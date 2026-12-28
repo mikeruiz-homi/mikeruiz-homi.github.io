@@ -36,7 +36,7 @@
    "name": "Preguntas sobre MikeFecha",
    "description": "Respuestas sobre MikeFecha: método, fechas que cubre, práctica, plan Gratis, precio de $99 MXN, privacidad y disponibilidad.",
    "inLanguage": "es-MX",
-   "dateModified": "2026-12-12",
+   "dateModified": "2026-12-27",
    "about": {
     "@id": "https://apps.mikeruiz.com.mx/mikefecha/#app"
    },
@@ -77,7 +77,23 @@
      "name": "¿Qué es MikeFecha?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "MikeFecha es una app para iPhone que te enseña a calcular de memoria el día de la semana de fechas entre 2000 y 2099, sin abrir el calendario. Tiene cuatro lecciones, dos taladros, práctica guiada y libre, y un reto contra reloj."
+      "text": "MikeFecha es una app para iPhone que te enseña a calcular de memoria el día de la semana de fechas entre 1700 y 2199, sin abrir el calendario. Tiene cuatro lecciones, dos taladros, práctica guiada y libre, un reto contra reloj y el módulo Memoria de números."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué trae la versión 1.1.0?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Aprende renovado con comprobación de día y de mes al azar y flashcards de meses de ida y vuelta, cada cálculo desglosado como se hace mentalmente, taladro de años con modo asistido, fechas de 1700 a 2199 y el nuevo módulo Memoria de números."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué es Memoria de números?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Un módulo para memorizar números con un código fonético en español mexicano: casilleros del 00 al 99, reto de pi con historia y «Mi número» para practicar con tus propios números. Tus números no salen del dispositivo, el número completo no se guarda por defecto y nunca te pedirá CVV ni NIP."
      }
     },
     {
@@ -117,7 +133,7 @@
      "name": "¿Cómo se saca el código del año?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Toma las dos últimas cifras, súmales su cuarta parte sin decimales y quédate con lo que sobra al dividir entre 7. Para 2061: 61 + 15 = 76, sobra 6."
+      "text": "Toma las dos últimas cifras, súmales su cuarta parte sin decimales y, fuera de los años 2000, el ajuste por siglo (1700: +5, 1800: +3, 1900: +1, 2100: +5); quédate con lo que sobra al dividir entre 7. Para 2061: 61 + 15 = 76, sobra 6."
      }
     },
     {
@@ -133,15 +149,15 @@
      "name": "¿Qué fechas cubre?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Del 1 de enero de 2000 al 31 de diciembre de 2099, salvo enero y febrero de los años bisiestos, que esta versión todavía no practica. Son 35,025 fechas."
+      "text": "Del 1 de enero de 1700 al 31 de diciembre de 2199, con ajuste por siglo y el ajuste de enero y febrero en años bisiestos. Son 182,621 fechas."
      }
     },
     {
      "@type": "Question",
-     "name": "¿Por qué no enero y febrero de año bisiesto?",
+     "name": "¿Y enero y febrero de año bisiesto?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "En esos dos meses la suma de tres códigos se pasa por un día y hace falta un ajuste que esta versión no enseña. La app no pregunta esas fechas, para no darte un día equivocado."
+      "text": "También se calculan: en enero y febrero de un año bisiesto se resta 1 a la suma, porque el 29 de febrero todavía no llega. La app te enseña ese ajuste paso a paso."
      }
     },
     {
@@ -149,7 +165,7 @@
      "name": "¿Sirve para fechas antes del 2000?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "El método y los ejercicios no. En «Mis fechas», parte del desbloqueo, puedes guardar fechas desde 1800 y ver qué día fueron, y el atajo de Siri también responde por fechas fuera del rango."
+      "text": "Sí: desde la versión 1.1.0 el método y los ejercicios cubren de 1700 a 2199, con ajuste por siglo y el ajuste de enero y febrero en años bisiestos."
      }
     },
     {
@@ -279,7 +295,13 @@
     <section class="bloque faq" id="app">
       <h2>La app</h2>
       <details><summary>¿Qué es MikeFecha?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>MikeFecha es una app para iPhone que te enseña a calcular de memoria el día de la semana de fechas entre 2000 y 2099, sin abrir el calendario. Tiene cuatro lecciones, dos taladros, práctica guiada y libre, y un reto contra reloj.</p>
+        <p>MikeFecha es una app para iPhone que te enseña a calcular de memoria el día de la semana de fechas entre 1700 y 2199, sin abrir el calendario. Tiene cuatro lecciones, dos taladros, práctica guiada y libre, un reto contra reloj y el módulo Memoria de números.</p>
+      </details>
+      <details><summary>¿Qué trae la versión 1.1.0?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Aprende renovado con comprobación de día y de mes al azar y flashcards de meses de ida y vuelta, cada cálculo desglosado como se hace mentalmente, taladro de años con modo asistido, fechas de 1700 a 2199 y el nuevo módulo Memoria de números.</p>
+      </details>
+      <details><summary>¿Qué es Memoria de números?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Un módulo para memorizar números con un código fonético en español mexicano: casilleros del 00 al 99, reto de pi con historia y «Mi número» para practicar con tus propios números. Tus números no salen del dispositivo, el número completo no se guarda por defecto y nunca te pedirá CVV ni NIP.</p>
       </details>
       <details><summary>¿Ya se puede descargar?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p>Sí. MikeFecha ya está en el App Store, gratis con desbloqueo único de $99 MXN.</p>
@@ -297,19 +319,19 @@
         <p>Sumas el código del mes, el día y el código del año, y te quedas con el residuo entre 7: 1 es lunes y así hasta 6, sábado; 0 es domingo. Por ejemplo, 19 de enero de 2007: 6 + 19 + 1 = 26, residuo 5, viernes.</p>
       </details>
       <details><summary>¿Cómo se saca el código del año?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Toma las dos últimas cifras, súmales su cuarta parte sin decimales y quédate con lo que sobra al dividir entre 7. Para 2061: 61 + 15 = 76, sobra 6.</p>
+        <p>Toma las dos últimas cifras, súmales su cuarta parte sin decimales y, fuera de los años 2000, el ajuste por siglo (1700: +5, 1800: +3, 1900: +1, 2100: +5); quédate con lo que sobra al dividir entre 7. Para 2061: 61 + 15 = 76, sobra 6.</p>
       </details>
       <details><summary>¿Cómo me aprendo los códigos de los meses?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p>Cada mes trae una pista, por ejemplo Candelaria, 2 de febrero, o VIVA, 4 letras, para septiembre. Además hay meses gemelos que comparten código: enero y octubre, febrero y marzo, abril y julio, septiembre y diciembre.</p>
       </details>
       <details><summary>¿Qué fechas cubre?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Del 1 de enero de 2000 al 31 de diciembre de 2099, salvo enero y febrero de los años bisiestos, que esta versión todavía no practica. Son 35,025 fechas.</p>
+        <p>Del 1 de enero de 1700 al 31 de diciembre de 2199, con ajuste por siglo y el ajuste de enero y febrero en años bisiestos. Son 182,621 fechas.</p>
       </details>
-      <details><summary>¿Por qué no enero y febrero de año bisiesto?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>En esos dos meses la suma de tres códigos se pasa por un día y hace falta un ajuste que esta versión no enseña. La app no pregunta esas fechas, para no darte un día equivocado.</p>
+      <details><summary>¿Y enero y febrero de año bisiesto?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>También se calculan: en enero y febrero de un año bisiesto se resta 1 a la suma, porque el 29 de febrero todavía no llega. La app te enseña ese ajuste paso a paso.</p>
       </details>
       <details><summary>¿Sirve para fechas antes del 2000?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>El método y los ejercicios no. En «Mis fechas», parte del desbloqueo, puedes guardar fechas desde 1800 y ver qué día fueron, y el atajo de Siri también responde por fechas fuera del rango.</p>
+        <p>Sí: desde la versión 1.1.0 el método y los ejercicios cubren de 1700 a 2199, con ajuste por siglo y el ajuste de enero y febrero en años bisiestos.</p>
       </details>
     </section>
     <section class="bloque faq" id="practica">

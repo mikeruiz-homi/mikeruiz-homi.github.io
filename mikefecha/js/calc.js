@@ -9,26 +9,30 @@ const esBisiesto = (a) => (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0;
 const diasDelMes = (m, a) => (m === 2 ? (esBisiesto(a) ? 29 : 28) : [4, 6, 9, 11].includes(m) ? 30 : 31);
 
 /** Devuelve el desglose del método, o {error} cuando la app tampoco calcula esa fecha. */
+const AJUSTE_SIGLO = { 17: 5, 18: 3, 19: 1, 20: 0, 21: 5 };
 function calcular(a, m, d) {
   if (![a, m, d].every(Number.isInteger) || m < 1 || m > 12 || d < 1 || d > diasDelMes(m, a)) return { error: "fecha" };
-  if (a < 2000 || a > 2099) return { error: "rango" };
-  if (esBisiesto(a) && m <= 2) return { error: "bisiesto" };
-  const x = a % 100, cuarto = Math.floor(x / 4), suma = x + cuarto, anio = suma % 7;
-  const mes = CODIGO_MES[m - 1], total = mes + d + anio, residuo = total % 7;
-  return { a, m, d, x, cuarto, suma, anio, mes, total, residuo, dia: NOMBRES[residuo] };
+  if (a < 1700 || a > 2199) return { error: "rango" };
+  const ajusteSiglo = AJUSTE_SIGLO[Math.floor(a / 100)];
+  const ajusteBisiesto = esBisiesto(a) && m <= 2 ? 1 : 0;
+  const x = a % 100, cuarto = Math.floor(x / 4), suma = x + cuarto + ajusteSiglo, anio = suma % 7;
+  const mes = CODIGO_MES[m - 1], total = mes + d + anio - ajusteBisiesto, residuo = ((total % 7) + 7) % 7;
+  return { a, m, d, x, cuarto, suma, anio, mes, total, residuo, ajusteSiglo, ajusteBisiesto, dia: NOMBRES[residuo] };
 }
 
 const fechaLarga = (a, m, d) => d + " de " + MESES[m - 1] + " de " + a;
-const pasos = (r) => [
-  "Código de " + MESES[r.m - 1] + ": " + r.mes + " (" + PISTAS[r.m - 1] + ").",
-  "Código de " + r.a + ": " + r.x + " + " + r.cuarto + " = " + r.suma + "; " + r.suma + " entre 7 deja " + r.anio + ".",
-  "Suma: mes " + r.mes + " + día " + r.d + " + año " + r.anio + " = " + r.total + ".",
-  r.total + " entre 7 deja " + r.residuo + ": " + r.dia + ".",
-];
+const pasos = (r) => {
+  const lista = [
+    "Código de " + MESES[r.m - 1] + ": " + r.mes + " (" + PISTAS[r.m - 1] + ").",
+    "Código de " + r.a + ": " + r.x + " + " + r.cuarto + (r.ajusteSiglo ? " + " + r.ajusteSiglo + " (ajuste por siglo)" : "") + " = " + r.suma + "; " + r.suma + " entre 7 deja " + r.anio + ".",
+    "Suma: mes " + r.mes + " + día " + r.d + " + año " + r.anio + (r.ajusteBisiesto ? " − 1 (enero/febrero de año bisiesto)" : "") + " = " + r.total + ".",
+    r.total + " entre 7 deja " + r.residuo + ": " + r.dia + ".",
+  ];
+  return lista;
+};
 const ERRORES = {
   fecha: "Esa fecha no existe. Revisa el día, el mes y el año.",
-  rango: "El método de esta versión cubre los años 2000 a 2099.",
-  bisiesto: "Enero y febrero de año bisiesto todavía no se calculan: necesitan un ajuste que esta versión no tiene.",
+  rango: "El método cubre los años 1700 a 2199.",
 };
 
 if (typeof document !== "undefined") (function () {
@@ -59,7 +63,7 @@ if (typeof document !== "undefined") (function () {
     const azar = (n) => Math.floor(Math.random() * n);
     const nueva = () => {
       let r;
-      do { const a = 2000 + azar(100), m = 1 + azar(12); r = calcular(a, m, 1 + azar(diasDelMes(m, a))); } while (r.error);
+      do { const a = 1700 + azar(500), m = 1 + azar(12); r = calcular(a, m, 1 + azar(diasDelMes(m, a))); } while (r.error);
       actual = r;
       fechaEl.textContent = fechaLarga(r.a, r.m, r.d);
       resp.textContent = "";

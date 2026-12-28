@@ -72,7 +72,7 @@
 
   Origen: nació de escuchar más de diez horas a la semana de videos largos de negocios, inteligencia artificial y desarrollo personal, y de perder el punto exacto al manejar.
 
-- [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de memoria el día de la semana de fechas entre 2000 y 2099, sin abrir el calendario, con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 35,025 fechas; aún no enero ni febrero de años bisiestos. Ya disponible en el App Store: https://apps.apple.com/mx/app/mikefecha/id6845657174 (gratis, con desbloqueo único de $99 MXN).
+- [MikeFecha](https://apps.mikeruiz.com.mx/mikefecha/): app para iPhone (iOS 17+) que enseña a calcular de memoria el día de la semana de fechas entre 1700 y 2199, sin abrir el calendario, con un método de tres sumas (código de mes + día + código de año, residuo entre 7). Cubre 182,621 fechas, con ajuste por siglo y ajuste de enero y febrero en años bisiestos. Versión 1.1.0: Aprende renovado con comprobación al azar y flashcards de meses, taladro de años con modo asistido y módulo Memoria de números (código fonético en español mexicano, casilleros 00-99, reto de pi con historia y «Mi número»; los números no salen del dispositivo y nunca pide CVV ni NIP). Ya disponible en el App Store: https://apps.apple.com/mx/app/mikefecha/id6845657174 (gratis, con desbloqueo único de $99 MXN).
 
   Precio (MXN): gratis la primera lección y 5 fechas al día; método completo con desbloqueo único de $99.
 
