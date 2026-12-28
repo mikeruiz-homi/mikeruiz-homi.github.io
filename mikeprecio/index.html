@@ -58,12 +58,12 @@
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "¿Ya se puede descargar MikePrecio?", "acceptedAnswer": { "@type": "Answer", "text": "Todavía no. MikePrecio está en pruebas y muy pronto llegará al App Store. Esta página se actualizará con el enlace de descarga en cuanto la ficha pública exista." } },
-          { "@type": "Question", "name": "¿Qué hace MikePrecio?", "acceptedAnswer": { "@type": "Answer", "text": "Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, alerta para pagar en moneda local y conversor manual." } },
+          { "@type": "Question", "name": "¿Qué hace MikePrecio?", "acceptedAnswer": { "@type": "Answer", "text": "Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, promos 2x1 y 3x2 con precio por pieza y por litro o kilo, monitor de precios por tienda, alerta para pagar en moneda local, conversor manual y, en Pro, multimoneda y traducción en vivo del menú." } },
           { "@type": "Question", "name": "¿Por qué el precio de la etiqueta no es el que pagas en Estados Unidos?", "acceptedAnswer": { "@type": "Answer", "text": "Porque en Estados Unidos el impuesto de venta (tax) no viene incluido en la etiqueta: se suma en la caja y cambia según la ciudad. MikePrecio lo suma antes de convertir, con tasas por ciudad, para que sepas cuánto cuesta de verdad." } },
           { "@type": "Question", "name": "¿Cómo compara el mismo producto entre dos tiendas?", "acceptedAnswer": { "@type": "Answer", "text": "Guardas el producto con su foto y su precio ya convertido. Cuando lo ves en otra tienda, la app lo reconoce —por código de barras, por el texto de la etiqueta o por parecido de la foto, pidiéndote confirmación— y te dice si ahí es más caro o más barato, ya con tax." } },
           { "@type": "Question", "name": "¿Funciona sin internet?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. La lectura de precios se hace en tu iPhone y el tipo de cambio se guarda con su fecha, así que sin internet convierte con el último cambio conocido y te dice de cuándo es." } },
           { "@type": "Question", "name": "¿Mis fotos y precios salen de mi iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "No. El reconocimiento de precios y productos corre en el dispositivo, sin cuenta y sin rastreo. Tus productos guardados, tu historial y tus compras del viaje se quedan en tu iPhone, y puedes exportarlos o borrarlos cuando quieras." } },
-          { "@type": "Question", "name": "¿Qué es gratis y qué es Pro?", "acceptedAnswer": { "@type": "Answer", "text": "Gratis: la cámara con conversión y tax editable, el comparador entre tiendas, la alerta de pago en moneda local, el modo Restaurante y exportar tus datos. Pro cuesta $149 MXN al año o $299 MXN de por vida, pago único, y suma el tax automático por ciudad, la comisión de tu tarjeta, el control de franquicia de aduana y el historial completo." } }
+          { "@type": "Question", "name": "¿Qué es gratis y qué es Pro?", "acceptedAnswer": { "@type": "Answer", "text": "Gratis: la cámara con conversión y tax editable, el comparador entre tiendas, la alerta de pago en moneda local, las promos y el precio por unidad en vivo, el monitor de hasta 5 productos y exportar tus datos. Pro cuesta $149 MXN al año o $299 MXN de por vida, pago único, y suma el tax automático por ciudad, la comisión de tu tarjeta, el control de franquicia de aduana, el historial completo, la multimoneda, el ranking por unidad y de promos entre tiendas, el monitor ilimitado con recordatorios y la traducción en vivo." } }
         ]
       }
     ]
@@ -246,9 +246,9 @@
   <section id="dia-a-dia">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow">En camino</span>
+        <span class="eyebrow">Día a día</span>
         <h2 class="h2">Ya no nada más es para viajes: <span class="grad">es para el día a día en las tiendas</span></h2>
-        <p class="lead" style="max-width:760px;margin-top:14px">La siguiente versión aprende a leer las promos de las tiendas de México, sin convertir moneda: apuntas a la etiqueta y te dice cuánto te cuesta de verdad cada pieza.</p>
+        <p class="lead" style="max-width:760px;margin-top:14px">La versión en pruebas ya lee las promos de las tiendas de México, sin convertir moneda: apuntas a la etiqueta y te dice cuánto te cuesta de verdad cada pieza.</p>
       </div>
       <div class="bento reveal" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
         <div class="tile">
@@ -271,8 +271,16 @@
           <h3>Precio por unidad: $/litro, $/kilo, $/pieza</h3>
           <p>Leche de 1.5 L contra leche de 1 L: ¿cuál es más barata de verdad? MikePrecio normaliza marcas y tamaños al precio por unidad —con la promo ya aplicada— y ordena el comparador por unidad, para que veas qué promoción conviene más.</p>
         </div>
+        <div class="tile">
+          <h3>161 divisas, rublos incluidos</h3>
+          <p>Busca cualquier moneda y elige la fuente del tipo de cambio: Banco Central Europeo, bancos centrales o tu tipo manual, el de tu tarjeta. Los descuentos de la etiqueta —«$10 off», «30% off»— ya no se confunden con el precio.</p>
+        </div>
+        <div class="tile">
+          <h3>Traducción en vivo (Pro)</h3>
+          <p>En iOS 18 o posterior, el menú y las etiquetas se traducen al idioma de tu teléfono en el propio iPhone, en 21 idiomas —ruso incluido—: entiendes qué es y cuánto cuesta, ya convertido.</p>
+        </div>
       </div>
-      <p class="footnote" style="margin-top:16px">En camino en la versión 1.1, junto con todas las divisas —incluidos los rublos—, la fuente del tipo de cambio a elegir y los descuentos bien leídos en la etiqueta. Sin fecha prometida: sale cuando esté bien hecho.</p>
+      <p class="footnote" style="margin-top:16px">Todo esto ya está en la versión en pruebas. La app sigue en pruebas y muy pronto llegará al App Store.</p>
     </div>
   </section>
 
@@ -285,7 +293,7 @@
       <div class="priv reveal">
         <div class="tile">
           <h3>Qué se queda en tu iPhone</h3>
-          <p>La lectura de precios y el reconocimiento de productos corren en el dispositivo. Tus productos guardados, tu historial, tus compras del viaje y tu ubicación para elegir la ciudad del tax no salen de ahí. Sin cuenta y sin rastreo.</p>
+          <p>La lectura de precios y el reconocimiento de productos corren en el dispositivo. Tus productos guardados, tu historial, tus compras del viaje, tu ubicación para proponer país, moneda y ciudad de tax o avisarte al llegar a una tienda que monitoreas, y la traducción de menús y etiquetas no salen de ahí. Sin cuenta y sin rastreo.</p>
         </div>
         <div class="tile">
           <h3>Qué sale</h3>
@@ -311,6 +319,8 @@
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Conversión con tax editable</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Comparador del mismo producto entre tiendas</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Alerta «paga en moneda local» contra la trampa de la terminal</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Promos y precio por unidad en vivo: 2x1, 3x2, $/litro, $/kilo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Monitor de precios de hasta 5 productos</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Conversor manual e historial reciente</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Exportar y borrar tus datos, siempre</li>
           </ul>
@@ -324,7 +334,10 @@
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Comisión de tu tarjeta sumada al total</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Compras del viaje contra tu franquicia de aduana</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Historial completo</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>En camino: ver el precio en varias monedas a la vez</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Multimoneda: el precio en 2 o 3 monedas a la vez</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ranking por unidad y comparación de promos entre tiendas</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Monitor ilimitado con recordatorio al llegar a la tienda</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Traducción en vivo del menú y las etiquetas (iOS 18+)</li>
           </ul>
         </div>
       </div>
@@ -342,7 +355,7 @@
       </details>
       <details>
         <summary>¿Qué hace MikePrecio?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, alerta para pagar en moneda local y conversor manual.</p>
+        <p>Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, promos 2x1 y 3x2 con precio por pieza y por litro o kilo, monitor de precios por tienda, alerta para pagar en moneda local, conversor manual y, en Pro, multimoneda y traducción en vivo del menú.</p>
       </details>
       <details>
         <summary>¿Por qué el precio de la etiqueta no es el que pagas en Estados Unidos?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
@@ -362,7 +375,7 @@
       </details>
       <details>
         <summary>¿Qué es gratis y qué es Pro?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Gratis: la cámara con conversión y tax editable, el comparador entre tiendas, la alerta de pago en moneda local, el modo Restaurante y exportar tus datos. Pro cuesta $149 MXN al año o $299 MXN de por vida, pago único, y suma el tax automático por ciudad, la comisión de tu tarjeta, el control de franquicia de aduana y el historial completo.</p>
+        <p>Gratis: la cámara con conversión y tax editable, el comparador entre tiendas, la alerta de pago en moneda local, las promos y el precio por unidad en vivo, el monitor de hasta 5 productos y exportar tus datos. Pro cuesta $149 MXN al año o $299 MXN de por vida, pago único, y suma el tax automático por ciudad, la comisión de tu tarjeta, el control de franquicia de aduana, el historial completo, la multimoneda, el ranking por unidad y de promos entre tiendas, el monitor ilimitado con recordatorios y la traducción en vivo.</p>
       </details>
       <p class="actualizado">Actualizado: <time datetime="2026-12-28">28 de diciembre de 2026</time></p>
     </div>
