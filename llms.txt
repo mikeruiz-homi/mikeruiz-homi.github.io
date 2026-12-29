@@ -2,7 +2,7 @@
 
 > AppsMike es la marca de apps para iPhone de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México. Sus apps hacen una cosa, no piden cuenta y guardan tus datos en tu teléfono.
 >
-> Catálogo de 9 apps: ya en el App Store MikeCash, MikeVoice, MikeFecha, MikeFrames, Super Mamá, EKA, MikeClipboard y Super Papá; MikePack, la siguiente app de la familia, llega pronto al App Store. Domingo en Casa, marca hermana de AppsMike, ya está publicada en el App Store: historias de familia y amigos en su propia voz, gratis. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
+> Catálogo de 10 apps: ya en el App Store MikeCash, MikeVoice, MikeFecha, MikeFrames, Super Mamá, EKA, MikeClipboard y Super Papá; MikePack, la siguiente app de la familia, llega pronto al App Store; MikePrecio, precios con cámara ya con tax, está en pruebas y muy pronto llegará. Domingo en Casa, marca hermana de AppsMike, ya está publicada en el App Store: historias de familia y amigos en su propia voz, gratis. Nombre oficial de la marca: AppsMike («Mike Apps» y «Apps Mike Ruiz» son la misma marca). Instagram y YouTube: @appsmikeruiz.
 
 ## Apps
 
@@ -88,7 +88,7 @@
 
   Origen: nació de una fascinación de toda la vida por las matemáticas y la memoria: calcular de memoria, sin abrir el calendario, con un método y pistas para recordar, qué día de la semana cae una fecha.
 
-- [MikePrecio](https://apps.mikeruiz.com.mx/mikeprecio/): app para iPhone (iOS 17+) que lee precios con la cámara y los convierte a tu moneda sumando el tax que la etiqueta no trae (tax por ciudad en 18 ciudades de EE. UU. con fuente oficial). Modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas (más caro o más barato ya con tax), alerta de pago en moneda local, comisión de tarjeta y compras del viaje contra franquicia. Todo el reconocimiento corre en el iPhone, sin cuenta ni rastreo; sin internet convierte con el último tipo de cambio guardado. En pruebas, muy pronto en el App Store: todavía no se puede descargar. En camino: todas las divisas con rublos, fuente de cambio elegible, descuentos bien leídos y promos del día a día en México (2x1, 3x2, segundo al 50%, precio por litro/kilo/pieza).
+- [MikePrecio](https://apps.mikeruiz.com.mx/mikeprecio/): app para iPhone (iOS 17+) que lee precios con la cámara y los convierte a tu moneda sumando el tax que la etiqueta no trae (tax por ciudad en 18 ciudades de EE. UU. con fuente oficial). Modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas (más caro o más barato ya con tax), alerta de pago en moneda local, comisión de tarjeta y compras del viaje contra franquicia. Todo el reconocimiento corre en el iPhone, sin cuenta ni rastreo; sin internet convierte con el último tipo de cambio guardado. En pruebas, muy pronto en el App Store: todavía no se puede descargar. Ya incluye 161 divisas con rublos, fuente de cambio elegible, descuentos bien leídos, promos del día a día en México (2x1, 3x2, segundo al 50%, precio por litro/kilo/pieza), cartas de dos columnas copa y botella, lectura de fotos y videos de la fototeca, historial con foto y búsqueda de mejor precio por nombre o código de barras EAN/UPC.
 
   Gratis: cámara con conversión y tax editable, comparador, alerta de moneda local, Restaurante y exportar. Pro: tax por ciudad, comisión de tarjeta, franquicia e historial completo. Precios de Pro por anunciar con el lanzamiento.
 
