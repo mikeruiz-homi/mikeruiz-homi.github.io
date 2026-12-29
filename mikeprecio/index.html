@@ -58,11 +58,12 @@
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "¿Ya se puede descargar MikePrecio?", "acceptedAnswer": { "@type": "Answer", "text": "Todavía no. MikePrecio está en pruebas y muy pronto llegará al App Store. Esta página se actualizará con el enlace de descarga en cuanto la ficha pública exista." } },
-          { "@type": "Question", "name": "¿Qué hace MikePrecio?", "acceptedAnswer": { "@type": "Answer", "text": "Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, promos 2x1 y 3x2 con precio por pieza y por litro o kilo, monitor de precios por tienda, alerta para pagar en moneda local, conversor manual y, en Pro, multimoneda y traducción en vivo del menú." } },
+          { "@type": "Question", "name": "¿Qué hace MikePrecio?", "acceptedAnswer": { "@type": "Answer", "text": "Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, promos 2x1 y 3x2 con precio por pieza y por litro o kilo, monitor de precios por tienda, cartas de dos columnas copa y botella, lectura de fotos y videos de tu fototeca, historial con foto, búsqueda de mejor precio por nombre o código de barras, alerta para pagar en moneda local, conversor manual y, en Pro, multimoneda y traducción en vivo del menú." } },
           { "@type": "Question", "name": "¿Por qué el precio de la etiqueta no es el que pagas en Estados Unidos?", "acceptedAnswer": { "@type": "Answer", "text": "Porque en Estados Unidos el impuesto de venta (tax) no viene incluido en la etiqueta: se suma en la caja y cambia según la ciudad. MikePrecio lo suma antes de convertir, con tasas por ciudad, para que sepas cuánto cuesta de verdad." } },
           { "@type": "Question", "name": "¿Cómo compara el mismo producto entre dos tiendas?", "acceptedAnswer": { "@type": "Answer", "text": "Guardas el producto con su foto y su precio ya convertido. Cuando lo ves en otra tienda, la app lo reconoce —por código de barras, por el texto de la etiqueta o por parecido de la foto, pidiéndote confirmación— y te dice si ahí es más caro o más barato, ya con tax." } },
           { "@type": "Question", "name": "¿Funciona sin internet?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. La lectura de precios se hace en tu iPhone y el tipo de cambio se guarda con su fecha, así que sin internet convierte con el último cambio conocido y te dice de cuándo es." } },
           { "@type": "Question", "name": "¿Mis fotos y precios salen de mi iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "No. El reconocimiento de precios y productos corre en el dispositivo, sin cuenta y sin rastreo. Tus productos guardados, tu historial y tus compras del viaje se quedan en tu iPhone, y puedes exportarlos o borrarlos cuando quieras." } },
+          { "@type": "Question", "name": "¿Cómo busco un mejor precio?", "acceptedAnswer": { "@type": "Answer", "text": "Desde el desglose del precio puedes buscar el producto en Google Shopping, Amazon, Mercado Libre, ChatGPT o Grok, solo con texto. Si hay un solo precio a la vista y un código de barras EAN/UPC válido, la búsqueda va por ese número; con varios precios a la vista busca por nombre, para no usar el código del producto vecino. La foto solo sale de tu iPhone si tú tocas enviarla." } },
           { "@type": "Question", "name": "¿Qué es gratis y qué es Pro?", "acceptedAnswer": { "@type": "Answer", "text": "Gratis: la cámara con conversión y tax editable, el comparador entre tiendas, la alerta de pago en moneda local, las promos y el precio por unidad en vivo, el monitor de hasta 5 productos y exportar tus datos. Pro cuesta $149 MXN al año o $299 MXN de por vida, pago único, y suma el tax automático por ciudad, la comisión de tu tarjeta, el control de franquicia de aduana, el historial completo, la multimoneda, el ranking por unidad y de promos entre tiendas, el monitor ilimitado con recordatorios y la traducción en vivo." } }
         ]
       }
@@ -279,6 +280,30 @@
           <h3>Traducción en vivo (Pro)</h3>
           <p>En iOS 18 o posterior, el menú y las etiquetas se traducen al idioma de tu teléfono en el propio iPhone, en 21 idiomas —ruso incluido—: entiendes qué es y cuánto cuesta, ya convertido.</p>
         </div>
+        <div class="tile">
+          <h3>Cartas de dos columnas: copa y botella</h3>
+          <p>En cartas densas, con decenas de precios por página, cada conversión va en un chip chico sobre su precio, sin tapar la carta: el precio de la copa y el de la botella se convierten por separado, sin confundirse.</p>
+        </div>
+        <div class="tile">
+          <h3>Fotos y videos de tu fototeca</h3>
+          <p>Abre una foto o un video que ya tengas y MikePrecio lee los precios ahí, por partes, para alcanzar las etiquetas chicas. En vivo, haz zoom y toca para enfocar la etiqueta lejana.</p>
+        </div>
+        <div class="tile">
+          <h3>Burbujas que se atenúan</h3>
+          <p>Un toque atenúa una burbuja y aparecen la ✕ para borrarla y el desglose; otro toque la regresa, y «Deshacer» recupera las borradas. El ojo atenúa todas para ver la etiqueta limpia.</p>
+        </div>
+        <div class="tile">
+          <h3>Historial con foto y PDF de guardados</h3>
+          <p>Lo que escaneas queda en tu historial con foto, precio, conversión, tienda y fecha —gratis los últimos 5 renglones, con Pro el historial completo— y tus productos guardados se pueden exportar en PDF.</p>
+        </div>
+        <div class="tile">
+          <h3>Grabar lo que ve la cámara</h3>
+          <p>El botón rojo graba el video y lo guarda en Fotos, sin audio y sin burbujas: la tienda tal cual, para revisarla después con calma.</p>
+        </div>
+        <div class="tile">
+          <h3>Buscar mejor precio</h3>
+          <p>Desde el desglose buscas el producto en Google Shopping, Amazon, Mercado Libre, ChatGPT o Grok, solo con texto. Si hay un solo precio a la vista y un código de barras EAN/UPC válido, la búsqueda va por ese número; la foto solo sale de tu iPhone si tú tocas enviarla.</p>
+        </div>
       </div>
       <p class="footnote" style="margin-top:16px">Todo esto ya está en la versión en pruebas. La app sigue en pruebas y muy pronto llegará al App Store.</p>
     </div>
@@ -297,7 +322,7 @@
         </div>
         <div class="tile">
           <h3>Qué sale</h3>
-          <p>Solo la consulta del tipo de cambio del día, sin tus fotos ni tus precios. Y si no hay internet, la app convierte con el último cambio guardado y te dice de qué fecha es.</p>
+          <p>Solo la consulta del tipo de cambio del día, sin tus fotos ni tus precios. Si tocas buscar mejor precio, se abre esa tienda con el texto de búsqueda que ves —puede ser el número del código de barras—; la foto solo sale si tú tocas enviarla. Y si no hay internet, la app convierte con el último cambio guardado y te dice de qué fecha es.</p>
         </div>
       </div>
       <p class="footnote">Exportar lo tuyo y borrarlo siempre está accesible, gratis. Lee la <a href="privacidad/">privacidad completa</a>.</p>
@@ -355,7 +380,7 @@
       </details>
       <details>
         <summary>¿Qué hace MikePrecio?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, promos 2x1 y 3x2 con precio por pieza y por litro o kilo, monitor de precios por tienda, alerta para pagar en moneda local, conversor manual y, en Pro, multimoneda y traducción en vivo del menú.</p>
+        <p>Apuntas la cámara de tu iPhone a un precio en otra moneda y la app te lo muestra en la tuya, ya con el tax sumado. Tiene modos Tienda, Menú y Restaurante, comparador del mismo producto entre tiendas, promos 2x1 y 3x2 con precio por pieza y por litro o kilo, monitor de precios por tienda, cartas de dos columnas copa y botella, lectura de fotos y videos de tu fototeca, historial con foto, búsqueda de mejor precio por nombre o código de barras, alerta para pagar en moneda local, conversor manual y, en Pro, multimoneda y traducción en vivo del menú.</p>
       </details>
       <details>
         <summary>¿Por qué el precio de la etiqueta no es el que pagas en Estados Unidos?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
@@ -372,6 +397,10 @@
       <details>
         <summary>¿Mis fotos y precios salen de mi iPhone?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
         <p>No. El reconocimiento corre en el dispositivo, sin cuenta y sin rastreo. Tus productos, tu historial y tus compras del viaje se quedan en tu iPhone, y puedes exportarlos o borrarlos cuando quieras.</p>
+      </details>
+      <details>
+        <summary>¿Cómo busco un mejor precio?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Desde el desglose del precio puedes buscar el producto en Google Shopping, Amazon, Mercado Libre, ChatGPT o Grok, solo con texto. Si hay un solo precio a la vista y un código de barras EAN/UPC válido, la búsqueda va por ese número; con varios precios a la vista busca por nombre, para no usar el código del producto vecino. La foto solo sale de tu iPhone si tú tocas enviarla.</p>
       </details>
       <details>
         <summary>¿Qué es gratis y qué es Pro?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
