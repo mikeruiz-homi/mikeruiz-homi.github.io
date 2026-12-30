@@ -6,7 +6,7 @@
     <description>Síntesis accionable diaria de tecnología, productividad, finanzas personales y familia: un tema claro en pocos minutos, con capítulos y transcript. Presentado por las apps de AppsMike.</description>
     <language>es-MX</language>
     <copyright>© 2026 AppsMike · Mike Ruiz</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 07:00:28 -0600</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:02:36 -0600</lastBuildDate>
     <atom:link href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/feed.xml" rel="self" type="application/rss+xml" />
     <podcast:guid>e7b49b6c-9c1e-5a8b-8f2d-4c8e2a1b6d90</podcast:guid>
     <podcast:locked owner="soporte@mikeruiz.com.mx">yes</podcast:locked>
@@ -22,6 +22,28 @@
       <itunes:category text="Entrepreneurship" />
     </itunes:category>
     <itunes:category text="Technology" />
+    <item>
+      <title>Cierre de año de tus tarjetas: cargos raros, beneficios y anualidades</title>
+      <link>https://apps.mikeruiz.com.mx/mikepack/originals/cierre-de-ano-de-tus-tarjetas/</link>
+      <guid isPermaLink="false">mikepack-original:cierre-de-ano-de-tus-tarjetas</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Educación general: qué revisar en tus tarjetas antes de que termine el año: cargos duplicados o raros, beneficios que se vencen, anualidades que deben ganarse su costo y visibilidad total para enero.
+
+Franquicia MikeCash · Semana 3 · presentado por MikeCash
+
+Conoce MikeCash: https://go.mikeruiz.com.mx/go/mikecash?ep=cierre-de-ano-de-tus-tarjetas
+
+Página del episodio: https://apps.mikeruiz.com.mx/mikepack/originals/cierre-de-ano-de-tus-tarjetas/
+
+Descargar pack ZIP para MikePack: https://go.mikeruiz.com.mx/pack/cierre-de-ano-de-tus-tarjetas</description>
+      <enclosure url="https://go.mikeruiz.com.mx/audio/cierre-de-ano-de-tus-tarjetas.mp3" length="9905709" type="audio/mpeg" />
+      <itunes:duration>619</itunes:duration>
+      <itunes:episode>27</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/cierre-de-ano-de-tus-tarjetas.jpg" />
+      <podcast:chapters url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/cierre-de-ano-de-tus-tarjetas.chapters.json" type="application/json+chapters" />
+      <podcast:transcript url="https://pub-d4d04752f84b4b998c16de523f5b5190.r2.dev/audio/cierre-de-ano-de-tus-tarjetas.vtt" type="text/vtt" language="es" />
+    </item>
     <item>
       <title>Graba mejor sin equipo: revisa tu video cuadro por cuadro</title>
       <link>https://apps.mikeruiz.com.mx/mikepack/originals/graba-mejor-sin-equipo-cuadro-por-cuadro/</link>
