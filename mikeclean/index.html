@@ -1,101 +1,220 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MikeClean: ¿dónde están los gigas de tu iPhone? Sin borrar tus recuerdos</title>
-<meta name="description" content="MikeClean es la app de AppsMike en construcción para ver dónde están los gigas de tu iPhone: diagnóstico primero, todo en tu teléfono y nada se borra sin tu sí. Aún no está en el App Store.">
-<link rel="canonical" href="https://apps.mikeruiz.com.mx/mikeclean/">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FBF6EF">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_MX">
-<meta property="og:title" content="MikeClean: ¿dónde están los gigas?">
-<meta property="og:description" content="Diagnóstico primero, sin borrar tus recuerdos y sin suscripción trampa. En construcción; aún no está en el App Store.">
-<meta property="og:url" content="https://apps.mikeruiz.com.mx/mikeclean/">
-<meta property="og:image" content="https://apps.mikeruiz.com.mx/mikeclean/og.jpg?v=20261231">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MikeClean: ¿dónde están los gigas?">
-<meta name="twitter:description" content="La app de AppsMike para entender el espacio de tu iPhone antes de borrar nada. En construcción.">
-<meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikeclean/og.jpg?v=20261231">
-<style>
-:root{--fondo:#FBF6EF;--tinta:#2B1B2E;--ambar:#B45309;--linea:#E8DCCB}
-*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.65 Georgia,'Times New Roman',serif}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{padding:22px 0;border-bottom:1px solid var(--linea)}
-.marca{display:flex;align-items:center;gap:12px;font:700 15px/1.2 -apple-system,system-ui,sans-serif;color:var(--ambar);text-decoration:none;letter-spacing:.02em}
-.marca img{width:40px;height:40px;border-radius:9px;object-fit:contain}
-h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:34px 0 14px}
-h2{font-size:24px;margin:36px 0 10px;color:var(--ambar)}
-h3{font-size:19px;margin:24px 0 6px}
-.lead{font-size:20px}
-a{color:var(--ambar)}
-.caja{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px 20px;margin:22px 0}
-.aviso{background:#FEF3C7;border:1px solid #F59E0B;border-radius:16px;padding:18px 20px;margin:22px 0}
-ul{padding-left:22px}li{margin:6px 0}
-footer{border-top:1px solid var(--linea);margin-top:48px;padding:24px 0 40px;font-size:15px}
-.migas{font:14px -apple-system,system-ui,sans-serif;margin-top:20px}
-.migas a{color:var(--ambar)}
-</style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"MobileApplication","@id":"https://apps.mikeruiz.com.mx/mikeclean/#app","name":"MikeClean","operatingSystem":"iOS","applicationCategory":"UtilitiesApplication","url":"https://apps.mikeruiz.com.mx/mikeclean/","description":"MikeClean es la app de AppsMike en construcción para iPhone que primero te enseña dónde están los gigas de tu teléfono —un mapa claro de qué ocupa el espacio en tus fotos y videos— antes de borrar nada. Todo se procesa en tu iPhone, sin cuenta, y nada se borra sin tu sí. Todavía no está disponible en el App Store.","publisher":{"@type":"Organization","name":"AppsMike","url":"https://apps.mikeruiz.com.mx/"}},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"¿Qué es MikeClean?","acceptedAnswer":{"@type":"Answer","text":"MikeClean es una app de AppsMike, de Miguel Ángel Ruiz Castillo en México, en construcción para iPhone. Su idea: antes de borrar una sola foto, enseñarte dónde están los gigas de tu teléfono con un mapa claro de qué ocupa el espacio. Diagnóstico primero; borrar, solo lo que tú apruebes."}},
-{"@type":"Question","name":"¿MikeClean ya se puede descargar?","acceptedAnswer":{"@type":"Answer","text":"Todavía no. MikeClean está en construcción y aún no está en el App Store ni en prueba pública. Esta página es su casa oficial: cuando esté disponible, el enlace de descarga aparecerá aquí. Sin fechas prometidas."}},
-{"@type":"Question","name":"¿MikeClean borra fotos automáticamente?","acceptedAnswer":{"@type":"Answer","text":"No. Nada se borra sin tu sí, foto por foto o lote por lote con confirmación. La primera fase es solo lectura: mirar y entender dónde están los gigas, sin tocar nada."}},
-{"@type":"Question","name":"¿Mis fotos se suben a algún servidor?","acceptedAnswer":{"@type":"Answer","text":"No. Todo el análisis se hace en tu iPhone. Sin cuenta, sin nube de AppsMike y sin venta de datos: tus recuerdos no salen de tu teléfono."}},
-{"@type":"Question","name":"¿Las apps limpiadoras de iPhone son estafa?","acceptedAnswer":{"@type":"Answer","text":"Muchas cobran suscripciones caras con pantallas que asustan («tu iPhone está en peligro») y borran a ciegas. Por eso MikeClean se diseña al revés: primero el diagnóstico honesto de dónde están los gigas, sin suscripción trampa y sin borrar nada sin tu aprobación."}}
-]},
-{"@type":"BreadcrumbList","itemListElement":[
-{"@type":"ListItem","position":1,"name":"AppsMike","item":"https://apps.mikeruiz.com.mx/"},
-{"@type":"ListItem","position":2,"name":"MikeClean","item":"https://apps.mikeruiz.com.mx/mikeclean/"}
-]}
-]}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MikeClean: ¿dónde están los gigas de tu iPhone? Sin borrar tus recuerdos</title>
+  <meta name="description" content="MikeClean es la app de AppsMike en construcción para ver dónde están los gigas de tu iPhone: diagnóstico primero, todo en tu teléfono y nada se borra sin tu sí. Aún no está en el App Store.">
+  <link rel="canonical" href="https://apps.mikeruiz.com.mx/mikeclean/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#140E04">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="AppsMike">
+  <meta property="og:title" content="MikeClean: ¿dónde están los gigas?">
+  <meta property="og:description" content="Diagnóstico primero, sin borrar tus recuerdos y sin suscripción trampa. En construcción; aún no está en el App Store.">
+  <meta property="og:url" content="https://apps.mikeruiz.com.mx/mikeclean/">
+  <meta property="og:image" content="https://apps.mikeruiz.com.mx/mikeclean/og.jpg?v=20261231b">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikeClean: ¿dónde están los gigas?">
+  <meta name="twitter:description" content="La app de AppsMike para entender el espacio de tu iPhone antes de borrar nada. En construcción.">
+  <meta name="twitter:image" content="https://apps.mikeruiz.com.mx/mikeclean/og.jpg?v=20261231b">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+  {"@type":"MobileApplication","@id":"https://apps.mikeruiz.com.mx/mikeclean/#app","name":"MikeClean","operatingSystem":"iOS","applicationCategory":"UtilitiesApplication","url":"https://apps.mikeruiz.com.mx/mikeclean/","image":"https://apps.mikeruiz.com.mx/mikeclean/assets/icon-512.png","description":"MikeClean es la app de AppsMike en construcción para iPhone que primero te enseña dónde están los gigas de tu teléfono —un mapa claro de qué ocupa el espacio en tus fotos y videos— antes de borrar nada. Todo se procesa en tu iPhone, sin cuenta, y nada se borra sin tu sí. Todavía no está disponible en el App Store.","publisher":{"@type":"Organization","name":"AppsMike","url":"https://apps.mikeruiz.com.mx/"}},
+  {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿Qué es MikeClean?","acceptedAnswer":{"@type":"Answer","text":"MikeClean es una app de AppsMike, de Miguel Ángel Ruiz Castillo en México, en construcción para iPhone. Su idea: antes de borrar una sola foto, enseñarte dónde están los gigas de tu teléfono con un mapa claro de qué ocupa el espacio. Diagnóstico primero; borrar, solo lo que tú apruebes."}},
+  {"@type":"Question","name":"¿MikeClean ya se puede descargar?","acceptedAnswer":{"@type":"Answer","text":"Todavía no. MikeClean está en construcción y aún no está en el App Store ni en prueba pública. Esta página es su casa oficial: cuando esté disponible, el enlace de descarga aparecerá aquí. Sin fechas prometidas."}},
+  {"@type":"Question","name":"¿MikeClean borra fotos automáticamente?","acceptedAnswer":{"@type":"Answer","text":"No. Nada se borra sin tu sí, foto por foto o lote por lote con confirmación. La primera fase es solo lectura: mirar y entender dónde están los gigas, sin tocar nada."}},
+  {"@type":"Question","name":"¿Mis fotos se suben a algún servidor?","acceptedAnswer":{"@type":"Answer","text":"No. Todo el análisis se hace en tu iPhone. Sin cuenta, sin nube de AppsMike y sin venta de datos: tus recuerdos no salen de tu teléfono."}},
+  {"@type":"Question","name":"¿Las apps limpiadoras de iPhone son estafa?","acceptedAnswer":{"@type":"Answer","text":"Muchas cobran suscripciones caras con pantallas que asustan («tu iPhone está en peligro») y borran a ciegas. Por eso MikeClean se diseña al revés: primero el diagnóstico honesto de dónde están los gigas, sin suscripción trampa y sin borrar nada sin tu aprobación."}}]},
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AppsMike","item":"https://apps.mikeruiz.com.mx/"},{"@type":"ListItem","position":2,"name":"MikeClean","item":"https://apps.mikeruiz.com.mx/mikeclean/"}]}]}
+  </script>
 </head>
 <body>
-<header><div class="wrap"><a class="marca" href="/mikeclean/"><img src="/mikeclean/icon-256.png" alt="Ícono de MikeClean" width="40" height="40">MikeClean</a></div></header>
-<main class="wrap">
-<nav class="migas" aria-label="Ruta"><a href="/">AppsMike</a> › <span aria-current="page">MikeClean</span></nav>
-<h1>MikeClean: ¿dónde están los gigas?</h1>
-<p class="lead"><strong>MikeClean</strong> es la app de <a href="/">AppsMike</a> para entender el espacio de tu iPhone <strong>antes de borrar una sola foto</strong>: primero el mapa de dónde están los gigas, y nada se borra sin tu sí.</p>
-
-<div class="aviso">
-<p style="margin:0"><strong>Con honestidad: MikeClean todavía no se puede descargar.</strong> Está en construcción —su primera fase es solo lectura, mirar sin tocar nada— y aún no está en el App Store ni en prueba pública. Esta página es su casa oficial: cuando esté disponible, aquí aparecerá el enlace de descarga. Sin fechas prometidas y sin botón falso.</p>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M4 20V6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.3L4.6 13a1.6 1.6 0 0 1 2.6-1.7L8 12.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z"/></symbol>
+</svg>
+<div class="strip">
+  <div class="wrap">
+    <a class="strip-home" href="/">
+      <svg class="strip-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1E1E25"/><polygon points="12,50 12,14 21,14 21,50" fill="#F4F2EE"/><polygon points="21,14 32,31 32,45 21,28" fill="#A9A49A"/><polygon points="32,31 43,14 43,28 32,45" fill="#D9D4CA"/><polygon points="43,14 52,14 52,50 43,50" fill="#F4F2EE"/><polygon points="43,14 52,14 52,19 43,19" fill="#E8A54B"/></svg>
+      AppsMike
+    </a>
+    <span class="strip-note">Una app de AppsMike</span>
+  </div>
 </div>
-
-<h2>Tu iPhone no está lleno de fotos. Está lleno de esto.</h2>
-<p>«Almacenamiento casi lleno» no te dice nada útil. ¿Son los videos de 4K de hace tres años? ¿Las ráfagas repetidas? ¿Las capturas de pantalla que ya no necesitas? ¿Ese video de 2 gigas que te mandaron por WhatsApp?</p>
-<p>MikeClean nace para responder eso con un <strong>mapa de gigas</strong>: qué ocupa el espacio en tus fotos y videos, ordenado por tamaño y por tipo, para que decidas tú —con calma y con datos— qué se queda y qué se va.</p>
-
-<div class="caja">
-<h2 style="margin-top:0">Las reglas de MikeClean</h2>
-<ul>
-<li><strong>Diagnóstico primero:</strong> primero ves dónde están los gigas; borrar es el último paso, no el primero.</li>
-<li><strong>Nada se borra sin tu sí:</strong> ni una foto, ni un video, ni «lo que la app crea». Tú apruebas, o no se toca.</li>
-<li><strong>Todo en tu iPhone:</strong> el análisis se hace en tu teléfono. Sin cuenta, sin subir tus recuerdos a ningún servidor.</li>
-<li><strong>Sin suscripción trampa:</strong> nada de pantallas que asustan para cobrarte cada semana por «limpiar» lo que iOS ya te enseña gratis.</li>
-<li><strong>Sin borrar tus recuerdos:</strong> el objetivo no es vaciar tu carrete; es que el espacio deje de ser un misterio.</li>
-</ul>
-</div>
-
-<h2>Preguntas frecuentes</h2>
-<h3>¿MikeClean ya está en el App Store?</h3>
-<p>No, todavía no. Está en construcción y su primera fase es solo lectura: mirar dónde están los gigas sin tocar nada. Cuando se pueda descargar, el enlace vivirá en esta página.</p>
-<h3>¿Por qué otra app limpiadora?</h3>
-<p>Porque la categoría está llena de suscripciones caras y borrados a ciegas, y casi ninguna empieza por lo obvio: enseñarte el mapa. MikeClean es mexicana, de la familia <a href="/">AppsMike</a>, y se diseña al revés: diagnóstico honesto primero.</p>
-<h3>¿Mis fotos salen de mi iPhone?</h3>
-<p>No. Todo se procesa en tu teléfono, sin cuenta y sin nube. Tus recuerdos son tuyos.</p>
-<h3>¿Quieres que te avisemos cuando salga?</h3>
-<p>Escríbenos desde <a href="/soporte/">soporte de AppsMike</a> y te avisamos cuando MikeClean se pueda descargar. Sin spam: un solo aviso, el día que exista el enlace.</p>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MikeClean, ir al inicio">
+      <img decoding="async" src="assets/img/icon-68.webp" srcset="assets/img/icon-34.webp 34w, assets/img/icon-68.webp 68w" sizes="34px" alt="" width="34" height="34">
+      <span>MikeClean</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#origen">El problema</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#reglas">Las reglas</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <section class="hero" id="inicio">
+    <div class="wrap fila">
+      <div class="col-texto">
+        <span class="eyebrow">En construcción · Todavía no se puede descargar</span>
+        <h1>¿Dónde están los gigas? <span class="grad">Sin borrar tus recuerdos.</span></h1>
+        <p class="sub">MikeClean es la app de AppsMike para entender el espacio de tu iPhone <strong>antes de borrar una sola foto</strong>: primero el mapa de dónde están los gigas, y nada se borra sin tu sí.</p>
+        <p class="sub">Con honestidad: está en construcción —su primera fase es solo lectura, mirar sin tocar nada— y aún no está en el App Store ni en prueba pública. Esta página es su casa oficial: cuando esté disponible, aquí aparecerá el enlace de descarga. Sin fechas prometidas y sin botón falso.</p>
+        <div class="actions">
+          <span class="btn" aria-disabled="true">En construcción</span>
+          <p class="cta-note">Para iPhone · ¿Quieres que te avisemos cuando salga? Escríbenos desde <a href="/soporte/">soporte de AppsMike</a>: un solo aviso, el día que exista el enlace.</p>
+        </div>
+      </div>
+      <div class="col-visual">
+        <div class="card">
+          <span class="card-label">El mapa de gigas, así se va a leer</span>
+          <div class="explica"><strong>Videos 4K de hace tres años</strong><span>Lo que más pesa, ordenado por tamaño. Tú decides si se queda.</span></div>
+          <div class="explica"><strong>Ráfagas y repetidas</strong><span>La misma foto veinte veces, agrupada para revisar con calma.</span></div>
+          <div class="explica"><strong>Capturas y videos de WhatsApp</strong><span>Lo que llegó solo y ya no necesitas, visible de un vistazo.</span></div>
+          <span class="demo-fija">Ejemplo ilustrativo del diagnóstico. La app aún no se puede descargar.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="trust" aria-label="Lo esencial">
+    <div class="wrap">
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-map"/></svg>Diagnóstico primero: el mapa antes que el borrado</li>
+        <li><svg aria-hidden="true"><use href="#i-hand"/></svg>Nada se borra sin tu sí</li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Todo en tu iPhone: sin cuenta ni nube</li>
+        <li><svg aria-hidden="true"><use href="#i-heart"/></svg>Sin suscripción trampa ni pantallas que asustan</li>
+      </ul>
+    </div>
+  </section>
+  <section class="origen-banda" id="origen">
+    <div class="wrap reveal">
+      <span class="eyebrow">El problema</span>
+      <h2 class="h2">Tu iPhone no está lleno de fotos. <span class="grad">Está lleno de esto.</span></h2>
+      <div class="origen-grid">
+        <div class="origen-col">
+          <h3>El aviso que no dice nada</h3>
+          <p>«Almacenamiento casi lleno» no te dice nada útil. ¿Son los videos de 4K de hace tres años? ¿Las ráfagas repetidas? ¿Las capturas de pantalla que ya no necesitas? ¿Ese video de 2 gigas que te mandaron por WhatsApp?</p>
+        </div>
+        <div class="origen-col">
+          <h3>La respuesta: un mapa</h3>
+          <p>MikeClean nace para responder eso con un <strong>mapa de gigas</strong>: qué ocupa el espacio en tus fotos y videos, ordenado por tamaño y por tipo, para que decidas tú —con calma y con datos— qué se queda y qué se va.</p>
+          <p>La categoría está llena de suscripciones caras y borrados a ciegas, y casi ninguna app empieza por lo obvio: enseñarte el mapa.</p>
+        </div>
+      </div>
+      <p class="origen-cierre">MikeClean es mexicana, de la familia AppsMike, y se diseña al revés: diagnóstico honesto primero.</p>
+    </div>
+  </section>
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Cómo funciona</span>
+        <h2 class="h2">Primero mirar. <span class="grad">Borrar, solo con tu sí.</span></h2>
+      </div>
+      <div class="bento reveal">
+        <div class="tile"><h3>1 · El mapa de gigas</h3><p>Qué ocupa el espacio en tus fotos y videos, ordenado por tamaño y por tipo. La primera fase es solo lectura: mirar y entender, sin tocar nada.</p></div>
+        <div class="tile"><h3>2 · Tú decides</h3><p>Con el mapa en la mano decides qué se queda y qué se va, foto por foto o lote por lote con confirmación. Ni una foto se borra «porque la app cree».</p></div>
+        <div class="tile"><h3>3 · Todo en tu iPhone</h3><p>El análisis se hace en tu teléfono. Sin cuenta, sin subir tus recuerdos a ningún servidor y sin venta de datos.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="reglas">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Las reglas de MikeClean</span>
+        <h2 class="h2">Al revés de las limpiadoras: <span class="grad">honestidad primero</span></h2>
+      </div>
+      <div class="plans reveal">
+        <div class="price-card featured">
+          <span class="plan-name">Las reglas</span>
+          <p class="commit">Así se está construyendo, y así se va a quedar.</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Diagnóstico primero:</strong> primero ves dónde están los gigas; borrar es el último paso, no el primero.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Nada se borra sin tu sí:</strong> ni una foto, ni un video, ni «lo que la app crea». Tú apruebas, o no se toca.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Todo en tu iPhone:</strong> el análisis se hace en tu teléfono. Sin cuenta, sin subir tus recuerdos a ningún servidor.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Sin suscripción trampa:</strong> nada de pantallas que asustan para cobrarte cada semana por «limpiar» lo que iOS ya te enseña gratis.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Sin borrar tus recuerdos:</strong> el objetivo no es vaciar tu carrete; es que el espacio deje de ser un misterio.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="preguntas">
+    <div class="wrap faq reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="h2">Preguntas, <span class="grad">con respuesta directa</span></h2>
+      <details><summary>¿Qué es MikeClean?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>MikeClean es una app de AppsMike, de Miguel Ángel Ruiz Castillo en México, en construcción para iPhone. Su idea: antes de borrar una sola foto, enseñarte dónde están los gigas de tu teléfono con un mapa claro de qué ocupa el espacio. Diagnóstico primero; borrar, solo lo que tú apruebes.</p></details>
+      <details><summary>¿MikeClean ya está en el App Store?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>No, todavía no. Está en construcción y su primera fase es solo lectura: mirar dónde están los gigas sin tocar nada. Aún no está en el App Store ni en prueba pública. Cuando se pueda descargar, el enlace vivirá en esta página. Sin fechas prometidas.</p></details>
+      <details><summary>¿Por qué otra app limpiadora?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Porque la categoría está llena de suscripciones caras y borrados a ciegas, y casi ninguna empieza por lo obvio: enseñarte el mapa. MikeClean es mexicana, de la familia <a href="/">AppsMike</a>, y se diseña al revés: diagnóstico honesto primero.</p></details>
+      <details><summary>¿MikeClean borra fotos automáticamente?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>No. Nada se borra sin tu sí, foto por foto o lote por lote con confirmación. La primera fase es solo lectura: mirar y entender dónde están los gigas, sin tocar nada.</p></details>
+      <details><summary>¿Mis fotos salen de mi iPhone?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>No. Todo se procesa en tu teléfono, sin cuenta y sin nube. Tus recuerdos son tuyos.</p></details>
+      <details><summary>¿Las apps limpiadoras de iPhone son estafa?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Muchas cobran suscripciones caras con pantallas que asustan («tu iPhone está en peligro») y borran a ciegas. Por eso MikeClean se diseña al revés: primero el diagnóstico honesto de dónde están los gigas, sin suscripción trampa y sin borrar nada sin tu aprobación.</p></details>
+      <details><summary>¿Quieres que te avisemos cuando salga?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Escríbenos desde <a href="/soporte/">soporte de AppsMike</a> y te avisamos cuando MikeClean se pueda descargar. Sin spam: un solo aviso, el día que exista el enlace.</p></details>
+      <p class="actualizado">Actualizado: <time datetime="2026-12-31">31 de diciembre de 2026</time></p>
+    </div>
+  </section>
+  <section class="closing">
+    <div class="wrap reveal">
+      <img class="app" src="assets/img/icon-144.webp" alt="" width="72" height="72">
+      <h2 class="h2">¿Dónde están los gigas? <span class="grad">Pronto lo vas a ver.</span></h2>
+      <p class="lead" style="max-width:560px">MikeClean está en construcción. En cuanto se pueda descargar, el enlace vivirá aquí, en su casa oficial.</p>
+      <div class="actions">
+        <span class="btn" aria-disabled="true">En construcción</span>
+        <p class="cta-note">Para iPhone · Sin fecha prometida</p>
+      </div>
+    </div>
+  </section>
+  <p style="text-align:center;padding:0 1.25rem 2rem;font-size:.95rem;opacity:.85">MikeClean es una app de AppsMike, la marca de Miguel Ángel Ruiz Castillo (Mike Ruiz), desarrollador en México.</p>
 </main>
-<footer><div class="wrap">
-<p><a href="/mikeclean/">MikeClean</a> · <a href="/">AppsMike</a> · <a href="/descubre/">Descubre: guías honestas</a> · <a href="/soporte/">Soporte</a></p>
-<p>© 2026 AppsMike. iPhone y App Store son marcas registradas de Apple Inc.</p>
-</div></footer>
+<footer class="pie">
+  <div class="wrap">
+    <p>MikeClean está en construcción: todavía no se puede descargar y esta página no promete fecha. Cuando exista el enlace de descarga, aparecerá aquí.</p>
+    <nav aria-label="Legal y soporte">
+      <a href="#origen">El problema</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#reglas">Las reglas</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="/descubre/">Descubre: guías honestas</a>
+      <a href="/soporte/">Soporte</a>
+    </nav>
+    <p>Soporte: <a href="mailto:soporte@mikeruiz.com.mx">soporte@mikeruiz.com.mx</a><br>iPhone y App Store son marcas registradas de Apple Inc.</p>
+  </div>
+</footer>
+<section class="mas-apps" aria-labelledby="mas-apps">
+  <div class="wrap">
+    <div class="mas-head">
+      <h2 id="mas-apps">Más apps de AppsMike</h2>
+      <a href="/#apps">Ver todas</a>
+    </div>
+    <p style="margin:4px 0 20px;max-width:62ch;font-size:15px;line-height:1.5;opacity:.78">Cada app de AppsMike nace de algo que necesitábamos. Somos sus primeros usuarios: las usamos y las seguimos mejorando.</p>
+    <div class="mas-grid">
+      <a class="mas-app" href="/mikecash/"><span><b>MikeCash</b><span>Tus tarjetas de crédito, en orden.</span></span></a>
+      <a class="mas-app" href="/mikefecha/"><span><b>MikeFecha</b><span>Qué día cayó, de memoria, sin abrir el calendario.</span></span></a>
+      <a class="mas-app" href="/mikepack/"><span><b>MikePack</b><span>Audio por capítulos, con notas.</span></span></a>
+      <a class="mas-app" href="/eka/"><span><b>EKA</b><span>Cartas para niños de 3 a 8 años.</span></span></a>
+    </div>
+    <p class="copy">© 2026 AppsMike · <a href="/">apps.mikeruiz.com.mx</a></p>
+  </div>
+</section>
 </body>
 </html>
